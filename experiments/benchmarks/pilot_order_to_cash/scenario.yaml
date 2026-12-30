@@ -1,0 +1,197 @@
+specification_id: pilot-order-to-cash
+specification_version: 1.0-rc1
+scenario_version: 1.0-rc1
+seed: 20260818
+currency: EUR
+process:
+  name: Order-to-Cash
+  object_types: [Customer, Order, OrderItem, Shipment, Invoice, Payment]
+  event_types:
+    - Order Created
+    - Order Confirmed
+    - Item Added
+    - Invoice Issued
+    - Shipment Created
+    - Shipment Dispatched
+    - Shipment Delivered
+    - Payment Received
+  excluded_business_dates: [invoices.due_date]
+  excluded_tables: [website_sessions]
+  payment_received_customer_qualifier: customer
+  variants:
+    standard_completion: 6
+    partial_delivery: 2
+    split_payment: 1
+    partial_delivery_and_split_payment: 1
+customers:
+  - {customer_id: C001, name: Acme Manufacturing, country: DE, segment: enterprise}
+  - {customer_id: C002, name: Blue Retail, country: FR, segment: mid-market}
+  - {customer_id: C003, name: Cedar Health, country: NL, segment: enterprise}
+  - {customer_id: C004, name: Delta Foods, country: DE, segment: smb}
+  - {customer_id: C005, name: Elm Logistics, country: BE, segment: mid-market}
+  - {customer_id: C006, name: Fjord Sports, country: AT, segment: smb}
+orders:
+  - order_id: O001
+    customer_id: C001
+    variant: standard_completion
+    created_at: "2026-01-05T09:00:00Z"
+    confirmed_at: "2026-01-05T11:00:00Z"
+    confirmed_by: anna
+    sales_channel: web
+    items:
+      - {order_item_id: OI001, added_at: "2026-01-05T09:10:00Z", product_name: Widget A, quantity: 1, unit_price: "25.00"}
+      - {order_item_id: OI002, added_at: "2026-01-05T09:20:00Z", product_name: Cable Pack, quantity: 2, unit_price: "7.50"}
+    shipments:
+      - {shipment_id: S001, created_at: "2026-01-06T10:00:00Z", dispatched_at: "2026-01-06T12:00:00Z", delivered_at: "2026-01-08T16:00:00Z", carrier: DHL, shipped_quantity: 3, dispatch_warehouse: Berlin}
+    invoice: {invoice_id: I001, issued_at: "2026-01-06T08:00:00Z", issued_by: eva, due_date: "2026-02-05"}
+    payments:
+      - {payment_id: P001, received_at: "2026-01-09T13:00:00Z", amount: "40.00", payment_method: bank_transfer, received_via: bank_api}
+  - order_id: O002
+    customer_id: C001
+    variant: standard_completion
+    created_at: "2026-01-07T09:00:00Z"
+    confirmed_at: "2026-01-07T11:00:00Z"
+    confirmed_by: ben
+    sales_channel: sales
+    items:
+      - {order_item_id: OI003, added_at: "2026-01-07T09:10:00Z", product_name: Sensor, quantity: 2, unit_price: "18.50"}
+      - {order_item_id: OI004, added_at: "2026-01-07T09:20:00Z", product_name: Bracket, quantity: 1, unit_price: "12.00"}
+    shipments:
+      - {shipment_id: S002, created_at: "2026-01-08T10:00:00Z", dispatched_at: "2026-01-08T12:00:00Z", delivered_at: "2026-01-10T16:00:00Z", carrier: UPS, shipped_quantity: 3, dispatch_warehouse: Hamburg}
+    invoice: {invoice_id: I002, issued_at: "2026-01-08T08:00:00Z", issued_by: farid, due_date: "2026-02-07"}
+    payments:
+      - {payment_id: P002, received_at: "2026-01-11T13:00:00Z", amount: "49.00", payment_method: card, received_via: payment_portal}
+  - order_id: O003
+    customer_id: C002
+    variant: standard_completion
+    created_at: "2026-01-09T09:00:00Z"
+    confirmed_at: "2026-01-09T11:00:00Z"
+    confirmed_by: anna
+    sales_channel: web
+    items:
+      - {order_item_id: OI005, added_at: "2026-01-09T09:10:00Z", product_name: Filter, quantity: 3, unit_price: "9.25"}
+      - {order_item_id: OI006, added_at: "2026-01-09T09:20:00Z", product_name: Pump, quantity: 1, unit_price: "42.25"}
+    shipments:
+      - {shipment_id: S003, created_at: "2026-01-10T10:00:00Z", dispatched_at: "2026-01-10T12:00:00Z", delivered_at: "2026-01-12T16:00:00Z", carrier: DHL, shipped_quantity: 4, dispatch_warehouse: Berlin}
+    invoice: {invoice_id: I003, issued_at: "2026-01-10T08:00:00Z", issued_by: eva, due_date: "2026-02-09"}
+    payments:
+      - {payment_id: P003, received_at: "2026-01-13T13:00:00Z", amount: "70.00", payment_method: bank_transfer, received_via: bank_api}
+  - order_id: O004
+    customer_id: C002
+    variant: standard_completion
+    created_at: "2026-01-11T09:00:00Z"
+    confirmed_at: "2026-01-11T11:00:00Z"
+    confirmed_by: chris
+    sales_channel: marketplace
+    items:
+      - {order_item_id: OI007, added_at: "2026-01-11T09:10:00Z", product_name: Starter Kit, quantity: 1, unit_price: "99.90"}
+      - {order_item_id: OI008, added_at: "2026-01-11T09:20:00Z", product_name: Refill, quantity: 2, unit_price: "10.05"}
+    shipments:
+      - {shipment_id: S004, created_at: "2026-01-12T10:00:00Z", dispatched_at: "2026-01-12T12:00:00Z", delivered_at: "2026-01-14T16:00:00Z", carrier: DPD, shipped_quantity: 3, dispatch_warehouse: Munich}
+    invoice: {invoice_id: I004, issued_at: "2026-01-12T08:00:00Z", issued_by: greta, due_date: "2026-02-11"}
+    payments:
+      - {payment_id: P004, received_at: "2026-01-15T13:00:00Z", amount: "120.00", payment_method: card, received_via: payment_portal}
+  - order_id: O005
+    customer_id: C003
+    variant: standard_completion
+    created_at: "2026-01-13T09:00:00Z"
+    confirmed_at: "2026-01-13T11:00:00Z"
+    confirmed_by: ben
+    sales_channel: sales
+    items:
+      - {order_item_id: OI009, added_at: "2026-01-13T09:10:00Z", product_name: Label Roll, quantity: 4, unit_price: "3.25"}
+      - {order_item_id: OI010, added_at: "2026-01-13T09:20:00Z", product_name: Label Printer, quantity: 1, unit_price: "150.00"}
+    shipments:
+      - {shipment_id: S005, created_at: "2026-01-14T10:00:00Z", dispatched_at: "2026-01-14T12:00:00Z", delivered_at: "2026-01-16T16:00:00Z", carrier: UPS, shipped_quantity: 5, dispatch_warehouse: Hamburg}
+    invoice: {invoice_id: I005, issued_at: "2026-01-14T08:00:00Z", issued_by: farid, due_date: "2026-02-13"}
+    payments:
+      - {payment_id: P005, received_at: "2026-01-17T13:00:00Z", amount: "163.00", payment_method: direct_debit, received_via: erp_import}
+  - order_id: O006
+    customer_id: C003
+    variant: standard_completion
+    created_at: "2026-01-15T09:00:00Z"
+    confirmed_at: "2026-01-15T11:00:00Z"
+    confirmed_by: chris
+    sales_channel: web
+    items:
+      - {order_item_id: OI011, added_at: "2026-01-15T09:10:00Z", product_name: Running Shoes, quantity: 2, unit_price: "55.00"}
+      - {order_item_id: OI012, added_at: "2026-01-15T09:20:00Z", product_name: Laces, quantity: 2, unit_price: "5.00"}
+    shipments:
+      - {shipment_id: S006, created_at: "2026-01-16T08:00:00Z", dispatched_at: "2026-01-16T10:00:00Z", delivered_at: "2026-01-18T16:00:00Z", carrier: DHL, shipped_quantity: 4, dispatch_warehouse: Berlin}
+    invoice: {invoice_id: I006, issued_at: "2026-01-16T12:00:00Z", issued_by: eva, due_date: "2026-02-15"}
+    payments:
+      - {payment_id: P006, received_at: "2026-01-19T13:00:00Z", amount: "120.00", payment_method: bank_transfer, received_via: bank_api}
+  - order_id: O007
+    customer_id: C004
+    variant: partial_delivery
+    created_at: "2026-01-17T09:00:00Z"
+    confirmed_at: "2026-01-17T11:00:00Z"
+    confirmed_by: anna
+    sales_channel: marketplace
+    items:
+      - {order_item_id: OI013, added_at: "2026-01-17T09:10:00Z", product_name: Storage Crate, quantity: 3, unit_price: "20.00"}
+      - {order_item_id: OI014, added_at: "2026-01-17T09:20:00Z", product_name: Protective Wrap, quantity: 2, unit_price: "4.50"}
+    shipments:
+      - {shipment_id: S007, created_at: "2026-01-18T08:00:00Z", dispatched_at: "2026-01-18T10:00:00Z", delivered_at: "2026-01-20T12:00:00Z", carrier: DPD, shipped_quantity: 2, dispatch_warehouse: Munich}
+      - {shipment_id: S008, created_at: "2026-01-18T09:00:00Z", dispatched_at: "2026-01-18T11:00:00Z", delivered_at: "2026-01-21T12:00:00Z", carrier: UPS, shipped_quantity: 3, dispatch_warehouse: Hamburg}
+    invoice: {invoice_id: I007, issued_at: "2026-01-18T12:00:00Z", issued_by: greta, due_date: "2026-02-17"}
+    payments:
+      - {payment_id: P007, received_at: "2026-01-22T13:00:00Z", amount: "69.00", payment_method: card, received_via: payment_portal}
+  - order_id: O008
+    customer_id: C004
+    variant: partial_delivery
+    created_at: "2026-01-19T09:00:00Z"
+    confirmed_at: "2026-01-19T11:00:00Z"
+    confirmed_by: ben
+    sales_channel: sales
+    items:
+      - {order_item_id: OI015, added_at: "2026-01-19T09:10:00Z", product_name: Monitor, quantity: 2, unit_price: "120.00"}
+      - {order_item_id: OI016, added_at: "2026-01-19T09:20:00Z", product_name: Monitor Stand, quantity: 1, unit_price: "60.00"}
+    shipments:
+      - {shipment_id: S009, created_at: "2026-01-20T08:00:00Z", dispatched_at: "2026-01-20T10:00:00Z", delivered_at: "2026-01-22T12:00:00Z", carrier: DHL, shipped_quantity: 1, dispatch_warehouse: Berlin}
+      - {shipment_id: S010, created_at: "2026-01-20T09:00:00Z", dispatched_at: "2026-01-20T11:00:00Z", delivered_at: "2026-01-23T12:00:00Z", carrier: DPD, shipped_quantity: 2, dispatch_warehouse: Munich}
+    invoice: {invoice_id: I008, issued_at: "2026-01-20T12:00:00Z", issued_by: farid, due_date: "2026-02-19"}
+    payments:
+      - {payment_id: P008, received_at: "2026-01-24T13:00:00Z", amount: "300.00", payment_method: direct_debit, received_via: erp_import}
+  - order_id: O009
+    customer_id: C005
+    variant: split_payment
+    created_at: "2026-01-21T09:00:00Z"
+    confirmed_at: "2026-01-21T11:00:00Z"
+    confirmed_by: chris
+    sales_channel: web
+    items:
+      - {order_item_id: OI017, added_at: "2026-01-21T09:10:00Z", product_name: Annual Subscription, quantity: 1, unit_price: "199.00"}
+      - {order_item_id: OI018, added_at: "2026-01-21T09:20:00Z", product_name: Setup Service, quantity: 1, unit_price: "51.00"}
+    shipments:
+      - {shipment_id: S011, created_at: "2026-01-22T08:00:00Z", dispatched_at: "2026-01-22T10:00:00Z", delivered_at: "2026-01-24T16:00:00Z", carrier: UPS, shipped_quantity: 2, dispatch_warehouse: Hamburg}
+    invoice: {invoice_id: I009, issued_at: "2026-01-22T12:00:00Z", issued_by: eva, due_date: "2026-02-21"}
+    payments:
+      - {payment_id: P009, received_at: "2026-01-25T10:00:00Z", amount: "125.00", payment_method: bank_transfer, received_via: bank_api}
+      - {payment_id: P010, received_at: "2026-01-26T10:00:00Z", amount: "125.00", payment_method: card, received_via: payment_portal}
+  - order_id: O010
+    customer_id: C006
+    variant: partial_delivery_and_split_payment
+    created_at: "2026-01-23T09:00:00Z"
+    confirmed_at: "2026-01-23T11:00:00Z"
+    confirmed_by: anna
+    sales_channel: marketplace
+    items:
+      - {order_item_id: OI019, added_at: "2026-01-23T09:10:00Z", product_name: Helmet, quantity: 2, unit_price: "75.00"}
+      - {order_item_id: OI020, added_at: "2026-01-23T09:20:00Z", product_name: Team Jersey, quantity: 3, unit_price: "30.00"}
+    shipments:
+      - {shipment_id: S012, created_at: "2026-01-24T08:00:00Z", dispatched_at: "2026-01-24T10:00:00Z", delivered_at: "2026-01-26T12:00:00Z", carrier: DPD, shipped_quantity: 2, dispatch_warehouse: Munich}
+      - {shipment_id: S013, created_at: "2026-01-24T09:00:00Z", dispatched_at: "2026-01-24T11:00:00Z", delivered_at: "2026-01-27T12:00:00Z", carrier: DHL, shipped_quantity: 3, dispatch_warehouse: Berlin}
+    invoice: {invoice_id: I010, issued_at: "2026-01-24T12:00:00Z", issued_by: greta, due_date: "2026-02-23"}
+    payments:
+      - {payment_id: P011, received_at: "2026-01-28T10:00:00Z", amount: "100.00", payment_method: bank_transfer, received_via: bank_api}
+      - {payment_id: P012, received_at: "2026-01-29T10:00:00Z", amount: "140.00", payment_method: direct_debit, received_via: erp_import}
+website_sessions:
+  - {session_id: WS001, customer_id: C001, started_at: "2026-01-04T15:00:00Z", ended_at: "2026-01-04T15:20:00Z", device_type: desktop, campaign_source: organic}
+  - {session_id: WS002, customer_id: C002, started_at: "2026-01-08T16:00:00Z", ended_at: "2026-01-08T16:12:00Z", device_type: mobile, campaign_source: email}
+  - {session_id: WS003, customer_id: C003, started_at: "2026-01-12T17:00:00Z", ended_at: "2026-01-12T17:08:00Z", device_type: tablet, campaign_source: paid_search}
+  - {session_id: WS004, customer_id: C004, started_at: "2026-01-16T14:00:00Z", ended_at: "2026-01-16T14:30:00Z", device_type: desktop, campaign_source: organic}
+  - {session_id: WS005, customer_id: C005, started_at: "2026-01-20T18:00:00Z", ended_at: "2026-01-20T18:05:00Z", device_type: mobile, campaign_source: email}
+  - {session_id: WS006, customer_id: C006, started_at: "2026-01-22T13:00:00Z", ended_at: "2026-01-22T13:22:00Z", device_type: tablet, campaign_source: paid_search}
+  - {session_id: WS007, customer_id: C001, started_at: "2026-01-25T10:00:00Z", ended_at: "2026-01-25T10:11:00Z", device_type: mobile, campaign_source: organic}
+  - {session_id: WS008, customer_id: C004, started_at: "2026-01-26T11:00:00Z", ended_at: "2026-01-26T11:09:00Z", device_type: desktop, campaign_source: email}

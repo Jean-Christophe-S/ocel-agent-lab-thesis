@@ -1,0 +1,42 @@
+protocol: thesis-ocel-scoring-v2
+version: 2
+offline_only: true
+development_only: true
+formal_evaluation: false
+description: BatteryVault development diagnostics only; not a thesis evaluation dataset.
+common:
+  type_alignment: fixed global one-to-one source-identity membership; tied assignments
+    get no credit
+  type_aliases: {}
+  e2o_role_aliases: {}
+  o2o_role_aliases: {}
+  o2o_inverse_labels:
+    billed by: bills
+    converted to: converted from
+    covered by: covers
+    delivered by: delivers
+    fulfilled by: fulfills
+    inspected by: inspects
+    received by: receives
+    has revision: revision of
+    settled by: settles
+    used by: uses
+    has item: item of
+    contained in: contains
+    affected by: affects
+    tested by: tests
+    ordered by: orders
+    posted by: posts
+  relation_equivalence_registry_path: thesis_relation_equivalences_v1.yaml
+  primary_relationship_semantics: E2O endpoint membership; O2O unordered endpoint-pair
+    recovery only; qualified business assertions evaluated separately
+datasets:
+  batteryvault:
+    global_object_namespace: BV-
+    source_sha256: sha256:aab7aa9deec6e575ed9363ea51fa7ded86c5965cfa0c7eeecfd9ea7e126236db
+    reference_sha256: sha256:e8aa0ca1507b865a8be38da8bcc6a1a7aba4f8863a9366e143ba9b0027722290
+    source_documentation_sha256: sha256:b7ad256b741c33cc0b874ec4c8e43cec256e9c6df1b67512443563ef3292d3fa
+    reference_relative_path: batteryvault/ground_truth.ocel2.sqlite
+    source_relative_path: batteryvault/source.sqlite
+    accepted_scope: entire supplied database; never trim reference to selected candidate
+    development_known: true

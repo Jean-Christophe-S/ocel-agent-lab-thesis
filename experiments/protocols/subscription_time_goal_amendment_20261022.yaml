@@ -1,0 +1,24 @@
+# Wall-time policy for pipeline attempts under the revised schedule.
+protocol_id: subscription-result-first-time-goal
+parent_protocol: experiments/protocols/subscription_campaign_20261022.yaml
+effective_at: '2026-10-22T00:33:18Z'
+model: gpt-6.1-sol
+reasoning_effort: medium
+scope:
+  original_benchmark_pipeline_slots: [pc2]
+  direct_baselines: unchanged
+  earlier_attempts: retain their original deadlines and outcomes
+  linked_continuations: record each continuation under its own time policy
+wall_time:
+  target_seconds: 1800
+  early_finalization_after_seconds: 1500
+  abort_at_target: false
+  report:
+    - total wall time
+    - time beyond the target
+    - execution segments and pauses where recorded
+completion:
+  priority: complete the supported scope before optional exploration near the target
+  unresolved_coverage: document omissions and uncertainty
+  retained_checks: [source access, evidence budgets, validation, repair limits, recovery lineage]
+  accounting: record overtime separately from outcomes within the target

@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.sqlite binary
+experiments/protocols/thesis_scoring_v2.yaml -text whitespace=cr-at-eol
+experiments/protocols/thesis_relation_equivalences_v1.yaml -text whitespace=cr-at-eol
+datasets/pilot_order_to_cash/dataset.yaml text eol=lf
+experiments/benchmarks/pilot_order_to_cash/*.py text eol=lf
+experiments/benchmarks/pilot_order_to_cash/*.md text eol=lf
+experiments/benchmarks/pilot_order_to_cash/*.yaml text eol=lf
+# Preserve the original bytes verified by the pilot manifest.
+experiments/benchmarks/pilot_order_to_cash/schema_descriptions.yaml -text !eol whitespace=cr-at-eol
+experiments/benchmarks/pilot_order_to_cash/*.json text eol=lf
+experiments/benchmarks/pilot_order_to_cash/reference/*.json text eol=lf
+experiments/benchmarks/pilot_order_to_cash/reference/*.yaml text eol=lf
+experiments/benchmarks/pilot_order_to_cash/reference/*.csv text eol=lf
+experiments/benchmarks/pilot_order_to_cash/reference/facts/*.csv text eol=lf
+experiments/benchmarks/pilot_order_to_cash/**/*.sqlite binary

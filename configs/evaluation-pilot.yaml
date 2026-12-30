@@ -1,0 +1,36 @@
+llm:
+  default_provider: xai
+  default_model: grok-4.5
+  available_models:
+    - grok-4.5
+    - grok-4.6
+    - grok-4.3
+  max_retries: 0
+  request_timeout_seconds: 900
+  temperature: 0.0
+  max_tokens: 4000
+agents:
+  agent_1:
+    mode: llm
+    provider: xai
+    model: grok-4.5
+    temperature: 0.0
+    max_tokens: 4000
+  agent_3:
+    mode: llm
+    provider: xai
+    model: grok-4.5
+    temperature: 0.0
+    max_tokens: 4000
+workflow:
+  human_in_the_loop: true
+  enable_repair: false
+  max_repair_attempts: 1
+  enable_candidate_repair: false
+  max_candidate_repair_attempts: 1
+  candidate_repair_strategy: targeted_llm
+  blueprint_repair_strategy: deterministic_only
+  enable_post_sql_repair: false
+  max_post_sql_repair_attempts: 1
+  materialized_fanout_ratio_threshold: 10.0
+  max_repair_iterations: 1

@@ -1,0 +1,94 @@
+{
+  "target_process": "Order-to-Cash",
+  "extraction_scope": "Customer orders from creation and item entry through shipment, invoicing, and payment receipt.",
+  "object_mappings": [
+    {"object_type": "Order", "source_table": "orders", "object_id_expression": "orders.order_id", "object_role": "primary", "expected_lifecycle_coverage": ["Order Created", "Item Added", "Shipment Sent", "Shipment Delivered", "Invoice Issued", "Payment Received"], "description": "Sales order object."},
+    {"object_type": "Customer", "source_table": "customers", "object_id_expression": "customers.customer_id", "object_role": "context", "expected_lifecycle_coverage": ["Order Created", "Item Added", "Shipment Sent", "Shipment Delivered", "Invoice Issued", "Payment Received"], "description": "Customer master object."},
+    {"object_type": "Item", "source_table": "order_items", "object_id_expression": "order_items.order_item_id", "object_role": "participating", "expected_lifecycle_coverage": ["Item Added"], "description": "Line item belonging to an order."},
+    {"object_type": "Product", "source_table": "products", "object_id_expression": "products.product_id", "object_role": "reference", "expected_lifecycle_coverage": [], "description": "Product referenced by an order item."},
+    {"object_type": "Shipment", "source_table": "shipments", "object_id_expression": "shipments.shipment_id", "object_role": "participating", "expected_lifecycle_coverage": ["Shipment Sent", "Shipment Delivered"], "description": "Shipment fulfilling an order."},
+    {"object_type": "Invoice", "source_table": "invoices", "object_id_expression": "invoices.invoice_id", "object_role": "participating", "expected_lifecycle_coverage": ["Invoice Issued", "Payment Received"], "description": "Invoice object."},
+    {"object_type": "Payment", "source_table": "payments", "object_id_expression": "payments.payment_id", "object_role": "participating", "expected_lifecycle_coverage": ["Payment Received"], "description": "Payment object."}
+  ],
+  "event_mappings": [
+    {"event_type": "Order Created", "activity_label": "Order Created", "source_table": "orders", "event_id_expression": "'order-created-' || CAST(orders.order_id AS TEXT)", "timestamp_expression": "orders.order_created_at", "where_condition": null, "description": null},
+    {"event_type": "Item Added", "activity_label": "Item Added", "source_table": "order_items", "event_id_expression": "'item-added-' || CAST(order_items.order_item_id AS TEXT)", "timestamp_expression": "order_items.item_created_at", "where_condition": null, "description": null},
+    {"event_type": "Shipment Sent", "activity_label": "Shipment Sent", "source_table": "shipments", "event_id_expression": "'shipment-sent-' || CAST(shipments.shipment_id AS TEXT)", "timestamp_expression": "shipments.shipped_at", "where_condition": null, "description": null},
+    {"event_type": "Shipment Delivered", "activity_label": "Shipment Delivered", "source_table": "shipments", "event_id_expression": "'shipment-delivered-' || CAST(shipments.shipment_id AS TEXT)", "timestamp_expression": "shipments.delivered_at", "where_condition": "shipments.delivered_at IS NOT NULL", "description": null},
+    {"event_type": "Invoice Issued", "activity_label": "Invoice Issued", "source_table": "invoices", "event_id_expression": "'invoice-issued-' || CAST(invoices.invoice_id AS TEXT)", "timestamp_expression": "invoices.issued_at", "where_condition": null, "description": null},
+    {"event_type": "Payment Received", "activity_label": "Payment Received", "source_table": "payments", "event_id_expression": "'payment-received-' || CAST(payments.payment_id AS TEXT)", "timestamp_expression": "payments.paid_at", "where_condition": null, "description": null}
+  ],
+  "event_to_object_mappings": [
+    {"event_type": "Order Created", "object_type": "Order", "object_id_expression": "orders.order_id", "qualifier": "creates", "join_path": null},
+    {"event_type": "Order Created", "object_type": "Customer", "object_id_expression": "orders.customer_id", "qualifier": "placed by", "join_path": null},
+    {"event_type": "Item Added", "object_type": "Item", "object_id_expression": "order_items.order_item_id", "qualifier": "creates", "join_path": null},
+    {"event_type": "Item Added", "object_type": "Order", "object_id_expression": "order_items.order_id", "qualifier": "item of", "join_path": "item_to_order"},
+    {"event_type": "Item Added", "object_type": "Customer", "object_id_expression": "orders.customer_id", "qualifier": "placed by", "join_path": "item_to_customer"},
+    {"event_type": "Shipment Sent", "object_type": "Shipment", "object_id_expression": "shipments.shipment_id", "qualifier": "updates", "join_path": null},
+    {"event_type": "Shipment Sent", "object_type": "Order", "object_id_expression": "shipments.order_id", "qualifier": "fulfills", "join_path": "shipment_to_order"},
+    {"event_type": "Shipment Sent", "object_type": "Customer", "object_id_expression": "orders.customer_id", "qualifier": "shipped to", "join_path": "shipment_to_customer"},
+    {"event_type": "Shipment Delivered", "object_type": "Shipment", "object_id_expression": "shipments.shipment_id", "qualifier": "updates", "join_path": null},
+    {"event_type": "Shipment Delivered", "object_type": "Order", "object_id_expression": "shipments.order_id", "qualifier": "fulfills", "join_path": "shipment_to_order"},
+    {"event_type": "Shipment Delivered", "object_type": "Customer", "object_id_expression": "orders.customer_id", "qualifier": "delivered to", "join_path": "shipment_to_customer"},
+    {"event_type": "Invoice Issued", "object_type": "Invoice", "object_id_expression": "invoices.invoice_id", "qualifier": "creates", "join_path": null},
+    {"event_type": "Invoice Issued", "object_type": "Order", "object_id_expression": "invoices.order_id", "qualifier": "bills", "join_path": "invoice_to_order"},
+    {"event_type": "Invoice Issued", "object_type": "Customer", "object_id_expression": "orders.customer_id", "qualifier": "billed to", "join_path": "invoice_to_customer"},
+    {"event_type": "Payment Received", "object_type": "Payment", "object_id_expression": "payments.payment_id", "qualifier": "records", "join_path": null},
+    {"event_type": "Payment Received", "object_type": "Invoice", "object_id_expression": "payments.invoice_id", "qualifier": "settles", "join_path": "payment_to_invoice"},
+    {"event_type": "Payment Received", "object_type": "Order", "object_id_expression": "invoices.order_id", "qualifier": "paid for", "join_path": "payment_to_order"},
+    {"event_type": "Payment Received", "object_type": "Customer", "object_id_expression": "orders.customer_id", "qualifier": "paid by", "join_path": "payment_to_customer"}
+  ],
+  "object_to_object_mappings": [
+    {"source_object_type": "Order", "target_object_type": "Customer", "source_object_id_expression": "orders.order_id", "target_object_id_expression": "orders.customer_id", "qualifier": "placed by", "join_path": "order_to_customer"},
+    {"source_object_type": "Item", "target_object_type": "Order", "source_object_id_expression": "order_items.order_item_id", "target_object_id_expression": "order_items.order_id", "qualifier": "part of", "join_path": "item_to_order"},
+    {"source_object_type": "Item", "target_object_type": "Product", "source_object_id_expression": "order_items.order_item_id", "target_object_id_expression": "order_items.product_id", "qualifier": "refers to", "join_path": "item_to_product"},
+    {"source_object_type": "Shipment", "target_object_type": "Order", "source_object_id_expression": "shipments.shipment_id", "target_object_id_expression": "shipments.order_id", "qualifier": "fulfills", "join_path": "shipment_to_order"},
+    {"source_object_type": "Invoice", "target_object_type": "Order", "source_object_id_expression": "invoices.invoice_id", "target_object_id_expression": "invoices.order_id", "qualifier": "bills", "join_path": "invoice_to_order"},
+    {"source_object_type": "Payment", "target_object_type": "Invoice", "source_object_id_expression": "payments.payment_id", "target_object_id_expression": "payments.invoice_id", "qualifier": "settles", "join_path": "payment_to_invoice"}
+  ],
+  "attribute_mappings": [
+    {"target_scope": "object", "target_type": "Customer", "attribute_name": "customer_name", "source_expression": "customers.customer_name", "description": null},
+    {"target_scope": "object", "target_type": "Customer", "attribute_name": "segment", "source_expression": "customers.segment", "description": null},
+    {"target_scope": "object", "target_type": "Order", "attribute_name": "order_number", "source_expression": "orders.order_number", "description": null},
+    {"target_scope": "object", "target_type": "Order", "attribute_name": "order_status", "source_expression": "orders.order_status", "description": null},
+    {"target_scope": "object", "target_type": "Item", "attribute_name": "quantity", "source_expression": "order_items.quantity", "description": null},
+    {"target_scope": "object", "target_type": "Item", "attribute_name": "unit_price", "source_expression": "order_items.unit_price", "description": null},
+    {"target_scope": "object", "target_type": "Product", "attribute_name": "sku", "source_expression": "products.sku", "description": null},
+    {"target_scope": "object", "target_type": "Product", "attribute_name": "product_name", "source_expression": "products.product_name", "description": null},
+    {"target_scope": "object", "target_type": "Product", "attribute_name": "category", "source_expression": "products.category", "description": null},
+    {"target_scope": "object", "target_type": "Invoice", "attribute_name": "invoice_number", "source_expression": "invoices.invoice_number", "description": null},
+    {"target_scope": "object", "target_type": "Invoice", "attribute_name": "invoice_status", "source_expression": "invoices.invoice_status", "description": null},
+    {"target_scope": "event", "target_type": "Item Added", "attribute_name": "quantity", "source_expression": "order_items.quantity", "description": null},
+    {"target_scope": "event", "target_type": "Item Added", "attribute_name": "unit_price", "source_expression": "order_items.unit_price", "description": null},
+    {"target_scope": "event", "target_type": "Shipment Sent", "attribute_name": "carrier", "source_expression": "shipments.carrier", "description": null},
+    {"target_scope": "event", "target_type": "Shipment Sent", "attribute_name": "tracking_number", "source_expression": "shipments.tracking_number", "description": null},
+    {"target_scope": "event", "target_type": "Invoice Issued", "attribute_name": "amount", "source_expression": "invoices.amount", "description": null},
+    {"target_scope": "event", "target_type": "Payment Received", "attribute_name": "amount", "source_expression": "payments.amount", "description": null},
+    {"target_scope": "event", "target_type": "Payment Received", "attribute_name": "payment_method", "source_expression": "payments.payment_method", "description": null}
+  ],
+  "join_paths": [
+    {"name": "order_to_customer", "base_table": "orders", "joins": [{"table": "customers", "condition": "orders.customer_id = customers.customer_id", "join_type": "inner"}]},
+    {"name": "item_to_order", "base_table": "order_items", "joins": [{"table": "orders", "condition": "order_items.order_id = orders.order_id", "join_type": "inner"}]},
+    {"name": "item_to_product", "base_table": "order_items", "joins": [{"table": "products", "condition": "order_items.product_id = products.product_id", "join_type": "inner"}]},
+    {"name": "item_to_customer", "base_table": "order_items", "joins": [{"table": "orders", "condition": "order_items.order_id = orders.order_id", "join_type": "inner"}, {"table": "customers", "condition": "orders.customer_id = customers.customer_id", "join_type": "inner"}]},
+    {"name": "shipment_to_order", "base_table": "shipments", "joins": [{"table": "orders", "condition": "shipments.order_id = orders.order_id", "join_type": "inner"}]},
+    {"name": "shipment_to_customer", "base_table": "shipments", "joins": [{"table": "orders", "condition": "shipments.order_id = orders.order_id", "join_type": "inner"}, {"table": "customers", "condition": "orders.customer_id = customers.customer_id", "join_type": "inner"}]},
+    {"name": "invoice_to_order", "base_table": "invoices", "joins": [{"table": "orders", "condition": "invoices.order_id = orders.order_id", "join_type": "inner"}]},
+    {"name": "invoice_to_customer", "base_table": "invoices", "joins": [{"table": "orders", "condition": "invoices.order_id = orders.order_id", "join_type": "inner"}, {"table": "customers", "condition": "orders.customer_id = customers.customer_id", "join_type": "inner"}]},
+    {"name": "payment_to_invoice", "base_table": "payments", "joins": [{"table": "invoices", "condition": "payments.invoice_id = invoices.invoice_id", "join_type": "inner"}]},
+    {"name": "payment_to_order", "base_table": "payments", "joins": [{"table": "invoices", "condition": "payments.invoice_id = invoices.invoice_id", "join_type": "inner"}, {"table": "orders", "condition": "invoices.order_id = orders.order_id", "join_type": "inner"}]},
+    {"name": "payment_to_customer", "base_table": "payments", "joins": [{"table": "invoices", "condition": "payments.invoice_id = invoices.invoice_id", "join_type": "inner"}, {"table": "orders", "condition": "invoices.order_id = orders.order_id", "join_type": "inner"}, {"table": "customers", "condition": "orders.customer_id = customers.customer_id", "join_type": "inner"}]}
+  ],
+  "filters": [],
+  "assumptions": [
+    "Each timestamp-bearing source row produces at most one event per configured event mapping.",
+    "Foreign-key values identify persistent OCEL object relationships.",
+    "Shipment Delivered exists only when delivered_at is non-null."
+  ],
+  "uncertainties": [
+    "Order and invoice status columns contain current state rather than historical state changes.",
+    "Partial and repeated payments are represented as individual payment rows without reconciliation semantics.",
+    "Intermediate shipment status changes are not available in the source.",
+    "Customer and product master-data changes are not modeled as events."
+  ]
+}

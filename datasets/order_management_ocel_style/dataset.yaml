@@ -1,0 +1,62 @@
+id: order_management_ocel_style
+name: Order Management OCEL-Style
+version: 0.1.0
+description: Development-only order management SQLite dataset with OCEL-style event and object tables for Agent 1 and workflow testing.
+database: database.sqlite
+development_only: true
+tags:
+  - order-management
+  - ocel-style
+  - sqlite
+  - development
+ground_truth:
+  status: not_available
+  notes: Ground truth is not available; this dataset is for development and Agent 1 testing only.
+tables:
+  event:
+    description: OCEL-style event index table linking event identifiers to event types.
+    columns:
+      ocel_id: Event identifier.
+      ocel_type: Event type key.
+  event_object:
+    description: OCEL-style event-object relation table.
+    columns:
+      ocel_event_id: Event identifier.
+      ocel_object_id: Object identifier.
+      ocel_qualifier: Event-object relation qualifier.
+  object:
+    description: OCEL-style object index table linking object identifiers to object types.
+    columns:
+      ocel_id: Object identifier.
+      ocel_type: Object type key.
+  object_object:
+    description: OCEL-style object-object relation table.
+    columns:
+      ocel_source_id: Source object identifier.
+      ocel_target_id: Target object identifier.
+      ocel_qualifier: Object-object relation qualifier.
+  event_placeorder:
+    description: Event table for place order events.
+    columns:
+      ocel_id: Event identifier.
+      ocel_time: Event timestamp.
+  event_confirmorder:
+    description: Event table for confirm order events.
+    columns:
+      ocel_id: Event identifier.
+      ocel_time: Event timestamp.
+  event_payorder:
+    description: Event table for pay order events.
+    columns:
+      ocel_id: Event identifier.
+      ocel_time: Event timestamp.
+  event_sendpackage:
+    description: Event table for send package events.
+    columns:
+      ocel_id: Event identifier.
+      ocel_time: Event timestamp.
+  event_packagedelivered:
+    description: Event table for package delivered events.
+    columns:
+      ocel_id: Event identifier.
+      ocel_time: Event timestamp.

@@ -1,0 +1,106 @@
+id: mlflow_public
+name: MLflow clock conventions
+description: Test fixture for timestamps documented in the MLflow API.
+database: source.sqlite
+development_only: true
+tables:
+  runs:
+    time_contracts:
+      start_time:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: MLflow RunInfo API defines start_time as Unix milliseconds.
+      end_time:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: MLflow RunInfo API defines end_time as Unix milliseconds; termination does not imply success.
+      deleted_time:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: MLflow deletion time is stored in Unix milliseconds; NULL remains missing.
+    description: Recorded MLflow runs. A terminal run can have FINISHED or FAILED status; an end time does not imply successful training. Clock units follow MLflow RunInfo API documentation.
+    columns:
+      start_time: Unix milliseconds when the run started.
+      end_time: Unix milliseconds when the run ended, including failed runs.
+      deleted_time: Nullable Unix milliseconds of deletion; empty in this snapshot.
+  experiments:
+    time_contracts:
+      creation_time:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: >-
+          MLflow SqlExperiment and SqlAlchemyStore use get_current_time_millis
+          for creation_time; the helper returns milliseconds since the Unix epoch.
+          Source: https://github.com/mlflow/mlflow/blob/0a881c229f6aa5118fd5322f28d2b99f183ad235/mlflow/store/tracking/sqlalchemy_store.py
+      last_update_time:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: >-
+          MLflow SqlAlchemyStore writes last_update_time with get_current_time_millis.
+          This is the last recorded update, not a complete change history.
+          Source: https://github.com/mlflow/mlflow/blob/0a881c229f6aa5118fd5322f28d2b99f183ad235/mlflow/store/tracking/sqlalchemy_store.py
+    description: >-
+      Experiment metadata. Creation and last-update timestamps use the documented
+      MLflow Unix-millisecond clock. Equal values do not prove a separate update;
+      this snapshot does not contain every intermediate change.
+    columns:
+      creation_time: Unix-millisecond creation timestamp from the MLflow SQL producer.
+      last_update_time: Unix-millisecond last recorded update timestamp; not a change history.
+  metrics:
+    time_contracts:
+      timestamp:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: >-
+          SqlMetric.timestamp maps directly to Metric.timestamp, documented as
+          milliseconds since the Unix epoch.
+          Source: https://github.com/mlflow/mlflow/blob/0a881c229f6aa5118fd5322f28d2b99f183ad235/mlflow/entities/metric.py
+    description: Metric observations use the documented MLflow Metric Unix-millisecond clock.
+    columns:
+      timestamp: Recorded metric timestamp in Unix milliseconds.
+  latest_metrics:
+    time_contracts:
+      timestamp:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: >-
+          SqlLatestMetric.timestamp maps directly to Metric.timestamp, documented
+          as milliseconds since the Unix epoch. A latest-value snapshot does not
+          by itself establish an additional measurement occurrence.
+          Source: https://github.com/mlflow/mlflow/blob/0a881c229f6aa5118fd5322f28d2b99f183ad235/mlflow/store/tracking/dbmodels/models.py
+    description: Latest metric snapshot. The timestamp uses the Metric Unix-millisecond clock; verify occurrence identity before merging or counting observations.
+    columns:
+      timestamp: Recorded metric timestamp in Unix milliseconds, not the snapshot extraction time.
+  logged_models:
+    time_contracts:
+      creation_timestamp_ms:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: >-
+          SqlLoggedModel.creation_timestamp_ms maps directly to
+          LoggedModel.creation_timestamp, documented as milliseconds since the Unix epoch.
+          Source: https://github.com/mlflow/mlflow/blob/0a881c229f6aa5118fd5322f28d2b99f183ad235/mlflow/entities/logged_model.py
+      last_updated_timestamp_ms:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: >-
+          SqlLoggedModel.last_updated_timestamp_ms maps directly to
+          LoggedModel.last_updated_timestamp, documented as milliseconds since the Unix epoch.
+          This records the last update, not all intermediate changes.
+          Source: https://github.com/mlflow/mlflow/blob/0a881c229f6aa5118fd5322f28d2b99f183ad235/mlflow/entities/logged_model.py
+    description: Logged-model metadata with documented Unix-millisecond timestamps. The current status and last-update timestamp are not a complete lifecycle history.
+    columns:
+      creation_timestamp_ms: Model creation timestamp in Unix milliseconds.
+      last_updated_timestamp_ms: Last recorded model update timestamp in Unix milliseconds.
+  logged_model_metrics:
+    time_contracts:
+      metric_timestamp_ms:
+        encoding: epoch_milliseconds
+        timezone: UTC
+        justification: >-
+          SqlLoggedModelMetric.metric_timestamp_ms maps directly to
+          Metric.timestamp, documented as milliseconds since the Unix epoch.
+          Source: https://github.com/mlflow/mlflow/blob/0a881c229f6aa5118fd5322f28d2b99f183ad235/mlflow/store/tracking/dbmodels/models.py
+    description: Model-associated metric observations use the Metric Unix-millisecond clock. A shared timestamp alone does not establish identity with another measurement representation.
+    columns:
+      metric_timestamp_ms: Recorded metric timestamp in Unix milliseconds.

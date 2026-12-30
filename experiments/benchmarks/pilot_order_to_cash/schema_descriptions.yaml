@@ -1,0 +1,71 @@
+notes:
+- Descriptions intentionally avoid OCEL roles and relevance labels.
+- Runtime metadata contains no reference paths, accepted answers, or expected counts.
+source: neutral runtime dataset metadata
+tables:
+  customers:
+    columns:
+      country: Customer country code.
+      customer_id: Primary customer identifier.
+      name: Customer display name.
+      segment: Commercial customer segment.
+    description: Customer master records used by commercial operations.
+  invoices:
+    columns:
+      due_date: Planned date on which payment is due.
+      invoice_id: Primary invoice identifier.
+      issued_at: Timestamp recorded when the invoice was issued.
+      issued_by: User responsible for issuing the invoice.
+      order_id: Uniquely invoiced order identifier.
+      total_amount: Total monetary amount of the invoice.
+    description: Invoices issued for commercial orders.
+  order_items:
+    columns:
+      added_at: Timestamp recorded when the line item was added.
+      order_id: Parent order identifier.
+      order_item_id: Primary line-item identifier.
+      product_name: Product display name.
+      quantity: Ordered quantity.
+      unit_price: Unit price recorded for the line item.
+    description: Line items belonging to commercial orders.
+  orders:
+    columns:
+      confirmed_at: Timestamp recorded when the order was confirmed.
+      confirmed_by: User responsible for confirmation.
+      created_at: Timestamp recorded when the order row was created.
+      currency: Currency code used for the order.
+      customer_id: Customer associated with the order.
+      order_id: Primary order identifier.
+      sales_channel: Commercial channel associated with the order.
+      total_amount: Total monetary amount of the order.
+    description: Commercial orders placed by customers.
+  payments:
+    columns:
+      amount: Monetary amount of the payment.
+      invoice_id: Invoice associated with the payment.
+      payment_id: Primary payment identifier.
+      payment_method: Method used for payment.
+      received_at: Timestamp recorded when the payment was received.
+      received_via: Channel through which payment was received.
+    description: Incoming payments allocated to invoices.
+  shipments:
+    columns:
+      carrier: Carrier responsible for transport.
+      created_at: Timestamp recorded when the shipment row was created.
+      delivered_at: Timestamp recorded when delivery occurred.
+      dispatch_warehouse: Warehouse responsible for dispatch.
+      dispatched_at: Timestamp recorded when dispatch occurred.
+      order_id: Order associated with the shipment.
+      shipment_id: Primary shipment identifier.
+      shipped_quantity: Quantity allocated to the shipment.
+    description: Shipment records created to fulfill customer orders.
+  website_sessions:
+    columns:
+      campaign_source: Marketing source associated with the visit.
+      customer_id: Customer associated with the website visit.
+      device_type: Device category used for the visit.
+      ended_at: Timestamp recorded when the visit ended.
+      session_id: Primary website-session identifier.
+      started_at: Timestamp recorded when the visit began.
+    description: Customer website visits collected for digital analytics.
+version: 1.0.0

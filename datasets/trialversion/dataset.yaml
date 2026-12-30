@@ -1,0 +1,8 @@
+id: trialversion
+name: TrialVersion
+description: Synthetic clinical source database with versioned entity records and valid-time relations.
+database: source.sqlite
+source_type: sqlite
+relative_source_path: trialversion/source.sqlite
+development_only: false
+tags: [external, benchmark, relational, sqlite, synthetic]

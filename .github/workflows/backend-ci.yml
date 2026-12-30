@@ -1,0 +1,87 @@
+name: Backend CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests and lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,benchmark]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Test
+        run: pytest
+
+  compose:
+    name: Local example in Docker Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Start backend and frontend
+        run: docker compose up --build --wait --wait-timeout 120
+
+      - name: Test the dashboard proxy and the built-in extraction
+        run: |
+          python - <<'PY'
+          import json
+          import sqlite3
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          base = "http://127.0.0.1:5174"
+          with urlopen(f"{base}/", timeout=10) as response:
+              assert b'id="root"' in response.read()
+          request = Request(
+              f"{base}/workflow/runs?include_artifacts=false",
+              data=json.dumps({
+                  "dataset_id": "mock_order_to_cash",
+                  "agent_1_mode": "mock",
+                  "agent_3_mode": "deterministic",
+                  "manual_process_selection": False,
+              }).encode(),
+              headers={"Content-Type": "application/json"},
+          )
+          with urlopen(request, timeout=120) as response:
+              run = json.load(response)
+          assert run["status"] == "completed", run["status"]
+          path = Path("outputs/runs") / run["run_id"] / "ocel/ocel2.sqlite"
+          with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
+              assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+              assert db.execute("SELECT COUNT(*) FROM event").fetchone() == (21,)
+              assert db.execute("SELECT COUNT(*) FROM object").fetchone() == (27,)
+          PY
+
+      - name: Stop services
+        if: always()
+        run: docker compose down

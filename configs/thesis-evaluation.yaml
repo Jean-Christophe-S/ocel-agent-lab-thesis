@@ -1,0 +1,83 @@
+# Temperature zero is an internal placeholder; unsupported temperature is omitted.
+# Opus catalog checked 2026-10-16: no endpoint advertises temperature.
+# Effective sampling is provider-default and is not numerically controlled.
+llm:
+  default_provider: openrouter
+  default_model: anthropic/claude-opus-5.5
+  available_models:
+  - anthropic/claude-opus-5.5
+  max_retries: 0
+  request_timeout_seconds: 3600
+  temperature: 0.0
+  max_tokens: 65536
+  native_structured_output: false
+  reasoning_effort: medium
+agents:
+  agent_1:
+    mode: llm
+    provider: openrouter
+    model: anthropic/claude-opus-5.5
+    temperature: 0.0
+    max_tokens: 65536
+  agent_3:
+    mode: llm
+    provider: openrouter
+    model: anthropic/claude-opus-5.5
+    temperature: 0.0
+    max_tokens: 128000
+workflow:
+  local_clock_policy: preserve_local
+  human_in_the_loop: false
+  enable_repair: true
+  max_repair_attempts: 3
+  enable_candidate_repair: true
+  max_candidate_repair_attempts: 1
+  candidate_repair_strategy: targeted_llm
+  blueprint_repair_strategy: hybrid
+  enable_post_sql_repair: true
+  max_post_sql_repair_attempts: 2
+  materialized_fanout_ratio_threshold: 10.0
+  max_repair_iterations: 2
+evidence:
+  enabled: true
+  enhanced_profiling_enabled: true
+  adaptive_evidence_enabled: true
+  sql_preview_enabled: true
+  sql_preview_row_limit: 10
+  max_sql_preview_query_bytes: 2097152
+  max_sql_preview_recompiles: 1
+  max_sql_preview_ast_nodes: 2000
+  max_sql_preview_joins: 64
+  max_sql_preview_plan_steps: 250
+  max_sql_preview_estimated_source_rows: 5000000
+  policy_version: '1.0'
+  probe_version: '1.0'
+  summary_version: '1.0'
+  max_rounds_per_stage: 8
+  max_rounds_per_run: 12
+  max_requests_per_round: 30
+  max_queries_per_run: 120
+  max_provider_calls_per_run: 40
+  max_database_milliseconds: 600000
+  max_rows_returned: 20000
+  max_bytes_returned: 20971520
+  max_cells_returned: 200000
+  max_prompt_tokens: 1800000
+  max_candidate_revision_operations: 12
+  max_evidence_bundle_summaries: 6
+  max_evidence_bundle_samples: 3
+  soft_max_total_cost_usd: 15.0
+  query_timeout_milliseconds: 5000
+  sql_preview_timeout_milliseconds: 60000
+  max_rows_per_query: 200
+  max_bytes_per_query: 262144
+  max_cells_per_query: 4000
+  max_joins_per_query: 4
+  max_ctes_per_query: 3
+  max_subquery_depth: 2
+  max_ast_nodes: 250
+  cache_enabled: false
+  cache_raw_results: false
+  cache_statistics: true
+  cache_ttl_seconds: 86400
+  cache_max_bytes: 67108864

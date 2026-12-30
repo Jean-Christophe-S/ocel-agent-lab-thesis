@@ -1,0 +1,179 @@
+object_id,object_type,attribute_name,attribute_value
+P011,Payment,amount,100.00
+P004,Payment,amount,120.00
+P006,Payment,amount,120.00
+P009,Payment,amount,125.00
+P010,Payment,amount,125.00
+P012,Payment,amount,140.00
+P005,Payment,amount,163.00
+P008,Payment,amount,300.00
+P001,Payment,amount,40.00
+P002,Payment,amount,49.00
+P007,Payment,amount,69.00
+P003,Payment,amount,70.00
+S001,Shipment,carrier,DHL
+S003,Shipment,carrier,DHL
+S006,Shipment,carrier,DHL
+S009,Shipment,carrier,DHL
+S013,Shipment,carrier,DHL
+S004,Shipment,carrier,DPD
+S007,Shipment,carrier,DPD
+S010,Shipment,carrier,DPD
+S012,Shipment,carrier,DPD
+S002,Shipment,carrier,UPS
+S005,Shipment,carrier,UPS
+S008,Shipment,carrier,UPS
+S011,Shipment,carrier,UPS
+C006,Customer,country,AT
+C005,Customer,country,BE
+C001,Customer,country,DE
+C004,Customer,country,DE
+C002,Customer,country,FR
+C003,Customer,country,NL
+O001,Order,currency,EUR
+O002,Order,currency,EUR
+O003,Order,currency,EUR
+O004,Order,currency,EUR
+O005,Order,currency,EUR
+O006,Order,currency,EUR
+O007,Order,currency,EUR
+O008,Order,currency,EUR
+O009,Order,currency,EUR
+O010,Order,currency,EUR
+I001,Invoice,due_date,2026-02-05
+I002,Invoice,due_date,2026-02-07
+I003,Invoice,due_date,2026-02-09
+I004,Invoice,due_date,2026-02-11
+I005,Invoice,due_date,2026-02-13
+I006,Invoice,due_date,2026-02-15
+I007,Invoice,due_date,2026-02-17
+I008,Invoice,due_date,2026-02-19
+I009,Invoice,due_date,2026-02-21
+I010,Invoice,due_date,2026-02-23
+C001,Customer,name,Acme Manufacturing
+C002,Customer,name,Blue Retail
+C003,Customer,name,Cedar Health
+C004,Customer,name,Delta Foods
+C005,Customer,name,Elm Logistics
+C006,Customer,name,Fjord Sports
+P001,Payment,payment_method,bank_transfer
+P003,Payment,payment_method,bank_transfer
+P006,Payment,payment_method,bank_transfer
+P009,Payment,payment_method,bank_transfer
+P011,Payment,payment_method,bank_transfer
+P002,Payment,payment_method,card
+P004,Payment,payment_method,card
+P007,Payment,payment_method,card
+P010,Payment,payment_method,card
+P005,Payment,payment_method,direct_debit
+P008,Payment,payment_method,direct_debit
+P012,Payment,payment_method,direct_debit
+OI017,OrderItem,product_name,Annual Subscription
+OI004,OrderItem,product_name,Bracket
+OI002,OrderItem,product_name,Cable Pack
+OI005,OrderItem,product_name,Filter
+OI019,OrderItem,product_name,Helmet
+OI010,OrderItem,product_name,Label Printer
+OI009,OrderItem,product_name,Label Roll
+OI012,OrderItem,product_name,Laces
+OI015,OrderItem,product_name,Monitor
+OI016,OrderItem,product_name,Monitor Stand
+OI014,OrderItem,product_name,Protective Wrap
+OI006,OrderItem,product_name,Pump
+OI008,OrderItem,product_name,Refill
+OI011,OrderItem,product_name,Running Shoes
+OI003,OrderItem,product_name,Sensor
+OI018,OrderItem,product_name,Setup Service
+OI007,OrderItem,product_name,Starter Kit
+OI013,OrderItem,product_name,Storage Crate
+OI020,OrderItem,product_name,Team Jersey
+OI001,OrderItem,product_name,Widget A
+OI001,OrderItem,quantity,1
+OI004,OrderItem,quantity,1
+OI006,OrderItem,quantity,1
+OI007,OrderItem,quantity,1
+OI010,OrderItem,quantity,1
+OI016,OrderItem,quantity,1
+OI017,OrderItem,quantity,1
+OI018,OrderItem,quantity,1
+OI002,OrderItem,quantity,2
+OI003,OrderItem,quantity,2
+OI008,OrderItem,quantity,2
+OI011,OrderItem,quantity,2
+OI012,OrderItem,quantity,2
+OI014,OrderItem,quantity,2
+OI015,OrderItem,quantity,2
+OI019,OrderItem,quantity,2
+OI005,OrderItem,quantity,3
+OI013,OrderItem,quantity,3
+OI020,OrderItem,quantity,3
+OI009,OrderItem,quantity,4
+O004,Order,sales_channel,marketplace
+O007,Order,sales_channel,marketplace
+O010,Order,sales_channel,marketplace
+O002,Order,sales_channel,sales
+O005,Order,sales_channel,sales
+O008,Order,sales_channel,sales
+O001,Order,sales_channel,web
+O003,Order,sales_channel,web
+O006,Order,sales_channel,web
+O009,Order,sales_channel,web
+C001,Customer,segment,enterprise
+C003,Customer,segment,enterprise
+C002,Customer,segment,mid-market
+C005,Customer,segment,mid-market
+C004,Customer,segment,smb
+C006,Customer,segment,smb
+S009,Shipment,shipped_quantity,1
+S007,Shipment,shipped_quantity,2
+S010,Shipment,shipped_quantity,2
+S011,Shipment,shipped_quantity,2
+S012,Shipment,shipped_quantity,2
+S001,Shipment,shipped_quantity,3
+S002,Shipment,shipped_quantity,3
+S004,Shipment,shipped_quantity,3
+S008,Shipment,shipped_quantity,3
+S013,Shipment,shipped_quantity,3
+S003,Shipment,shipped_quantity,4
+S006,Shipment,shipped_quantity,4
+S005,Shipment,shipped_quantity,5
+I004,Invoice,total_amount,120.00
+I006,Invoice,total_amount,120.00
+O004,Order,total_amount,120.00
+O006,Order,total_amount,120.00
+I005,Invoice,total_amount,163.00
+O005,Order,total_amount,163.00
+I010,Invoice,total_amount,240.00
+O010,Order,total_amount,240.00
+I009,Invoice,total_amount,250.00
+O009,Order,total_amount,250.00
+I008,Invoice,total_amount,300.00
+O008,Order,total_amount,300.00
+I001,Invoice,total_amount,40.00
+O001,Order,total_amount,40.00
+I002,Invoice,total_amount,49.00
+O002,Order,total_amount,49.00
+I007,Invoice,total_amount,69.00
+O007,Order,total_amount,69.00
+I003,Invoice,total_amount,70.00
+O003,Order,total_amount,70.00
+OI008,OrderItem,unit_price,10.05
+OI004,OrderItem,unit_price,12.00
+OI015,OrderItem,unit_price,120.00
+OI010,OrderItem,unit_price,150.00
+OI003,OrderItem,unit_price,18.50
+OI017,OrderItem,unit_price,199.00
+OI013,OrderItem,unit_price,20.00
+OI001,OrderItem,unit_price,25.00
+OI009,OrderItem,unit_price,3.25
+OI020,OrderItem,unit_price,30.00
+OI014,OrderItem,unit_price,4.50
+OI006,OrderItem,unit_price,42.25
+OI012,OrderItem,unit_price,5.00
+OI018,OrderItem,unit_price,51.00
+OI011,OrderItem,unit_price,55.00
+OI016,OrderItem,unit_price,60.00
+OI002,OrderItem,unit_price,7.50
+OI019,OrderItem,unit_price,75.00
+OI005,OrderItem,unit_price,9.25
+OI007,OrderItem,unit_price,99.90

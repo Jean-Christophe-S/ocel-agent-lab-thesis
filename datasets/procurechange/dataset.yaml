@@ -1,0 +1,8 @@
+id: procurechange
+name: ProcureChange
+description: Synthetic procurement source database with change documents and application records.
+database: source.sqlite
+source_type: sqlite
+relative_source_path: procurechange/source.sqlite
+development_only: false
+tags: [external, benchmark, relational, sqlite, synthetic]

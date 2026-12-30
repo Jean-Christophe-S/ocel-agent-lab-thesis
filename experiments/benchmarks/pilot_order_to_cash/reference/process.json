@@ -1,0 +1,30 @@
+{
+  "justification": "Reviewed evaluator input for conditional Agent-3 evaluation. The selected scope covers completed order-to-cash executions and excludes connected website analytics.",
+  "rejected_candidates_summary": [],
+  "selected_candidate": {
+    "assumptions": [
+      "The process starts at order creation and ends after complete delivery and payment.",
+      "Invoice due dates are planned dates rather than observed process events.",
+      "Website sessions are connected customer data outside the process boundary."
+    ],
+    "confidence": 1.0,
+    "description": "Order creation and confirmation through item handling, invoicing, fulfillment, delivery, and payment.",
+    "event_hints": [
+      {"confidence": 1.0, "event_type": "Order Created", "originating_issue_ids": [], "rationale": "Observed order creation timestamp.", "source_table": "orders", "timestamp_column": "created_at"},
+      {"confidence": 1.0, "event_type": "Order Confirmed", "originating_issue_ids": [], "rationale": "Observed order confirmation timestamp.", "source_table": "orders", "timestamp_column": "confirmed_at"},
+      {"confidence": 1.0, "event_type": "Item Added", "originating_issue_ids": [], "rationale": "Observed line-item addition timestamp.", "source_table": "order_items", "timestamp_column": "added_at"},
+      {"confidence": 1.0, "event_type": "Invoice Issued", "originating_issue_ids": [], "rationale": "Observed invoice issuance timestamp.", "source_table": "invoices", "timestamp_column": "issued_at"},
+      {"confidence": 1.0, "event_type": "Shipment Created", "originating_issue_ids": [], "rationale": "Observed shipment creation timestamp.", "source_table": "shipments", "timestamp_column": "created_at"},
+      {"confidence": 1.0, "event_type": "Shipment Dispatched", "originating_issue_ids": [], "rationale": "Observed shipment dispatch timestamp.", "source_table": "shipments", "timestamp_column": "dispatched_at"},
+      {"confidence": 1.0, "event_type": "Shipment Delivered", "originating_issue_ids": [], "rationale": "Observed shipment delivery timestamp.", "source_table": "shipments", "timestamp_column": "delivered_at"},
+      {"confidence": 1.0, "event_type": "Payment Received", "originating_issue_ids": [], "rationale": "Observed payment receipt timestamp.", "source_table": "payments", "timestamp_column": "received_at"}
+    ],
+    "main_object_types": ["Customer", "Order", "OrderItem", "Shipment", "Invoice", "Payment"],
+    "name": "Order-to-Cash",
+    "possible_event_types": ["Order Created", "Order Confirmed", "Item Added", "Invoice Issued", "Shipment Created", "Shipment Dispatched", "Shipment Delivered", "Payment Received"],
+    "relevant_tables": ["customers", "orders", "order_items", "shipments", "invoices", "payments"],
+    "risks": []
+  },
+  "selected_process_name": "Order-to-Cash",
+  "selection_mode": "human"
+}

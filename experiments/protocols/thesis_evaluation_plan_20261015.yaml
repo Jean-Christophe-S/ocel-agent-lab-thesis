@@ -1,0 +1,163 @@
+# Public summary of the executed study, incorporating the October protocol amendments.
+# The freeze and subscription tools read the assignment and documentation policy below.
+protocol_id: thesis-evaluation-20261015
+kind: public_protocol_summary
+status: completed
+executable: false
+allow_real_llm: false
+configuration_file: configs/thesis-evaluation.yaml
+scoring_profile: experiments/protocols/thesis_scoring_v2.yaml
+amendments:
+  subscription: experiments/protocols/subscription_campaign_20261022.yaml
+  time_goal: experiments/protocols/subscription_time_goal_amendment_20261022.yaml
+  clock_continuation: experiments/protocols/procurechange_timestamp_continuation_20261021.yaml
+run_matrix:
+  ground_truth:
+    - dataset: ForgeFlow
+      pipeline_runs: 3
+      codex_runs: 3
+      development_known: true
+    - dataset: TrialVersion
+      pipeline_runs: 3
+      codex_runs: 3
+      development_known: false
+    - dataset: ProcureChange
+      pipeline_runs: 3
+      codex_runs: 3
+      development_known: false
+  exploratory_case_studies:
+    - dataset: openf1_abu_dhabi_2025
+      pipeline_runs: 1
+      codex_runs: 0
+      ground_truth_f1: false
+    - dataset: chicago_council_200
+      pipeline_runs: 1
+      codex_runs: 0
+      ground_truth_f1: false
+  totals:
+    pipeline: 11
+    codex: 9
+    evaluation_end_to_end_runs: 20
+    count_continuations_as_new_attempts: false
+pipeline_settings:
+  provider: openrouter
+  model: anthropic/claude-opus-5.5
+  reasoning_effort: medium
+  temperature_policy: omit_parameter_use_provider_default
+  runs_per_benchmark: 1
+  subscription_variant:
+    model: gpt-6.1-sol
+    reasoning_effort: medium
+    runs_per_benchmark: 2
+    runs_per_case_study: 1
+    transport: fresh Codex agent for each model request
+  sample_limit: 3
+  enable_evidence: true
+  enable_enhanced_profiling: true
+  enable_adaptive_evidence: true
+  enable_sql_preview: true
+  enable_candidate_repair: true
+  candidate_repair_strategy: targeted_llm
+  max_candidate_repair_attempts: 1
+  enable_repair: true
+  blueprint_repair_strategy: hybrid
+  max_repair_attempts: 3
+  enable_post_sql_repair: true
+  max_post_sql_repair_attempts: 2
+codex_settings:
+  model: gpt-6.1-sol
+  reasoning_effort: medium
+  runs_per_benchmark: 3
+  prompt: experiments/protocols/codex_benchmark_prompt_v2.txt
+  input_files: [prompt.txt, source.sqlite]
+  initial_profiles: false
+  isolation: instruction_scoped_shared_filesystem
+  blueprint_requirement: false
+common_conditions:
+  source_databases: byte_identical_snapshots
+  reference_scope: entire database
+  fresh_state_per_run: true
+  best_of_selection: false
+  silent_model_fallback: false
+  forbidden_extraction_context:
+    - ground_truth
+    - generators
+    - reference_sql
+    - flattened_case_exports
+    - additional_domain_or_source_system_documentation
+    - curated_dataset_descriptions_and_column_meanings
+    - manually_declared_time_and_calendar_contracts
+  process_scope_and_selection_policy:
+    selection: most distinct relevant tables, then highest confidence, then first in candidate order
+    missed_reference_facts: false_negatives
+  extraction_assignment_text: Extract the database-wide observed process evidence
+    into an inspectable OCEL 2.0 with events, objects, source-grounded E2O and O2O,
+    and typed attributes. Preserve source identity and time provenance. Use specific
+    per-link roles and business predicates where supported; otherwise retain a checked
+    weaker source association and disclose its unknown meaning/direction. Do not invent
+    events, relations, timestamps or history. Report unsupported or ambiguous interpretations.
+    No blueprint or SQL requirement is imposed on Codex.
+  initial_context:
+    source_documentation_policy: none
+    dataset_manager: experiments.evaluation.source_context.SourceOnlyEvaluationDatasetManager
+    pipeline: schema, sample rows and database profiles with bounded evidence requests
+    direct_codex: prompt and source database only
+    source_clock_policy: preserve_local
+budget_matching:
+  design: separate_limits_by_configuration
+  codex_time_limit_seconds: 1800
+  sol_pipeline_benchmark_limit_seconds: 1800
+  sol_pipeline_exceptions:
+    pc2:
+      target_seconds: 1800
+      abort_at_target: false
+  token_matching: false
+  missing_usage: unknown
+evaluation:
+  source_of_facts: original SQLite export before import
+  reference_use: offline after extraction
+  technical_validity:
+    nonempty_event_and_object_tables: true
+    sqlite_integrity_and_foreign_key_checks: true
+    required_relational_constraints: 24
+    event_times: explicit offset or UTC designator
+    pm4py_import: required
+    report_changes_in_counts: true
+  attempt_outcomes:
+    R: valid original export
+    C: continuation linked to its original attempt
+    P: diagnostic partial export
+    primary_success_denominator: all original attempts
+    include_continuations_in_original_success_rate: false
+    include_partial_exports_in_success_rate: false
+  primary_metrics:
+    measures: [precision, recall, f1]
+    fact_families: [objects, events, unqualified_e2o, o2o_endpoint_pairs]
+  matching:
+    object: full global key or explicit source table and key
+    event: source table, record key and exact normalized occurrence time
+    types: global one-to-one assignment, excluding ambiguous matches
+    unqualified_e2o: distinct event and object endpoints
+    o2o_endpoint_pairs: unordered object pairs
+    qualified_relationships: use the frozen relation registry and inverse rules
+    attributes: aligned owner, normalized attribute name, typed value and change time where applicable
+  empty_category_conventions:
+    reference_nonempty_prediction_empty: {precision: 0, recall: 0, f1: 0}
+    reference_empty_prediction_nonempty: {precision: 0, recall: null, f1: 0}
+    both_empty: {precision: null, recall: null, f1: null}
+  process_structure:
+    metric: distinct directly-follows edges by object type and aligned activity pair
+    tied_timestamp_rule: only adjacent time groups containing exactly one event each contribute edges
+    bridge_excluded_groups: false
+    start_end_markers: false
+    edge_weights: false
+  case_studies:
+    assessment: source checks and interpretation of object histories
+    ground_truth_f1: false
+repair_analysis:
+  method: paired replay of the saved blueprint before and after the accepted patch
+  dataset: forgeflow
+  pairs: 1
+  independent_runs: 0
+  new_llm_calls: 0
+  scorer: experiments.evaluation.ocel_scoring

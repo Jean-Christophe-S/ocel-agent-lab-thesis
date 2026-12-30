@@ -1,0 +1,344 @@
+registry_id: pilot-o2c-semantic-equivalence
+registry_version: 1.0-rc1
+protocol_version: 3.0-rc1
+frozen_before_formal_evaluation: true
+development_status: >-
+  Developed and tested on the pilot Order-to-Cash development benchmark. It is
+  frozen for protocol 3.0-rc1 runs but has not been validated on a held-out
+  benchmark and must not be described as externally validated.
+
+processes:
+  - rule_id: process-o2c-001
+    concept_id: process:order-to-cash
+    canonical_label: Order-to-Cash
+    accepted_labels: [O2C, Order2Cash, Order 2 Cash, Sales Order to Cash]
+    basis: reviewed_reference
+    provenance: [reference/process.json, reference/accepted_alternatives.yaml]
+    status: accepted
+    scope: [pilot_order_to_cash]
+
+object_types:
+  - rule_id: object-customer-001
+    concept_id: object:customer
+    canonical_label: Customer
+    accepted_labels: [Client, Business Customer]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: object-order-001
+    concept_id: object:order
+    canonical_label: Order
+    accepted_labels: [SalesOrder, Sales Order, CustomerOrder, Customer Order]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: object-order-item-001
+    concept_id: object:order-item
+    canonical_label: OrderItem
+    accepted_labels: [Order Item, LineItem, Line Item, OrderLine, Order Line, SalesOrderItem, Sales Order Item, SalesOrderLine, Sales Order Line]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: object-shipment-001
+    concept_id: object:shipment
+    canonical_label: Shipment
+    accepted_labels: [Delivery, Delivery Object, Shipping Order, Consignment]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: object-invoice-001
+    concept_id: object:invoice
+    canonical_label: Invoice
+    accepted_labels: [SalesInvoice, Sales Invoice, CustomerInvoice, Customer Invoice, BillingDocument, Billing Document]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: object-payment-001
+    concept_id: object:payment
+    canonical_label: Payment
+    accepted_labels: [IncomingPayment, Incoming Payment, Customer Payment, Payment Transaction]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+
+event_types:
+  - rule_id: event-order-created-001
+    concept_id: event:order-created
+    canonical_label: Order Created
+    accepted_labels: [Create Order, Order Creation, Sales Order Created, Create Sales Order, Sales Order Creation, Customer Order Created]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: event-order-confirmed-001
+    concept_id: event:order-confirmed
+    canonical_label: Order Confirmed
+    accepted_labels: [Confirm Order, Order Confirmation, Sales Order Confirmed, Confirm Sales Order, Sales Order Confirmation, Customer Order Confirmed]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: event-item-added-001
+    concept_id: event:item-added
+    canonical_label: Item Added
+    accepted_labels: [Add Order Item, Order Item Added, Add Line Item, Line Item Added, Add Order Line, Order Line Added, Sales Order Item Added, Sales Order Line Added]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: event-invoice-issued-001
+    concept_id: event:invoice-issued
+    canonical_label: Invoice Issued
+    accepted_labels: [Issue Invoice, Invoice Issuance, Sales Invoice Issued, Issue Sales Invoice, Customer Invoice Issued, Billing Document Issued]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: event-shipment-created-001
+    concept_id: event:shipment-created
+    canonical_label: Shipment Created
+    accepted_labels: [Create Shipment, Shipment Creation, Delivery Created, Create Delivery, Delivery Creation, Shipping Order Created]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: event-shipment-dispatched-001
+    concept_id: event:shipment-dispatched
+    canonical_label: Shipment Dispatched
+    accepted_labels: [Dispatch Shipment, Shipment Dispatch, Shipment Sent, Send Shipment, Delivery Dispatched, Dispatch Delivery, Delivery Sent]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: event-shipment-delivered-001
+    concept_id: event:shipment-delivered
+    canonical_label: Shipment Delivered
+    accepted_labels: [Deliver Shipment, Shipment Delivery, Shipment Delivery Completed, Delivery Completed, Delivery Confirmed, Goods Delivered]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: event-payment-received-001
+    concept_id: event:payment-received
+    canonical_label: Payment Received
+    accepted_labels: [Receive Payment, Payment Receipt, Incoming Payment Received, Receive Incoming Payment, Customer Payment Received, Payment Collected]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+
+attributes:
+  - rule_id: attribute-name-001
+    concept_id: attribute:name
+    canonical_label: name
+    accepted_labels: [customer name]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-country-001
+    concept_id: attribute:country
+    canonical_label: country
+    accepted_labels: [country code]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-segment-001
+    concept_id: attribute:segment
+    canonical_label: segment
+    accepted_labels: [customer segment]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-sales-channel-001
+    concept_id: attribute:sales-channel
+    canonical_label: sales_channel
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-currency-001
+    concept_id: attribute:currency
+    canonical_label: currency
+    accepted_labels: [currency code]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-total-amount-001
+    concept_id: attribute:total-amount
+    canonical_label: total_amount
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-product-name-001
+    concept_id: attribute:product-name
+    canonical_label: product_name
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-quantity-001
+    concept_id: attribute:quantity
+    canonical_label: quantity
+    accepted_labels: [item quantity]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-unit-price-001
+    concept_id: attribute:unit-price
+    canonical_label: unit_price
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-carrier-001
+    concept_id: attribute:carrier
+    canonical_label: carrier
+    accepted_labels: [shipping carrier]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-shipped-quantity-001
+    concept_id: attribute:shipped-quantity
+    canonical_label: shipped_quantity
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-due-date-001
+    concept_id: attribute:due-date
+    canonical_label: due_date
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-amount-001
+    concept_id: attribute:amount
+    canonical_label: amount
+    accepted_labels: [payment amount]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-payment-method-001
+    concept_id: attribute:payment-method
+    canonical_label: payment_method
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-confirmed-by-001
+    concept_id: attribute:confirmed-by
+    canonical_label: confirmed_by
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-issued-by-001
+    concept_id: attribute:issued-by
+    canonical_label: issued_by
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-received-via-001
+    concept_id: attribute:received-via
+    canonical_label: received_via
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+  - rule_id: attribute-dispatch-location-001
+    concept_id: attribute:dispatch-location
+    canonical_label: dispatch_warehouse
+    accepted_labels: []
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json]
+    scope: [pilot_order_to_cash]
+
+e2o_roles:
+  - rule_id: e2o-role-customer-001
+    concept_id: e2o-role:customer
+    canonical_label: customer
+    accepted_labels: [client, ordering customer, order customer]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: e2o-role-order-001
+    concept_id: e2o-role:order
+    canonical_label: order
+    accepted_labels: [sales order, customer order]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: e2o-role-order-item-001
+    concept_id: e2o-role:order-item
+    canonical_label: order item
+    accepted_labels: [line item, order line, sales order item, sales order line]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: e2o-role-shipment-001
+    concept_id: e2o-role:shipment
+    canonical_label: shipment
+    accepted_labels: [delivery, shipping order, consignment]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: e2o-role-invoice-001
+    concept_id: e2o-role:invoice
+    canonical_label: invoice
+    accepted_labels: [sales invoice, customer invoice, billing document]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: e2o-role-payment-001
+    concept_id: e2o-role:payment
+    canonical_label: payment
+    accepted_labels: [incoming payment, customer payment, payment transaction]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+
+o2o_relations:
+  - rule_id: o2o-customer-order-001
+    concept_id: o2o:customer-places-order
+    canonical_forward_label: places
+    forward_labels: [submits, places order, submits order]
+    inverse_labels: [placed by, submitted by]
+    source_object_concepts: [object:customer]
+    target_object_concepts: [object:order]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: o2o-order-item-001
+    concept_id: o2o:order-contains-item
+    canonical_forward_label: contains
+    forward_labels: [includes, comprises, contains item, contains line item]
+    inverse_labels: [part of, belongs to order]
+    source_object_concepts: [object:order]
+    target_object_concepts: [object:order-item]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: o2o-order-shipment-001
+    concept_id: o2o:order-fulfilled-by-shipment
+    canonical_forward_label: fulfilled by
+    forward_labels: [fulfilled through, fulfilled via, shipped in, delivered through]
+    inverse_labels: [fulfills, ships order]
+    source_object_concepts: [object:order]
+    target_object_concepts: [object:shipment]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: o2o-order-invoice-001
+    concept_id: o2o:order-billed-by-invoice
+    canonical_forward_label: billed by
+    forward_labels: [invoiced by, billed through, invoiced through]
+    inverse_labels: [bills, invoices]
+    source_object_concepts: [object:order]
+    target_object_concepts: [object:invoice]
+    basis: reviewed_reference
+    provenance: [reference/blueprint.json, reference/accepted_alternatives.yaml]
+    scope: [pilot_order_to_cash]
+  - rule_id: o2o-invoice-payment-001
+    concept_id: o2o:invoice-settled-by-payment
+    canonical_forward_label: settled by
+    forward_labels: [paid by, settled through, paid through]
+    inverse_labels: [settles, pays invoice]
+    source_object_concepts: [object:invoice]
+    target_object_concepts: [object:payment]
+    basis: protocol_decision
+    provenance: [reference/blueprint.json, evaluation_protocol_v3.md]
+    scope: [pilot_order_to_cash]

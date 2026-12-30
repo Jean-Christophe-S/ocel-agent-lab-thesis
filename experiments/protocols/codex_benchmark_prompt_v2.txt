@@ -1,0 +1,44 @@
+Extract the database-wide observed process evidence into an inspectable
+OCEL 2.0 with events, objects, source-grounded E2O and O2O, and typed
+attributes. Preserve source identity and time provenance. Use specific
+per-link roles and business predicates where supported; otherwise retain
+a checked weaker source association and disclose its unknown
+meaning/direction. Do not invent events, relations, timestamps or
+history. Report unsupported or ambiguous interpretations.
+No blueprint or SQL requirement is imposed on Codex.
+
+Inputs:
+- source.sqlite: the source database, read-only.
+- Preinstalled tools and libraries are available for implementation
+  and validation. No additional documentation or profiles are supplied.
+
+Investigate the supplied database and implement the extraction
+autonomously. Choose your own approach and intermediate representations.
+The requested scope is database-wide; explain any exclusions or
+unresolved parts rather than silently narrowing the task.
+
+General model knowledge may support interpretations. Distinguish
+observed evidence from inferred meaning and disclose uncertainty.
+Choose human-readable activity and object-type names where justified.
+
+Deliver:
+1. ocel2.sqlite — the resulting OCEL 2.0 SQLite export.
+2. A reproducible extraction script and its execution instructions.
+3. findings.md — a short explanation of the extracted scope, source
+   mappings, exclusions, assumptions and validation results.
+4. uncertainties.md — unresolved or inferred interpretations, with
+   their source evidence and affected output elements.
+
+Retain traceable source provenance: complete object source keys, or
+source_table/source_pk; for events, source_table and source_record_id
+or source_pk. Arbitrary export identifiers are allowed.
+
+Validate the stored export, including OCEL 2.0 conformance and import
+with PM4Py. Correct problems autonomously without requesting human
+guidance. The task has an externally enforced 30-minute wall-time limit;
+finish the export and report within that limit.
+
+Do not modify source.sqlite. Do not access pipeline code, ground truth,
+generators, reference SQL, previous runs or additional domain documents.
+Do not use web research, external LLM services or additional agents.
+Keep generated files in the assigned output directory.

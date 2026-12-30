@@ -1,0 +1,55 @@
+evaluation_id: pilot-o2c-2.0-rc1
+dataset_id: pilot_order_to_cash
+benchmark_data_version: 1.0-rc1
+reference_version: 1.0-rc1
+scorer_protocol_version: 2.0-rc1
+reference_review_state: pending_human_semantic_review
+seed: 20260818
+allow_real_llm: false
+preserve_all_runs: true
+best_of_selection: false
+minimum_repetitions_per_cell: 5
+conditions:
+  - name: reviewed-selection-repair-off
+    repetitions: 5
+    process_selection: reviewed
+    agent_1: not_executed
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: not_applicable
+    blueprint_repair: false
+    post_sql_repair: false
+  - name: reviewed-selection-repair-on
+    repetitions: 5
+    process_selection: reviewed
+    agent_1: not_executed
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: not_applicable
+    blueprint_repair: true
+    post_sql_repair: false
+  - name: end-to-end-repair-off
+    repetitions: 5
+    process_selection: automatic_top_1
+    agent_1: llm
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: false
+    blueprint_repair: false
+    post_sql_repair: false
+  - name: end-to-end-repair-on
+    repetitions: 5
+    process_selection: automatic_top_1
+    agent_1: llm
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: true
+    blueprint_repair: true
+    post_sql_repair: true
+dataset_roles:
+  pilot_order_to_cash: development_benchmark
+  venue_operations_relational: development_regression
+  future_benchmark: held_out_after_policy_freeze
+outputs:
+  detail: evaluation_detail.json
+  summary: evaluation_summary.csv

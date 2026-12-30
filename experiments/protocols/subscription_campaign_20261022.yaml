@@ -1,0 +1,56 @@
+# Public execution summary for the subscription-backed part of the study.
+protocol_id: thesis-subscription-campaign
+kind: execution_amendment
+parent_protocol: experiments/protocols/thesis_evaluation_plan_20261015.yaml
+model: gpt-6.1-sol
+reasoning_effort: medium
+authentication: ChatGPT subscription
+silent_model_fallback: false
+api_provider_inference_calls_allowed: 0
+wall_time_limit_seconds: 1800
+time_goal_amendment: experiments/protocols/subscription_time_goal_amendment_20261022.yaml
+token_matching: false
+token_usage: record when observable, otherwise unknown
+baseline:
+  repetitions_per_dataset: 3
+  datasets: [forgeflow, trialversion, procurechange]
+  total: 9
+  prompt: experiments/protocols/codex_benchmark_prompt_v2.txt
+  supplied_inputs: generic prompt and source.sqlite only
+  initial_profiles: false
+  ground_truth_and_pipeline_access: forbidden
+  transport: one fresh Codex agent per extraction
+  isolation: fresh context and source-only working directory on a shared filesystem
+  os_enforced_isolation: false
+  required_outputs: [ocel2.sqlite, extraction script, instructions, findings.md, uncertainties.md]
+pipeline:
+  transport: one fresh Codex agent per model request using the workflow mailbox
+  ground_truth_repetitions_per_dataset: 2
+  ground_truth_datasets: [forgeflow, trialversion, procurechange]
+  exploratory_datasets: [openf1_abu_dhabi_2025, chicago_council_200]
+  total: 8
+  source_context: database schema, samples, profiles and bounded evidence
+  source_documentation_policy: none
+  schema_sample_limit: 3
+  selection: most distinct relevant tables, then highest confidence, then first in candidate order
+  settings: configs/thesis-evaluation.yaml
+  overrides: model, transport and usage accounting
+scoring:
+  implementation: experiments/evaluation/ocel_scoring.py
+  profile: experiments/protocols/thesis_scoring_v2.yaml
+  registry: experiments/protocols/thesis_relation_equivalences_v1.yaml
+  exploratory_ground_truth_scores: false
+recovery:
+  original_outcome: preserve the first result and its failure stage
+  interrupted_transport: reconstruct the same request and retain the original deadline
+  checkpoint_continuation:
+    condition: recorded pipeline failure or timeout
+    independent_repetition: false
+    mechanism: resume from a saved workflow checkpoint
+    model: gpt-6.1-sol
+    reasoning_effort: medium
+    retain_accepted_selection: true
+    human_semantic_corrections: false
+    initial_allowance_seconds: 1800
+    revisions: record implementation changes and preserve earlier attempts
+    accounting: report parent and linked continuation separately

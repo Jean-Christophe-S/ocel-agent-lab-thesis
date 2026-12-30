@@ -1,0 +1,394 @@
+{
+  "column_info": {
+    "name": "order_id",
+    "data_type": "integer",
+    "nullable": false,
+    "is_primary_key": true,
+    "description": "Primary order identifier",
+    "metadata": {
+      "source_system": "erp"
+    }
+  },
+  "foreign_key_info": {
+    "source_table": "order_items",
+    "source_columns": ["order_id"],
+    "target_table": "orders",
+    "target_columns": ["order_id"],
+    "constraint_name": "fk_order_items_orders",
+    "description": "Order item to order relationship",
+    "metadata": {}
+  },
+  "table_info": {
+    "name": "orders",
+    "columns": [
+      {
+        "name": "order_id",
+        "data_type": "integer",
+        "nullable": false,
+        "is_primary_key": true,
+        "description": "Primary order identifier",
+        "metadata": {}
+      },
+      {
+        "name": "created_at",
+        "data_type": "timestamp",
+        "nullable": false,
+        "is_primary_key": false,
+        "description": "Order creation timestamp",
+        "metadata": {}
+      }
+    ],
+    "primary_key": ["order_id"],
+    "foreign_keys": [],
+    "sample_rows": [
+      {
+        "order_id": 1001,
+        "created_at": "2026-01-05T09:15:00Z"
+      }
+    ],
+    "row_count": 1,
+    "description": "Order header table",
+    "metadata": {
+      "business_owner": "sales"
+    }
+  },
+  "schema_context": {
+    "tables": [
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "data_type": "integer",
+            "nullable": false,
+            "is_primary_key": true,
+            "description": "Primary order identifier",
+            "metadata": {}
+          },
+          {
+            "name": "created_at",
+            "data_type": "timestamp",
+            "nullable": false,
+            "is_primary_key": false,
+            "description": "Order creation timestamp",
+            "metadata": {}
+          },
+          {
+            "name": "customer_id",
+            "data_type": "integer",
+            "nullable": false,
+            "is_primary_key": false,
+            "description": "Customer identifier",
+            "metadata": {}
+          }
+        ],
+        "primary_key": ["order_id"],
+        "foreign_keys": [],
+        "sample_rows": [
+          {
+            "order_id": 1001,
+            "created_at": "2026-01-05T09:15:00Z",
+            "customer_id": 501
+          }
+        ],
+        "row_count": 1,
+        "description": "Order header table",
+        "metadata": {}
+      },
+      {
+        "name": "order_items",
+        "columns": [
+          {
+            "name": "order_item_id",
+            "data_type": "integer",
+            "nullable": false,
+            "is_primary_key": true,
+            "description": "Primary order item identifier",
+            "metadata": {}
+          },
+          {
+            "name": "order_id",
+            "data_type": "integer",
+            "nullable": false,
+            "is_primary_key": false,
+            "description": "Order identifier",
+            "metadata": {}
+          },
+          {
+            "name": "product_id",
+            "data_type": "integer",
+            "nullable": false,
+            "is_primary_key": false,
+            "description": "Product identifier",
+            "metadata": {}
+          }
+        ],
+        "primary_key": ["order_item_id"],
+        "foreign_keys": [
+          {
+            "source_table": "order_items",
+            "source_columns": ["order_id"],
+            "target_table": "orders",
+            "target_columns": ["order_id"],
+            "constraint_name": "fk_order_items_orders",
+            "description": "Order item to order relationship",
+            "metadata": {}
+          }
+        ],
+        "sample_rows": [
+          {
+            "order_item_id": 9001,
+            "order_id": 1001,
+            "product_id": 3001
+          }
+        ],
+        "row_count": 1,
+        "description": "Order line item table",
+        "metadata": {}
+      }
+    ],
+    "foreign_keys": [],
+    "metadata": {
+      "database": "example_sales"
+    }
+  },
+  "process_candidate": {
+    "name": "Order fulfillment",
+    "description": "Customer orders progress from creation to item handling.",
+    "relevant_tables": ["orders", "order_items"],
+    "main_object_types": ["Order", "OrderItem"],
+    "possible_event_types": ["Order Created", "Item Added"],
+    "confidence": 0.82,
+    "assumptions": ["created_at represents order creation"],
+    "risks": ["shipment data is not present in the sample schema"]
+  },
+  "process_candidate_list": {
+    "candidates": [
+      {
+        "name": "Order fulfillment",
+        "description": "Customer orders progress from creation to item handling.",
+        "relevant_tables": ["orders", "order_items"],
+        "main_object_types": ["Order", "OrderItem"],
+        "possible_event_types": ["Order Created", "Item Added"],
+        "confidence": 0.82,
+        "assumptions": ["created_at represents order creation"],
+        "risks": ["shipment data is not present in the sample schema"]
+      },
+      {
+        "name": "Product demand analysis",
+        "description": "Products are analyzed through order line item demand.",
+        "relevant_tables": ["order_items"],
+        "main_object_types": ["Product"],
+        "possible_event_types": ["Product Ordered"],
+        "confidence": 0.54,
+        "assumptions": ["each order item indicates demand"],
+        "risks": ["not a complete process lifecycle"]
+      }
+    ]
+  },
+  "process_selection": {
+    "selected_process_name": "Order fulfillment",
+    "selection_mode": "human",
+    "justification": "The selected process has a clearer lifecycle and object structure.",
+    "selected_candidate": {
+      "name": "Order fulfillment",
+      "description": "Customer orders progress from creation to item handling.",
+      "relevant_tables": ["orders", "order_items"],
+      "main_object_types": ["Order", "OrderItem"],
+      "possible_event_types": ["Order Created", "Item Added"],
+      "confidence": 0.82,
+      "assumptions": ["created_at represents order creation"],
+      "risks": ["shipment data is not present in the sample schema"]
+    },
+    "rejected_candidates_summary": [
+      "Product demand analysis lacks a complete lifecycle."
+    ]
+  },
+  "extraction_blueprint": {
+    "target_process": "Order fulfillment",
+    "extraction_scope": "Order creation and line-item addition.",
+    "object_mappings": [
+      {
+        "object_type": "Order",
+        "source_table": "orders",
+        "object_id_expression": "orders.order_id",
+        "description": "Customer order object"
+      },
+      {
+        "object_type": "OrderItem",
+        "source_table": "order_items",
+        "object_id_expression": "order_items.order_item_id",
+        "description": "Order item object"
+      }
+    ],
+    "event_mappings": [
+      {
+        "event_type": "Order Created",
+        "activity_label": "Order Created",
+        "source_table": "orders",
+        "event_id_expression": "orders.order_id",
+        "timestamp_expression": "orders.created_at",
+        "description": "Order header creation event"
+      },
+      {
+        "event_type": "Item Added",
+        "activity_label": "Item Added",
+        "source_table": "order_items",
+        "event_id_expression": "order_items.order_item_id",
+        "timestamp_expression": "order_items.created_at",
+        "description": "Line item addition event"
+      }
+    ],
+    "event_to_object_mappings": [
+      {
+        "event_type": "Order Created",
+        "object_type": "Order",
+        "object_id_expression": "orders.order_id",
+        "qualifier": "creates"
+      },
+      {
+        "event_type": "Item Added",
+        "object_type": "OrderItem",
+        "object_id_expression": "order_items.order_item_id",
+        "qualifier": "creates"
+      }
+    ],
+    "object_to_object_mappings": [
+      {
+        "source_object_type": "OrderItem",
+        "target_object_type": "Order",
+        "source_object_id_expression": "order_items.order_item_id",
+        "target_object_id_expression": "order_items.order_id",
+        "qualifier": "belongs_to",
+        "join_path": "order_to_items"
+      }
+    ],
+    "attribute_mappings": [
+      {
+        "target_scope": "object",
+        "target_type": "Order",
+        "attribute_name": "customer_id",
+        "source_expression": "orders.customer_id"
+      }
+    ],
+    "join_paths": [
+      {
+        "name": "order_to_items",
+        "base_table": "orders",
+        "joins": [
+          {
+            "table": "order_items",
+            "condition": "orders.order_id = order_items.order_id",
+            "join_type": "inner"
+          }
+        ]
+      }
+    ],
+    "filters": [],
+    "assumptions": ["Order Created is derived from orders.created_at"],
+    "uncertainties": ["No item creation timestamp is available"]
+  },
+  "sql_generation_result": {
+    "mode": "deterministic",
+    "generated_sql_statements": [
+      "select order_id, created_at from orders"
+    ],
+    "intermediate_tables": [
+      {
+        "name": "stg_orders",
+        "purpose": "Normalize order events",
+        "columns": ["order_id", "created_at"]
+      }
+    ],
+    "assumptions": ["No dialect-specific functions required"],
+    "warnings": ["Item Added timestamp is unresolved"]
+  },
+  "validation_issue": {
+    "issue_id": "sql-001",
+    "category": "sql_validation",
+    "severity": "error",
+    "message": "Generated SQL references a missing timestamp column.",
+    "location": "order_items",
+    "suggested_fix": "Use a nullable fallback or select another timestamp source.",
+    "blocking": true
+  },
+  "validation_report": {
+    "sql_validation": [
+      {
+        "issue_id": "sql-001",
+        "category": "sql_validation",
+        "severity": "error",
+        "message": "Generated SQL references a missing timestamp column.",
+        "location": "order_items",
+        "suggested_fix": "Use a nullable fallback or select another timestamp source.",
+        "blocking": true
+      }
+    ],
+    "ocel_structural_validation": [],
+    "semantic_process_validation": [
+      {
+        "issue_id": "sem-001",
+        "category": "semantic_process_validation",
+        "severity": "warning",
+        "message": "The process lacks a completion event.",
+        "location": "event_types",
+        "suggested_fix": "Inspect additional shipment or invoice tables.",
+        "blocking": false
+      }
+    ],
+    "blueprint_consistency_validation": []
+  },
+  "repair_attempt": {
+    "repair_iteration": 1,
+    "issue_ids": ["sql-001"],
+    "repair_target": "sql",
+    "prompt_used": null,
+    "changes_made": ["Removed unresolved item timestamp reference"],
+    "success": true
+  },
+  "repair_history": {
+    "attempts": [
+      {
+        "repair_iteration": 1,
+        "issue_ids": ["sql-001"],
+        "repair_target": "sql",
+        "prompt_used": null,
+        "changes_made": ["Removed unresolved item timestamp reference"],
+        "success": true
+      }
+    ]
+  },
+  "workflow_run_state": {
+    "run_id": "run-example-001",
+    "dataset_id": "example-sales",
+    "config": {
+      "llm_provider": "mock",
+      "max_repair_iterations": 3
+    },
+    "current_step": "validation",
+    "status": "running",
+    "schema_context": null,
+    "process_candidates": null,
+    "process_selection": null,
+    "extraction_blueprint": null,
+    "sql_generation_result": null,
+    "validation_report": null,
+    "repair_history": {
+      "attempts": [
+        {
+          "repair_iteration": 1,
+          "issue_ids": ["sql-001"],
+          "repair_target": "sql",
+          "prompt_used": null,
+          "changes_made": ["Removed unresolved item timestamp reference"],
+          "success": true
+        }
+      ]
+    },
+    "output_paths": {
+      "ocel": "outputs/run-example-001/export.jsonocel"
+    },
+    "created_at": "2026-05-14T10:00:00Z",
+    "updated_at": "2026-05-14T10:15:00Z"
+  }
+}

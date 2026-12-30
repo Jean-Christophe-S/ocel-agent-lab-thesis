@@ -1,0 +1,22 @@
+{
+  "protocol_version": "adaptive-evidence-evaluation@1.0-rc1",
+  "dataset_id": "mock_order_to_cash",
+  "conditions": [
+    "static",
+    "enhanced",
+    "adaptive"
+  ],
+  "repair_conditions": [
+    "off",
+    "deterministic"
+  ],
+  "repetitions": 5,
+  "output_root": "outputs/experiments/adaptive-evidence-1.0-rc1",
+  "experiment_id": "adaptive-evidence-1.0-rc1",
+  "execution_mode": "provider_free",
+  "allow_real_llm": false,
+  "seed": 2026,
+  "sample_limit": 5,
+  "enable_sql_preview_in_adaptive": true,
+  "offline_pilot_scoring": false
+}

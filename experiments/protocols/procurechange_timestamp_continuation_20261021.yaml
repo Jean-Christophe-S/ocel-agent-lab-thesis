@@ -1,0 +1,32 @@
+protocol_id: procurechange-parent-clock-posthoc-continuation-20261021
+kind: offline_checkpoint_continuation
+parent_run: eval-procurechange-pipeline-01-20261021
+parent_status: failed
+parent_evaluation_result: preserved_unchanged
+continuation_run: continued-procurechange-clock-20261021
+resume_boundary: complete_materialized_result_validation
+reused_without_llm:
+  - schema_and_source_evidence
+  - selected_process
+  - final_extraction_blueprint
+  - complete_original_sql_execution_results
+executed:
+  - revalidate_saved_results_under_revised_repair_taxonomy
+  - bounded_deterministic_clock_contract_repair
+  - deterministic_sql_recompilation_and_execution
+  - full_fact_preservation_and_validation
+  - ocel_export_and_independent_conformance
+clock_policy: preserve_local
+unknown_source_timezone: remains_unknown
+forbidden:
+  - new_llm_calls
+  - network_access
+  - pipeline_restart
+  - new_process_identification_or_blueprint_generation
+  - ground_truth_in_extraction_context
+  - event_deletion_to_hide_bad_times
+  - replacement_of_original_evaluation_scores
+new_independent_evaluation_runs: 0
+new_llm_runs: 0
+new_api_calls: 0
+interpretation: The continuation measures the revised clock handling on a saved failed attempt.

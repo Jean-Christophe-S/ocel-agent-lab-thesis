@@ -1,0 +1,164 @@
+version: 1.0-rc1
+frozen_before_experiment: true
+normalization:
+  casefold: true
+  trim_whitespace: true
+  collapse_whitespace: true
+  separator_equivalence: [space, underscore, hyphen]
+aliases:
+  processes:
+    Order-to-Cash:
+      - O2C
+      - Order2Cash
+      - Order 2 Cash
+      - Sales Order to Cash
+  object_types:
+    Customer:
+      - Client
+      - Business Customer
+    Order:
+      - SalesOrder
+      - Sales Order
+      - CustomerOrder
+      - Customer Order
+    OrderItem:
+      - Order Item
+      - LineItem
+      - Line Item
+      - OrderLine
+      - Order Line
+      - SalesOrderItem
+      - Sales Order Item
+      - SalesOrderLine
+      - Sales Order Line
+    Shipment:
+      - Delivery
+      - Delivery Object
+      - Shipping Order
+      - Consignment
+    Invoice:
+      - SalesInvoice
+      - Sales Invoice
+      - CustomerInvoice
+      - Customer Invoice
+      - BillingDocument
+      - Billing Document
+    Payment:
+      - IncomingPayment
+      - Incoming Payment
+      - Customer Payment
+      - Payment Transaction
+  event_types:
+    Order Created:
+      - Create Order
+      - Order Creation
+      - Sales Order Created
+      - Create Sales Order
+      - Sales Order Creation
+      - Customer Order Created
+    Order Confirmed:
+      - Confirm Order
+      - Order Confirmation
+      - Sales Order Confirmed
+      - Confirm Sales Order
+      - Sales Order Confirmation
+      - Customer Order Confirmed
+    Item Added:
+      - Add Order Item
+      - Order Item Added
+      - Add Line Item
+      - Line Item Added
+      - Add Order Line
+      - Order Line Added
+      - Sales Order Item Added
+      - Sales Order Line Added
+    Invoice Issued:
+      - Issue Invoice
+      - Invoice Issuance
+      - Sales Invoice Issued
+      - Issue Sales Invoice
+      - Customer Invoice Issued
+      - Billing Document Issued
+    Shipment Created:
+      - Create Shipment
+      - Shipment Creation
+      - Delivery Created
+      - Create Delivery
+      - Delivery Creation
+      - Shipping Order Created
+    Shipment Dispatched:
+      - Dispatch Shipment
+      - Shipment Dispatch
+      - Shipment Sent
+      - Send Shipment
+      - Delivery Dispatched
+      - Dispatch Delivery
+      - Delivery Sent
+    Shipment Delivered:
+      - Deliver Shipment
+      - Shipment Delivery
+      - Shipment Delivery Completed
+      - Delivery Completed
+      - Delivery Confirmed
+      - Goods Delivered
+    Payment Received:
+      - Receive Payment
+      - Payment Receipt
+      - Incoming Payment Received
+      - Receive Incoming Payment
+      - Customer Payment Received
+      - Payment Collected
+  qualifiers:
+    customer:
+      - client
+      - business customer
+      - ordering customer
+      - order customer
+    order:
+      - sales order
+      - customer order
+    order item:
+      - line item
+      - order line
+      - sales order item
+      - sales order line
+    shipment:
+      - delivery
+      - shipping order
+      - consignment
+    invoice:
+      - sales invoice
+      - customer invoice
+      - billing document
+    payment:
+      - incoming payment
+      - customer payment
+      - payment transaction
+    places:
+      - submits
+      - places order
+      - submits order
+    contains:
+      - includes
+      - comprises
+      - contains item
+      - contains line item
+    fulfilled by:
+      - fulfilled through
+      - fulfilled via
+      - shipped in
+      - delivered through
+    billed by:
+      - invoiced by
+      - billed through
+      - invoiced through
+    settled by:
+      - paid by
+      - settled through
+      - paid through
+prohibited:
+  - post_hoc_aliases
+  - levenshtein_matching
+  - embedding_matching
+  - qualifier_omission
+  - timestamp_omission

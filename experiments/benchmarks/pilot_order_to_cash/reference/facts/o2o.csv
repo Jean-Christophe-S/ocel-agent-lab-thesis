@@ -1,0 +1,66 @@
+source_object_id,target_object_id,qualifier
+O001,I001,billed by
+O002,I002,billed by
+O003,I003,billed by
+O004,I004,billed by
+O005,I005,billed by
+O006,I006,billed by
+O007,I007,billed by
+O008,I008,billed by
+O009,I009,billed by
+O010,I010,billed by
+O001,OI001,contains
+O001,OI002,contains
+O002,OI003,contains
+O002,OI004,contains
+O003,OI005,contains
+O003,OI006,contains
+O004,OI007,contains
+O004,OI008,contains
+O005,OI009,contains
+O005,OI010,contains
+O006,OI011,contains
+O006,OI012,contains
+O007,OI013,contains
+O007,OI014,contains
+O008,OI015,contains
+O008,OI016,contains
+O009,OI017,contains
+O009,OI018,contains
+O010,OI019,contains
+O010,OI020,contains
+O001,S001,fulfilled by
+O002,S002,fulfilled by
+O003,S003,fulfilled by
+O004,S004,fulfilled by
+O005,S005,fulfilled by
+O006,S006,fulfilled by
+O007,S007,fulfilled by
+O007,S008,fulfilled by
+O008,S009,fulfilled by
+O008,S010,fulfilled by
+O009,S011,fulfilled by
+O010,S012,fulfilled by
+O010,S013,fulfilled by
+C001,O001,places
+C001,O002,places
+C002,O003,places
+C002,O004,places
+C003,O005,places
+C003,O006,places
+C004,O007,places
+C004,O008,places
+C005,O009,places
+C006,O010,places
+I001,P001,settled by
+I002,P002,settled by
+I003,P003,settled by
+I004,P004,settled by
+I005,P005,settled by
+I006,P006,settled by
+I007,P007,settled by
+I008,P008,settled by
+I009,P009,settled by
+I009,P010,settled by
+I010,P011,settled by
+I010,P012,settled by

@@ -1,0 +1,161 @@
+registry_id: thesis-relation-equivalences
+registry_version: '1'
+protocol_version: '2'
+frozen_before_formal_evaluation: true
+development_status: Protocol-defined lexical equivalents only; no external semantic
+  review or alternative interpretation acceptance claimed
+e2o_roles:
+- rule_id: e2o:subject
+  concept_id: subject
+  canonical_label: subject
+  accepted_labels:
+  - focal object
+  - focal
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: e2o:primary
+  concept_id: primary
+  canonical_label: primary
+  accepted_labels:
+  - primary object
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: e2o:participant
+  concept_id: participant
+  canonical_label: participant
+  accepted_labels:
+  - participating
+  - participating object
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: e2o:context
+  concept_id: context
+  canonical_label: context
+  accepted_labels:
+  - context object
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: e2o:reference
+  concept_id: reference
+  canonical_label: reference
+  accepted_labels:
+  - referenced object
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: e2o:actor
+  concept_id: actor
+  canonical_label: actor
+  accepted_labels: []
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: e2o:resource
+  concept_id: resource
+  canonical_label: resource
+  accepted_labels: []
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: e2o:location
+  concept_id: location
+  canonical_label: location
+  accepted_labels: []
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: explicit per-event role definitions'
+  status: accepted
+  scope:
+  - '*'
+o2o_relations:
+- rule_id: o2o:contains
+  concept_id: contains
+  canonical_forward_label: contains
+  inverse_labels:
+  - part of
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: registered inverse predicate pairs'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: o2o:assigned_to
+  concept_id: assigned to
+  canonical_forward_label: assigned to
+  inverse_labels:
+  - has assignment
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: registered inverse predicate pairs'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: o2o:located_at
+  concept_id: located at
+  canonical_forward_label: located at
+  inverse_labels:
+  - location of
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: registered inverse predicate pairs'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: o2o:member_of
+  concept_id: member of
+  canonical_forward_label: member of
+  inverse_labels:
+  - has member
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: registered inverse predicate pairs'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: o2o:participates_in
+  concept_id: participates in
+  canonical_forward_label: participates in
+  inverse_labels:
+  - has participant
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: registered inverse predicate pairs'
+  status: accepted
+  scope:
+  - '*'
+- rule_id: o2o:references
+  concept_id: references
+  canonical_forward_label: references
+  inverse_labels:
+  - referenced by
+  basis: protocol_decision
+  provenance:
+  - 'backend/app/domain/relation_semantics.py: registered inverse predicate pairs'
+  status: accepted
+  scope:
+  - '*'

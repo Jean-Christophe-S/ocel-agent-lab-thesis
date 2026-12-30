@@ -1,0 +1,65 @@
+evaluation_id: pilot-o2c-3.0-rc1
+dataset_id: pilot_order_to_cash
+benchmark_data_version: 1.0-rc1
+reference_version: 1.0-rc1
+scorer_protocol_version: 3.0-rc1
+semantic_registry_id: pilot-o2c-semantic-equivalence
+semantic_registry_version: 1.0-rc1
+alignment_config_version: evidence-bijection-v2
+reference_review_state: pending_human_semantic_review
+seed: 20260818
+allow_real_llm: false
+preserve_all_runs: true
+best_of_selection: false
+minimum_repetitions_per_cell: 5
+primary_reporting:
+  - process_selection_semantic
+  - blueprint_semantic
+  - extracted_facts_semantic
+diagnostics: [canonical, exact, alignment_audit, repair_outcomes]
+overall_score: prohibited
+conditions:
+  - name: reviewed-selection-repair-off
+    repetitions: 5
+    process_selection: reviewed
+    agent_1: not_executed
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: not_applicable
+    blueprint_repair: false
+    post_sql_repair: false
+  - name: reviewed-selection-repair-on
+    repetitions: 5
+    process_selection: reviewed
+    agent_1: not_executed
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: not_applicable
+    blueprint_repair: true
+    post_sql_repair: false
+  - name: end-to-end-repair-off
+    repetitions: 5
+    process_selection: automatic_top_1
+    agent_1: llm
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: false
+    blueprint_repair: false
+    post_sql_repair: false
+  - name: end-to-end-repair-on
+    repetitions: 5
+    process_selection: automatic_top_1
+    agent_1: llm
+    agent_3: llm
+    agent_4: deterministic_providerless
+    candidate_repair: true
+    blueprint_repair: true
+    post_sql_repair: true
+dataset_roles:
+  pilot_order_to_cash: development_benchmark
+  venue_operations_relational: development_regression
+  forgeflow: baseline_then_development
+  future_hard_datasets: freeze_split_before_optimization
+outputs:
+  detail: evaluation_detail_v3.json
+  summary: evaluation_summary_v3.csv

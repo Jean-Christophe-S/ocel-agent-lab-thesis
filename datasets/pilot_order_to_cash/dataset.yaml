@@ -1,0 +1,77 @@
+id: pilot_order_to_cash
+name: Pilot Order-to-Cash
+version: 1.0-rc1
+description: Synthetic pilot relational dataset for reproducible workflow evaluation.
+database: source.sqlite
+development_only: true
+tags:
+  - pilot
+  - order-to-cash
+  - sqlite
+  - synthetic
+tables:
+  customers:
+    description: Customer master records used by commercial operations.
+    columns:
+      customer_id: Primary customer identifier.
+      name: Customer display name.
+      country: Customer country code.
+      segment: Commercial customer segment.
+  orders:
+    description: Commercial orders placed by customers.
+    columns:
+      order_id: Primary order identifier.
+      customer_id: Customer associated with the order.
+      created_at: Timestamp recorded when the order row was created.
+      confirmed_at: Timestamp recorded when the order was confirmed.
+      confirmed_by: User responsible for confirmation.
+      sales_channel: Commercial channel associated with the order.
+      currency: Currency code used for the order.
+      total_amount: Total monetary amount of the order.
+  order_items:
+    description: Line items belonging to commercial orders.
+    columns:
+      order_item_id: Primary line-item identifier.
+      order_id: Parent order identifier.
+      added_at: Timestamp recorded when the line item was added.
+      product_name: Product display name.
+      quantity: Ordered quantity.
+      unit_price: Unit price recorded for the line item.
+  shipments:
+    description: Shipment records created to fulfill customer orders.
+    columns:
+      shipment_id: Primary shipment identifier.
+      order_id: Order associated with the shipment.
+      created_at: Timestamp recorded when the shipment row was created.
+      dispatched_at: Timestamp recorded when dispatch occurred.
+      delivered_at: Timestamp recorded when delivery occurred.
+      carrier: Carrier responsible for transport.
+      shipped_quantity: Quantity allocated to the shipment.
+      dispatch_warehouse: Warehouse responsible for dispatch.
+  invoices:
+    description: Invoices issued for commercial orders.
+    columns:
+      invoice_id: Primary invoice identifier.
+      order_id: Uniquely invoiced order identifier.
+      issued_at: Timestamp recorded when the invoice was issued.
+      issued_by: User responsible for issuing the invoice.
+      total_amount: Total monetary amount of the invoice.
+      due_date: Planned date on which payment is due.
+  payments:
+    description: Incoming payments allocated to invoices.
+    columns:
+      payment_id: Primary payment identifier.
+      invoice_id: Invoice associated with the payment.
+      received_at: Timestamp recorded when the payment was received.
+      amount: Monetary amount of the payment.
+      payment_method: Method used for payment.
+      received_via: Channel through which payment was received.
+  website_sessions:
+    description: Customer website visits collected for digital analytics.
+    columns:
+      session_id: Primary website-session identifier.
+      customer_id: Customer associated with the website visit.
+      started_at: Timestamp recorded when the visit began.
+      ended_at: Timestamp recorded when the visit ended.
+      device_type: Device category used for the visit.
+      campaign_source: Marketing source associated with the visit.

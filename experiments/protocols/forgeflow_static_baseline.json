@@ -1,0 +1,17 @@
+{
+  "protocol_version": "adaptive-evidence-evaluation@1.0-rc1",
+  "status": "pending_manual_execution",
+  "dataset_id": "forgeflow",
+  "source_digest": "sha256:76b8f03d47dd17699e359256fce0db9e756a9a20acdeff398461c77a1cd0b52a",
+  "conditions": [
+    "static"
+  ],
+  "repair_conditions": [
+    "off",
+    "deterministic"
+  ],
+  "repetitions": 5,
+  "real_provider_execution_performed_by_this_change": false,
+  "purpose": "Development fixture for a proposed static comparison, separate from the thesis runs.",
+  "executable": false
+}

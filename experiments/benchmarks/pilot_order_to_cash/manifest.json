@@ -1,0 +1,68 @@
+{
+  "artifact_checksums": {
+    "generator.py": "sha256:3d01f7a364113cf93608a1c509ec3ad36c32e7ec31b1c3ee90931ac2d5332e72",
+    "pilot_order_to_cash_spec.md": "sha256:75f79f1fcb9c93c754c1ca4445b76703bec7ae6c63fcd50d16b2f017e247811e",
+    "reference/accepted_alternatives.yaml": "sha256:7ae2308a5ada7feca17fd4db14ed0db9141c9faac125fa08f80f9fa9bca8ca60",
+    "reference/blueprint.json": "sha256:3d28092ca407cd621e0fc6156b92bebfe8bf31928b05e5bc4941287da8b644e4",
+    "reference/facts/e2o.csv": "sha256:bf608ded152482bd0b836fb0c3c172abcf937b74762e6ec5f1627b96fa0670ab",
+    "reference/facts/event_attributes.csv": "sha256:0002f7d62d66ccfb2feae4bb1c539072fdf8a3311873ee0eb5c13e513c2b9a3b",
+    "reference/facts/events.csv": "sha256:bffe8fa412a0b44a9d33da9acdbdded51c5b5229ff53b7f8740fbb16e8889ff3",
+    "reference/facts/o2o.csv": "sha256:eb1a03da4765c692a1b0b0f80a975e06d171ee2154caaf3ba4a5a11b0f8c2b83",
+    "reference/facts/object_attributes.csv": "sha256:e018f1b63ead5e256eb10485d4e8d500c4ade0431c0675019b6d4474381dc296",
+    "reference/facts/objects.csv": "sha256:814087d71153ae97767bab1990364276ec7f6f8eb74daac86a360938ec92d258",
+    "reference/ocel/reference_ocel.sqlite": "sha256:0d1da97e3678f4973365dbd336aa2e8d3f88e66109265d9c52875cec9629b736",
+    "reference/process.json": "sha256:05898fa8baf19bc9bdf2dbca09ee91913380f17ea2a17f6ef03cef8efaa5fd65",
+    "reference/provenance.csv": "sha256:3f5d8a3ab930bc8e300e4ccf71af8e14dcf54f037159bfa891c2b782aacc6588",
+    "reference_builder.py": "sha256:eee37de7ac14bd584c03eca16a67c3d980a2257f26e92040897329a9995817b4",
+    "runtime_dataset/dataset.yaml": "sha256:3edd64470251f478438e4fa823276ebd7b24307e4ea0deae08592dfa4e72822c",
+    "runtime_dataset/source.sqlite": "sha256:3d312d2f169362bf42a8b0d555190a17eb0bbc1aa1eb5b01c9f871985edfb6ee",
+    "scenario.yaml": "sha256:e488606cfdebb10b550c7ec2e3c8fbcc20cf0bc3e64c72ff458df9473d88d2f7",
+    "schema_descriptions.yaml": "sha256:3fc81ec13a0f25dc7f784247517fea31fc5112cf75912662b505524f0b26ce97"
+  },
+  "blueprint_contract_version": "typed-extraction-blueprint-v1",
+  "conformance": {
+    "function": "pm4py.read_ocel2_sqlite",
+    "imported_counts": {
+      "e2o": 216,
+      "events": 101,
+      "o2o": 65,
+      "objects": 71
+    },
+    "library": "pm4py",
+    "passed": true,
+    "relational_constraints_satisfied": 24,
+    "relational_constraints_unsatisfied": [],
+    "version": "2.7.22"
+  },
+  "database_content_checksum": "sha256:e696a478a6d563ea508f57e3c68dcacc310f1ba93471f08daee8f6f950e17fa1",
+  "expected_fact_counts": {
+    "e2o": 216,
+    "event_attributes": 45,
+    "events": 101,
+    "o2o": 65,
+    "object_attributes": 178,
+    "objects": 71
+  },
+  "generator_version": "1.0.0",
+  "independent_importer": {
+    "function": "pm4py.read_ocel2_sqlite",
+    "library": "pm4py",
+    "version": "2.7.22"
+  },
+  "reference_review_state": "pending_human_semantic_review",
+  "release_state": "development_pilot_not_frozen",
+  "scenario_version": "1.0-rc1",
+  "schema_version": "1.0.0",
+  "seed": 20260818,
+  "source_row_counts": {
+    "customers": 6,
+    "invoices": 10,
+    "order_items": 20,
+    "orders": 10,
+    "payments": 12,
+    "shipments": 13,
+    "website_sessions": 8
+  },
+  "specification_id": "pilot-order-to-cash",
+  "specification_version": "1.0-rc1"
+}

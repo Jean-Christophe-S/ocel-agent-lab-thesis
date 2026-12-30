@@ -1,0 +1,60 @@
+protocol: thesis-ocel-scoring-v2
+version: 2
+offline_only: true
+common:
+  type_alignment: fixed global one-to-one source-identity membership; tied assignments
+    get no credit
+  type_aliases: {}
+  e2o_role_aliases: {}
+  o2o_role_aliases: {}
+  o2o_inverse_labels:
+    billed by: bills
+    converted to: converted from
+    covered by: covers
+    delivered by: delivers
+    fulfilled by: fulfills
+    inspected by: inspects
+    received by: receives
+    has revision: revision of
+    settled by: settles
+    used by: uses
+    has item: item of
+    contained in: contains
+    affected by: affects
+    tested by: tests
+    ordered by: orders
+    posted by: posts
+  relation_equivalence_registry_path: thesis_relation_equivalences_v1.yaml
+  primary_relationship_semantics: E2O endpoint membership; O2O unordered endpoint-pair
+    recovery only; qualified business assertions evaluated separately
+datasets:
+  forgeflow:
+    global_object_namespace: FF-
+    source_sha256: sha256:76b8f03d47dd17699e359256fce0db9e756a9a20acdeff398461c77a1cd0b52a
+    reference_sha256: sha256:41ae124d42800c0df2d844b6c5c8ebf9f70c991a7ad97de9e1e72f01f380dd91
+    source_documentation_sha256: sha256:30d64f279d37a33b2e521d6a332fb2fb7b8bc79285505852d82af9c2598c1d31
+    external_repository_commit: 37ffed9de34f19930c5949794c895241edf2f3a6
+    reference_relative_path: forgeflow/ground_truth.ocel2.sqlite
+    source_relative_path: forgeflow/source.sqlite
+    accepted_scope: entire supplied database; never trim reference to selected candidate
+    development_known: true
+  trialversion:
+    global_object_namespace: TV-
+    source_sha256: sha256:e0a8d08b5a637d8b1ddae427870ac5ec2494c3aa58ed1a750ac65f3b0d7bb2fe
+    reference_sha256: sha256:d2c78eac997acfbb6c2fc89ca397bc9a4666dcc94130a850a023a58e73cfda38
+    source_documentation_sha256: sha256:f320cfe0e24f633c170e124b68d6bcde35c489385814ae604cdbbaf6832b4454
+    external_repository_commit: 37ffed9de34f19930c5949794c895241edf2f3a6
+    reference_relative_path: trialversion/ground_truth.ocel2.sqlite
+    source_relative_path: trialversion/source.sqlite
+    accepted_scope: entire supplied database; never trim reference to selected candidate
+    development_known: false
+  procurechange:
+    global_object_namespace: PC-
+    source_sha256: sha256:a9c9086c3a448bc4ce2024ebc6ab7768ea4c06ad5ef87051992d9228c54c070b
+    reference_sha256: sha256:85505657427b32edafdd49c7d514fd5d52bf0f53377c0d3088bbd5eef94ec306
+    source_documentation_sha256: sha256:2f0deca549b6024ddbbeec700c810bd3529be592e0093ab7f6dead7e55d56f44
+    external_repository_commit: 37ffed9de34f19930c5949794c895241edf2f3a6
+    reference_relative_path: procurechange/ground_truth.ocel2.sqlite
+    source_relative_path: procurechange/source.sqlite
+    accepted_scope: entire supplied database; never trim reference to selected candidate
+    development_known: false

@@ -1,0 +1,740 @@
+fact_category,fact_id,source_table,source_primary_key,source_column_or_expression,join_path,target_type,target_id,qualifier,generator_version,scenario_version
+e2o,invoice:I001:issued|I001|invoice,invoices,I001,invoices.invoice_id,,Invoice,I001,invoice,1.0.0,1.0-rc1
+e2o,invoice:I001:issued|O001|order,invoices,I001,invoices.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,invoice:I002:issued|I002|invoice,invoices,I002,invoices.invoice_id,,Invoice,I002,invoice,1.0.0,1.0-rc1
+e2o,invoice:I002:issued|O002|order,invoices,I002,invoices.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,invoice:I003:issued|I003|invoice,invoices,I003,invoices.invoice_id,,Invoice,I003,invoice,1.0.0,1.0-rc1
+e2o,invoice:I003:issued|O003|order,invoices,I003,invoices.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,invoice:I004:issued|I004|invoice,invoices,I004,invoices.invoice_id,,Invoice,I004,invoice,1.0.0,1.0-rc1
+e2o,invoice:I004:issued|O004|order,invoices,I004,invoices.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,invoice:I005:issued|I005|invoice,invoices,I005,invoices.invoice_id,,Invoice,I005,invoice,1.0.0,1.0-rc1
+e2o,invoice:I005:issued|O005|order,invoices,I005,invoices.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,invoice:I006:issued|I006|invoice,invoices,I006,invoices.invoice_id,,Invoice,I006,invoice,1.0.0,1.0-rc1
+e2o,invoice:I006:issued|O006|order,invoices,I006,invoices.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,invoice:I007:issued|I007|invoice,invoices,I007,invoices.invoice_id,,Invoice,I007,invoice,1.0.0,1.0-rc1
+e2o,invoice:I007:issued|O007|order,invoices,I007,invoices.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,invoice:I008:issued|I008|invoice,invoices,I008,invoices.invoice_id,,Invoice,I008,invoice,1.0.0,1.0-rc1
+e2o,invoice:I008:issued|O008|order,invoices,I008,invoices.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,invoice:I009:issued|I009|invoice,invoices,I009,invoices.invoice_id,,Invoice,I009,invoice,1.0.0,1.0-rc1
+e2o,invoice:I009:issued|O009|order,invoices,I009,invoices.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,invoice:I010:issued|I010|invoice,invoices,I010,invoices.invoice_id,,Invoice,I010,invoice,1.0.0,1.0-rc1
+e2o,invoice:I010:issued|O010|order,invoices,I010,invoices.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,order:O001:confirmed|O001|order,orders,O001,orders.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,order:O001:created|C001|customer,orders,O001,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C001,customer,1.0.0,1.0-rc1
+e2o,order:O001:created|O001|order,orders,O001,orders.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,order:O002:confirmed|O002|order,orders,O002,orders.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,order:O002:created|C001|customer,orders,O002,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C001,customer,1.0.0,1.0-rc1
+e2o,order:O002:created|O002|order,orders,O002,orders.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,order:O003:confirmed|O003|order,orders,O003,orders.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,order:O003:created|C002|customer,orders,O003,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C002,customer,1.0.0,1.0-rc1
+e2o,order:O003:created|O003|order,orders,O003,orders.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,order:O004:confirmed|O004|order,orders,O004,orders.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,order:O004:created|C002|customer,orders,O004,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C002,customer,1.0.0,1.0-rc1
+e2o,order:O004:created|O004|order,orders,O004,orders.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,order:O005:confirmed|O005|order,orders,O005,orders.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,order:O005:created|C003|customer,orders,O005,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C003,customer,1.0.0,1.0-rc1
+e2o,order:O005:created|O005|order,orders,O005,orders.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,order:O006:confirmed|O006|order,orders,O006,orders.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,order:O006:created|C003|customer,orders,O006,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C003,customer,1.0.0,1.0-rc1
+e2o,order:O006:created|O006|order,orders,O006,orders.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,order:O007:confirmed|O007|order,orders,O007,orders.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,order:O007:created|C004|customer,orders,O007,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C004,customer,1.0.0,1.0-rc1
+e2o,order:O007:created|O007|order,orders,O007,orders.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,order:O008:confirmed|O008|order,orders,O008,orders.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,order:O008:created|C004|customer,orders,O008,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C004,customer,1.0.0,1.0-rc1
+e2o,order:O008:created|O008|order,orders,O008,orders.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,order:O009:confirmed|O009|order,orders,O009,orders.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,order:O009:created|C005|customer,orders,O009,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C005,customer,1.0.0,1.0-rc1
+e2o,order:O009:created|O009|order,orders,O009,orders.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,order:O010:confirmed|O010|order,orders,O010,orders.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,order:O010:created|C006|customer,orders,O010,orders.customer_id -> customers.customer_id,orders_to_customers,Customer,C006,customer,1.0.0,1.0-rc1
+e2o,order:O010:created|O010|order,orders,O010,orders.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,order_item:OI001:added|O001|order,order_items,OI001,order_items.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,order_item:OI001:added|OI001|order item,order_items,OI001,order_items.order_item_id,,OrderItem,OI001,order item,1.0.0,1.0-rc1
+e2o,order_item:OI002:added|O001|order,order_items,OI002,order_items.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,order_item:OI002:added|OI002|order item,order_items,OI002,order_items.order_item_id,,OrderItem,OI002,order item,1.0.0,1.0-rc1
+e2o,order_item:OI003:added|O002|order,order_items,OI003,order_items.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,order_item:OI003:added|OI003|order item,order_items,OI003,order_items.order_item_id,,OrderItem,OI003,order item,1.0.0,1.0-rc1
+e2o,order_item:OI004:added|O002|order,order_items,OI004,order_items.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,order_item:OI004:added|OI004|order item,order_items,OI004,order_items.order_item_id,,OrderItem,OI004,order item,1.0.0,1.0-rc1
+e2o,order_item:OI005:added|O003|order,order_items,OI005,order_items.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,order_item:OI005:added|OI005|order item,order_items,OI005,order_items.order_item_id,,OrderItem,OI005,order item,1.0.0,1.0-rc1
+e2o,order_item:OI006:added|O003|order,order_items,OI006,order_items.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,order_item:OI006:added|OI006|order item,order_items,OI006,order_items.order_item_id,,OrderItem,OI006,order item,1.0.0,1.0-rc1
+e2o,order_item:OI007:added|O004|order,order_items,OI007,order_items.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,order_item:OI007:added|OI007|order item,order_items,OI007,order_items.order_item_id,,OrderItem,OI007,order item,1.0.0,1.0-rc1
+e2o,order_item:OI008:added|O004|order,order_items,OI008,order_items.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,order_item:OI008:added|OI008|order item,order_items,OI008,order_items.order_item_id,,OrderItem,OI008,order item,1.0.0,1.0-rc1
+e2o,order_item:OI009:added|O005|order,order_items,OI009,order_items.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,order_item:OI009:added|OI009|order item,order_items,OI009,order_items.order_item_id,,OrderItem,OI009,order item,1.0.0,1.0-rc1
+e2o,order_item:OI010:added|O005|order,order_items,OI010,order_items.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,order_item:OI010:added|OI010|order item,order_items,OI010,order_items.order_item_id,,OrderItem,OI010,order item,1.0.0,1.0-rc1
+e2o,order_item:OI011:added|O006|order,order_items,OI011,order_items.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,order_item:OI011:added|OI011|order item,order_items,OI011,order_items.order_item_id,,OrderItem,OI011,order item,1.0.0,1.0-rc1
+e2o,order_item:OI012:added|O006|order,order_items,OI012,order_items.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,order_item:OI012:added|OI012|order item,order_items,OI012,order_items.order_item_id,,OrderItem,OI012,order item,1.0.0,1.0-rc1
+e2o,order_item:OI013:added|O007|order,order_items,OI013,order_items.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,order_item:OI013:added|OI013|order item,order_items,OI013,order_items.order_item_id,,OrderItem,OI013,order item,1.0.0,1.0-rc1
+e2o,order_item:OI014:added|O007|order,order_items,OI014,order_items.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,order_item:OI014:added|OI014|order item,order_items,OI014,order_items.order_item_id,,OrderItem,OI014,order item,1.0.0,1.0-rc1
+e2o,order_item:OI015:added|O008|order,order_items,OI015,order_items.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,order_item:OI015:added|OI015|order item,order_items,OI015,order_items.order_item_id,,OrderItem,OI015,order item,1.0.0,1.0-rc1
+e2o,order_item:OI016:added|O008|order,order_items,OI016,order_items.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,order_item:OI016:added|OI016|order item,order_items,OI016,order_items.order_item_id,,OrderItem,OI016,order item,1.0.0,1.0-rc1
+e2o,order_item:OI017:added|O009|order,order_items,OI017,order_items.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,order_item:OI017:added|OI017|order item,order_items,OI017,order_items.order_item_id,,OrderItem,OI017,order item,1.0.0,1.0-rc1
+e2o,order_item:OI018:added|O009|order,order_items,OI018,order_items.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,order_item:OI018:added|OI018|order item,order_items,OI018,order_items.order_item_id,,OrderItem,OI018,order item,1.0.0,1.0-rc1
+e2o,order_item:OI019:added|O010|order,order_items,OI019,order_items.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,order_item:OI019:added|OI019|order item,order_items,OI019,order_items.order_item_id,,OrderItem,OI019,order item,1.0.0,1.0-rc1
+e2o,order_item:OI020:added|O010|order,order_items,OI020,order_items.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,order_item:OI020:added|OI020|order item,order_items,OI020,order_items.order_item_id,,OrderItem,OI020,order item,1.0.0,1.0-rc1
+e2o,payment:P001:received|C001|customer,payments,P001,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C001,customer,1.0.0,1.0-rc1
+e2o,payment:P001:received|I001|invoice,payments,P001,payments.invoice_id,,Invoice,I001,invoice,1.0.0,1.0-rc1
+e2o,payment:P001:received|O001|order,payments,P001,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O001,order,1.0.0,1.0-rc1
+e2o,payment:P001:received|P001|payment,payments,P001,payments.payment_id,,Payment,P001,payment,1.0.0,1.0-rc1
+e2o,payment:P002:received|C001|customer,payments,P002,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C001,customer,1.0.0,1.0-rc1
+e2o,payment:P002:received|I002|invoice,payments,P002,payments.invoice_id,,Invoice,I002,invoice,1.0.0,1.0-rc1
+e2o,payment:P002:received|O002|order,payments,P002,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O002,order,1.0.0,1.0-rc1
+e2o,payment:P002:received|P002|payment,payments,P002,payments.payment_id,,Payment,P002,payment,1.0.0,1.0-rc1
+e2o,payment:P003:received|C002|customer,payments,P003,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C002,customer,1.0.0,1.0-rc1
+e2o,payment:P003:received|I003|invoice,payments,P003,payments.invoice_id,,Invoice,I003,invoice,1.0.0,1.0-rc1
+e2o,payment:P003:received|O003|order,payments,P003,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O003,order,1.0.0,1.0-rc1
+e2o,payment:P003:received|P003|payment,payments,P003,payments.payment_id,,Payment,P003,payment,1.0.0,1.0-rc1
+e2o,payment:P004:received|C002|customer,payments,P004,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C002,customer,1.0.0,1.0-rc1
+e2o,payment:P004:received|I004|invoice,payments,P004,payments.invoice_id,,Invoice,I004,invoice,1.0.0,1.0-rc1
+e2o,payment:P004:received|O004|order,payments,P004,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O004,order,1.0.0,1.0-rc1
+e2o,payment:P004:received|P004|payment,payments,P004,payments.payment_id,,Payment,P004,payment,1.0.0,1.0-rc1
+e2o,payment:P005:received|C003|customer,payments,P005,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C003,customer,1.0.0,1.0-rc1
+e2o,payment:P005:received|I005|invoice,payments,P005,payments.invoice_id,,Invoice,I005,invoice,1.0.0,1.0-rc1
+e2o,payment:P005:received|O005|order,payments,P005,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O005,order,1.0.0,1.0-rc1
+e2o,payment:P005:received|P005|payment,payments,P005,payments.payment_id,,Payment,P005,payment,1.0.0,1.0-rc1
+e2o,payment:P006:received|C003|customer,payments,P006,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C003,customer,1.0.0,1.0-rc1
+e2o,payment:P006:received|I006|invoice,payments,P006,payments.invoice_id,,Invoice,I006,invoice,1.0.0,1.0-rc1
+e2o,payment:P006:received|O006|order,payments,P006,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O006,order,1.0.0,1.0-rc1
+e2o,payment:P006:received|P006|payment,payments,P006,payments.payment_id,,Payment,P006,payment,1.0.0,1.0-rc1
+e2o,payment:P007:received|C004|customer,payments,P007,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C004,customer,1.0.0,1.0-rc1
+e2o,payment:P007:received|I007|invoice,payments,P007,payments.invoice_id,,Invoice,I007,invoice,1.0.0,1.0-rc1
+e2o,payment:P007:received|O007|order,payments,P007,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O007,order,1.0.0,1.0-rc1
+e2o,payment:P007:received|P007|payment,payments,P007,payments.payment_id,,Payment,P007,payment,1.0.0,1.0-rc1
+e2o,payment:P008:received|C004|customer,payments,P008,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C004,customer,1.0.0,1.0-rc1
+e2o,payment:P008:received|I008|invoice,payments,P008,payments.invoice_id,,Invoice,I008,invoice,1.0.0,1.0-rc1
+e2o,payment:P008:received|O008|order,payments,P008,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O008,order,1.0.0,1.0-rc1
+e2o,payment:P008:received|P008|payment,payments,P008,payments.payment_id,,Payment,P008,payment,1.0.0,1.0-rc1
+e2o,payment:P009:received|C005|customer,payments,P009,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C005,customer,1.0.0,1.0-rc1
+e2o,payment:P009:received|I009|invoice,payments,P009,payments.invoice_id,,Invoice,I009,invoice,1.0.0,1.0-rc1
+e2o,payment:P009:received|O009|order,payments,P009,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O009,order,1.0.0,1.0-rc1
+e2o,payment:P009:received|P009|payment,payments,P009,payments.payment_id,,Payment,P009,payment,1.0.0,1.0-rc1
+e2o,payment:P010:received|C005|customer,payments,P010,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C005,customer,1.0.0,1.0-rc1
+e2o,payment:P010:received|I009|invoice,payments,P010,payments.invoice_id,,Invoice,I009,invoice,1.0.0,1.0-rc1
+e2o,payment:P010:received|O009|order,payments,P010,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O009,order,1.0.0,1.0-rc1
+e2o,payment:P010:received|P010|payment,payments,P010,payments.payment_id,,Payment,P010,payment,1.0.0,1.0-rc1
+e2o,payment:P011:received|C006|customer,payments,P011,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C006,customer,1.0.0,1.0-rc1
+e2o,payment:P011:received|I010|invoice,payments,P011,payments.invoice_id,,Invoice,I010,invoice,1.0.0,1.0-rc1
+e2o,payment:P011:received|O010|order,payments,P011,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O010,order,1.0.0,1.0-rc1
+e2o,payment:P011:received|P011|payment,payments,P011,payments.payment_id,,Payment,P011,payment,1.0.0,1.0-rc1
+e2o,payment:P012:received|C006|customer,payments,P012,payments.invoice_id -> invoices.order_id -> orders.customer_id,payments_to_invoices_orders_customers,Customer,C006,customer,1.0.0,1.0-rc1
+e2o,payment:P012:received|I010|invoice,payments,P012,payments.invoice_id,,Invoice,I010,invoice,1.0.0,1.0-rc1
+e2o,payment:P012:received|O010|order,payments,P012,payments.invoice_id -> invoices.order_id,payments_to_invoices_orders,Order,O010,order,1.0.0,1.0-rc1
+e2o,payment:P012:received|P012|payment,payments,P012,payments.payment_id,,Payment,P012,payment,1.0.0,1.0-rc1
+e2o,shipment:S001:created|O001|order,shipments,S001,shipments.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,shipment:S001:created|S001|shipment,shipments,S001,shipments.shipment_id,,Shipment,S001,shipment,1.0.0,1.0-rc1
+e2o,shipment:S001:delivered|O001|order,shipments,S001,shipments.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,shipment:S001:delivered|S001|shipment,shipments,S001,shipments.shipment_id,,Shipment,S001,shipment,1.0.0,1.0-rc1
+e2o,shipment:S001:dispatched|O001|order,shipments,S001,shipments.order_id,,Order,O001,order,1.0.0,1.0-rc1
+e2o,shipment:S001:dispatched|S001|shipment,shipments,S001,shipments.shipment_id,,Shipment,S001,shipment,1.0.0,1.0-rc1
+e2o,shipment:S002:created|O002|order,shipments,S002,shipments.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,shipment:S002:created|S002|shipment,shipments,S002,shipments.shipment_id,,Shipment,S002,shipment,1.0.0,1.0-rc1
+e2o,shipment:S002:delivered|O002|order,shipments,S002,shipments.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,shipment:S002:delivered|S002|shipment,shipments,S002,shipments.shipment_id,,Shipment,S002,shipment,1.0.0,1.0-rc1
+e2o,shipment:S002:dispatched|O002|order,shipments,S002,shipments.order_id,,Order,O002,order,1.0.0,1.0-rc1
+e2o,shipment:S002:dispatched|S002|shipment,shipments,S002,shipments.shipment_id,,Shipment,S002,shipment,1.0.0,1.0-rc1
+e2o,shipment:S003:created|O003|order,shipments,S003,shipments.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,shipment:S003:created|S003|shipment,shipments,S003,shipments.shipment_id,,Shipment,S003,shipment,1.0.0,1.0-rc1
+e2o,shipment:S003:delivered|O003|order,shipments,S003,shipments.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,shipment:S003:delivered|S003|shipment,shipments,S003,shipments.shipment_id,,Shipment,S003,shipment,1.0.0,1.0-rc1
+e2o,shipment:S003:dispatched|O003|order,shipments,S003,shipments.order_id,,Order,O003,order,1.0.0,1.0-rc1
+e2o,shipment:S003:dispatched|S003|shipment,shipments,S003,shipments.shipment_id,,Shipment,S003,shipment,1.0.0,1.0-rc1
+e2o,shipment:S004:created|O004|order,shipments,S004,shipments.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,shipment:S004:created|S004|shipment,shipments,S004,shipments.shipment_id,,Shipment,S004,shipment,1.0.0,1.0-rc1
+e2o,shipment:S004:delivered|O004|order,shipments,S004,shipments.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,shipment:S004:delivered|S004|shipment,shipments,S004,shipments.shipment_id,,Shipment,S004,shipment,1.0.0,1.0-rc1
+e2o,shipment:S004:dispatched|O004|order,shipments,S004,shipments.order_id,,Order,O004,order,1.0.0,1.0-rc1
+e2o,shipment:S004:dispatched|S004|shipment,shipments,S004,shipments.shipment_id,,Shipment,S004,shipment,1.0.0,1.0-rc1
+e2o,shipment:S005:created|O005|order,shipments,S005,shipments.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,shipment:S005:created|S005|shipment,shipments,S005,shipments.shipment_id,,Shipment,S005,shipment,1.0.0,1.0-rc1
+e2o,shipment:S005:delivered|O005|order,shipments,S005,shipments.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,shipment:S005:delivered|S005|shipment,shipments,S005,shipments.shipment_id,,Shipment,S005,shipment,1.0.0,1.0-rc1
+e2o,shipment:S005:dispatched|O005|order,shipments,S005,shipments.order_id,,Order,O005,order,1.0.0,1.0-rc1
+e2o,shipment:S005:dispatched|S005|shipment,shipments,S005,shipments.shipment_id,,Shipment,S005,shipment,1.0.0,1.0-rc1
+e2o,shipment:S006:created|O006|order,shipments,S006,shipments.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,shipment:S006:created|S006|shipment,shipments,S006,shipments.shipment_id,,Shipment,S006,shipment,1.0.0,1.0-rc1
+e2o,shipment:S006:delivered|O006|order,shipments,S006,shipments.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,shipment:S006:delivered|S006|shipment,shipments,S006,shipments.shipment_id,,Shipment,S006,shipment,1.0.0,1.0-rc1
+e2o,shipment:S006:dispatched|O006|order,shipments,S006,shipments.order_id,,Order,O006,order,1.0.0,1.0-rc1
+e2o,shipment:S006:dispatched|S006|shipment,shipments,S006,shipments.shipment_id,,Shipment,S006,shipment,1.0.0,1.0-rc1
+e2o,shipment:S007:created|O007|order,shipments,S007,shipments.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,shipment:S007:created|S007|shipment,shipments,S007,shipments.shipment_id,,Shipment,S007,shipment,1.0.0,1.0-rc1
+e2o,shipment:S007:delivered|O007|order,shipments,S007,shipments.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,shipment:S007:delivered|S007|shipment,shipments,S007,shipments.shipment_id,,Shipment,S007,shipment,1.0.0,1.0-rc1
+e2o,shipment:S007:dispatched|O007|order,shipments,S007,shipments.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,shipment:S007:dispatched|S007|shipment,shipments,S007,shipments.shipment_id,,Shipment,S007,shipment,1.0.0,1.0-rc1
+e2o,shipment:S008:created|O007|order,shipments,S008,shipments.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,shipment:S008:created|S008|shipment,shipments,S008,shipments.shipment_id,,Shipment,S008,shipment,1.0.0,1.0-rc1
+e2o,shipment:S008:delivered|O007|order,shipments,S008,shipments.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,shipment:S008:delivered|S008|shipment,shipments,S008,shipments.shipment_id,,Shipment,S008,shipment,1.0.0,1.0-rc1
+e2o,shipment:S008:dispatched|O007|order,shipments,S008,shipments.order_id,,Order,O007,order,1.0.0,1.0-rc1
+e2o,shipment:S008:dispatched|S008|shipment,shipments,S008,shipments.shipment_id,,Shipment,S008,shipment,1.0.0,1.0-rc1
+e2o,shipment:S009:created|O008|order,shipments,S009,shipments.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,shipment:S009:created|S009|shipment,shipments,S009,shipments.shipment_id,,Shipment,S009,shipment,1.0.0,1.0-rc1
+e2o,shipment:S009:delivered|O008|order,shipments,S009,shipments.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,shipment:S009:delivered|S009|shipment,shipments,S009,shipments.shipment_id,,Shipment,S009,shipment,1.0.0,1.0-rc1
+e2o,shipment:S009:dispatched|O008|order,shipments,S009,shipments.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,shipment:S009:dispatched|S009|shipment,shipments,S009,shipments.shipment_id,,Shipment,S009,shipment,1.0.0,1.0-rc1
+e2o,shipment:S010:created|O008|order,shipments,S010,shipments.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,shipment:S010:created|S010|shipment,shipments,S010,shipments.shipment_id,,Shipment,S010,shipment,1.0.0,1.0-rc1
+e2o,shipment:S010:delivered|O008|order,shipments,S010,shipments.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,shipment:S010:delivered|S010|shipment,shipments,S010,shipments.shipment_id,,Shipment,S010,shipment,1.0.0,1.0-rc1
+e2o,shipment:S010:dispatched|O008|order,shipments,S010,shipments.order_id,,Order,O008,order,1.0.0,1.0-rc1
+e2o,shipment:S010:dispatched|S010|shipment,shipments,S010,shipments.shipment_id,,Shipment,S010,shipment,1.0.0,1.0-rc1
+e2o,shipment:S011:created|O009|order,shipments,S011,shipments.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,shipment:S011:created|S011|shipment,shipments,S011,shipments.shipment_id,,Shipment,S011,shipment,1.0.0,1.0-rc1
+e2o,shipment:S011:delivered|O009|order,shipments,S011,shipments.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,shipment:S011:delivered|S011|shipment,shipments,S011,shipments.shipment_id,,Shipment,S011,shipment,1.0.0,1.0-rc1
+e2o,shipment:S011:dispatched|O009|order,shipments,S011,shipments.order_id,,Order,O009,order,1.0.0,1.0-rc1
+e2o,shipment:S011:dispatched|S011|shipment,shipments,S011,shipments.shipment_id,,Shipment,S011,shipment,1.0.0,1.0-rc1
+e2o,shipment:S012:created|O010|order,shipments,S012,shipments.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,shipment:S012:created|S012|shipment,shipments,S012,shipments.shipment_id,,Shipment,S012,shipment,1.0.0,1.0-rc1
+e2o,shipment:S012:delivered|O010|order,shipments,S012,shipments.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,shipment:S012:delivered|S012|shipment,shipments,S012,shipments.shipment_id,,Shipment,S012,shipment,1.0.0,1.0-rc1
+e2o,shipment:S012:dispatched|O010|order,shipments,S012,shipments.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,shipment:S012:dispatched|S012|shipment,shipments,S012,shipments.shipment_id,,Shipment,S012,shipment,1.0.0,1.0-rc1
+e2o,shipment:S013:created|O010|order,shipments,S013,shipments.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,shipment:S013:created|S013|shipment,shipments,S013,shipments.shipment_id,,Shipment,S013,shipment,1.0.0,1.0-rc1
+e2o,shipment:S013:delivered|O010|order,shipments,S013,shipments.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,shipment:S013:delivered|S013|shipment,shipments,S013,shipments.shipment_id,,Shipment,S013,shipment,1.0.0,1.0-rc1
+e2o,shipment:S013:dispatched|O010|order,shipments,S013,shipments.order_id,,Order,O010,order,1.0.0,1.0-rc1
+e2o,shipment:S013:dispatched|S013|shipment,shipments,S013,shipments.shipment_id,,Shipment,S013,shipment,1.0.0,1.0-rc1
+event_attributes,invoice:I001:issued|Invoice Issued|issued_by|eva,invoices,I001,invoices.issued_by,,Invoice Issued,invoice:I001:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I002:issued|Invoice Issued|issued_by|farid,invoices,I002,invoices.issued_by,,Invoice Issued,invoice:I002:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I003:issued|Invoice Issued|issued_by|eva,invoices,I003,invoices.issued_by,,Invoice Issued,invoice:I003:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I004:issued|Invoice Issued|issued_by|greta,invoices,I004,invoices.issued_by,,Invoice Issued,invoice:I004:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I005:issued|Invoice Issued|issued_by|farid,invoices,I005,invoices.issued_by,,Invoice Issued,invoice:I005:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I006:issued|Invoice Issued|issued_by|eva,invoices,I006,invoices.issued_by,,Invoice Issued,invoice:I006:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I007:issued|Invoice Issued|issued_by|greta,invoices,I007,invoices.issued_by,,Invoice Issued,invoice:I007:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I008:issued|Invoice Issued|issued_by|farid,invoices,I008,invoices.issued_by,,Invoice Issued,invoice:I008:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I009:issued|Invoice Issued|issued_by|eva,invoices,I009,invoices.issued_by,,Invoice Issued,invoice:I009:issued,,1.0.0,1.0-rc1
+event_attributes,invoice:I010:issued|Invoice Issued|issued_by|greta,invoices,I010,invoices.issued_by,,Invoice Issued,invoice:I010:issued,,1.0.0,1.0-rc1
+event_attributes,order:O001:confirmed|Order Confirmed|confirmed_by|anna,orders,O001,orders.confirmed_by,,Order Confirmed,order:O001:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O002:confirmed|Order Confirmed|confirmed_by|ben,orders,O002,orders.confirmed_by,,Order Confirmed,order:O002:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O003:confirmed|Order Confirmed|confirmed_by|anna,orders,O003,orders.confirmed_by,,Order Confirmed,order:O003:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O004:confirmed|Order Confirmed|confirmed_by|chris,orders,O004,orders.confirmed_by,,Order Confirmed,order:O004:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O005:confirmed|Order Confirmed|confirmed_by|ben,orders,O005,orders.confirmed_by,,Order Confirmed,order:O005:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O006:confirmed|Order Confirmed|confirmed_by|chris,orders,O006,orders.confirmed_by,,Order Confirmed,order:O006:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O007:confirmed|Order Confirmed|confirmed_by|anna,orders,O007,orders.confirmed_by,,Order Confirmed,order:O007:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O008:confirmed|Order Confirmed|confirmed_by|ben,orders,O008,orders.confirmed_by,,Order Confirmed,order:O008:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O009:confirmed|Order Confirmed|confirmed_by|chris,orders,O009,orders.confirmed_by,,Order Confirmed,order:O009:confirmed,,1.0.0,1.0-rc1
+event_attributes,order:O010:confirmed|Order Confirmed|confirmed_by|anna,orders,O010,orders.confirmed_by,,Order Confirmed,order:O010:confirmed,,1.0.0,1.0-rc1
+event_attributes,payment:P001:received|Payment Received|received_via|bank_api,payments,P001,payments.received_via,,Payment Received,payment:P001:received,,1.0.0,1.0-rc1
+event_attributes,payment:P002:received|Payment Received|received_via|payment_portal,payments,P002,payments.received_via,,Payment Received,payment:P002:received,,1.0.0,1.0-rc1
+event_attributes,payment:P003:received|Payment Received|received_via|bank_api,payments,P003,payments.received_via,,Payment Received,payment:P003:received,,1.0.0,1.0-rc1
+event_attributes,payment:P004:received|Payment Received|received_via|payment_portal,payments,P004,payments.received_via,,Payment Received,payment:P004:received,,1.0.0,1.0-rc1
+event_attributes,payment:P005:received|Payment Received|received_via|erp_import,payments,P005,payments.received_via,,Payment Received,payment:P005:received,,1.0.0,1.0-rc1
+event_attributes,payment:P006:received|Payment Received|received_via|bank_api,payments,P006,payments.received_via,,Payment Received,payment:P006:received,,1.0.0,1.0-rc1
+event_attributes,payment:P007:received|Payment Received|received_via|payment_portal,payments,P007,payments.received_via,,Payment Received,payment:P007:received,,1.0.0,1.0-rc1
+event_attributes,payment:P008:received|Payment Received|received_via|erp_import,payments,P008,payments.received_via,,Payment Received,payment:P008:received,,1.0.0,1.0-rc1
+event_attributes,payment:P009:received|Payment Received|received_via|bank_api,payments,P009,payments.received_via,,Payment Received,payment:P009:received,,1.0.0,1.0-rc1
+event_attributes,payment:P010:received|Payment Received|received_via|payment_portal,payments,P010,payments.received_via,,Payment Received,payment:P010:received,,1.0.0,1.0-rc1
+event_attributes,payment:P011:received|Payment Received|received_via|bank_api,payments,P011,payments.received_via,,Payment Received,payment:P011:received,,1.0.0,1.0-rc1
+event_attributes,payment:P012:received|Payment Received|received_via|erp_import,payments,P012,payments.received_via,,Payment Received,payment:P012:received,,1.0.0,1.0-rc1
+event_attributes,shipment:S001:dispatched|Shipment Dispatched|dispatch_warehouse|Berlin,shipments,S001,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S001:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S002:dispatched|Shipment Dispatched|dispatch_warehouse|Hamburg,shipments,S002,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S002:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S003:dispatched|Shipment Dispatched|dispatch_warehouse|Berlin,shipments,S003,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S003:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S004:dispatched|Shipment Dispatched|dispatch_warehouse|Munich,shipments,S004,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S004:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S005:dispatched|Shipment Dispatched|dispatch_warehouse|Hamburg,shipments,S005,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S005:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S006:dispatched|Shipment Dispatched|dispatch_warehouse|Berlin,shipments,S006,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S006:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S007:dispatched|Shipment Dispatched|dispatch_warehouse|Munich,shipments,S007,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S007:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S008:dispatched|Shipment Dispatched|dispatch_warehouse|Hamburg,shipments,S008,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S008:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S009:dispatched|Shipment Dispatched|dispatch_warehouse|Berlin,shipments,S009,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S009:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S010:dispatched|Shipment Dispatched|dispatch_warehouse|Munich,shipments,S010,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S010:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S011:dispatched|Shipment Dispatched|dispatch_warehouse|Hamburg,shipments,S011,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S011:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S012:dispatched|Shipment Dispatched|dispatch_warehouse|Munich,shipments,S012,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S012:dispatched,,1.0.0,1.0-rc1
+event_attributes,shipment:S013:dispatched|Shipment Dispatched|dispatch_warehouse|Berlin,shipments,S013,shipments.dispatch_warehouse,,Shipment Dispatched,shipment:S013:dispatched,,1.0.0,1.0-rc1
+events,invoice:I001:issued|Invoice Issued|2026-01-06T08:00:00Z,invoices,I001,event_id=invoice:I001:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I001:issued,,1.0.0,1.0-rc1
+events,invoice:I002:issued|Invoice Issued|2026-01-08T08:00:00Z,invoices,I002,event_id=invoice:I002:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I002:issued,,1.0.0,1.0-rc1
+events,invoice:I003:issued|Invoice Issued|2026-01-10T08:00:00Z,invoices,I003,event_id=invoice:I003:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I003:issued,,1.0.0,1.0-rc1
+events,invoice:I004:issued|Invoice Issued|2026-01-12T08:00:00Z,invoices,I004,event_id=invoice:I004:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I004:issued,,1.0.0,1.0-rc1
+events,invoice:I005:issued|Invoice Issued|2026-01-14T08:00:00Z,invoices,I005,event_id=invoice:I005:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I005:issued,,1.0.0,1.0-rc1
+events,invoice:I006:issued|Invoice Issued|2026-01-16T12:00:00Z,invoices,I006,event_id=invoice:I006:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I006:issued,,1.0.0,1.0-rc1
+events,invoice:I007:issued|Invoice Issued|2026-01-18T12:00:00Z,invoices,I007,event_id=invoice:I007:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I007:issued,,1.0.0,1.0-rc1
+events,invoice:I008:issued|Invoice Issued|2026-01-20T12:00:00Z,invoices,I008,event_id=invoice:I008:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I008:issued,,1.0.0,1.0-rc1
+events,invoice:I009:issued|Invoice Issued|2026-01-22T12:00:00Z,invoices,I009,event_id=invoice:I009:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I009:issued,,1.0.0,1.0-rc1
+events,invoice:I010:issued|Invoice Issued|2026-01-24T12:00:00Z,invoices,I010,event_id=invoice:I010:issued; timestamp=invoices.issued_at,,Invoice Issued,invoice:I010:issued,,1.0.0,1.0-rc1
+events,order:O001:confirmed|Order Confirmed|2026-01-05T11:00:00Z,orders,O001,event_id=order:O001:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O001:confirmed,,1.0.0,1.0-rc1
+events,order:O001:created|Order Created|2026-01-05T09:00:00Z,orders,O001,event_id=order:O001:created; timestamp=orders.created_at,,Order Created,order:O001:created,,1.0.0,1.0-rc1
+events,order:O002:confirmed|Order Confirmed|2026-01-07T11:00:00Z,orders,O002,event_id=order:O002:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O002:confirmed,,1.0.0,1.0-rc1
+events,order:O002:created|Order Created|2026-01-07T09:00:00Z,orders,O002,event_id=order:O002:created; timestamp=orders.created_at,,Order Created,order:O002:created,,1.0.0,1.0-rc1
+events,order:O003:confirmed|Order Confirmed|2026-01-09T11:00:00Z,orders,O003,event_id=order:O003:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O003:confirmed,,1.0.0,1.0-rc1
+events,order:O003:created|Order Created|2026-01-09T09:00:00Z,orders,O003,event_id=order:O003:created; timestamp=orders.created_at,,Order Created,order:O003:created,,1.0.0,1.0-rc1
+events,order:O004:confirmed|Order Confirmed|2026-01-11T11:00:00Z,orders,O004,event_id=order:O004:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O004:confirmed,,1.0.0,1.0-rc1
+events,order:O004:created|Order Created|2026-01-11T09:00:00Z,orders,O004,event_id=order:O004:created; timestamp=orders.created_at,,Order Created,order:O004:created,,1.0.0,1.0-rc1
+events,order:O005:confirmed|Order Confirmed|2026-01-13T11:00:00Z,orders,O005,event_id=order:O005:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O005:confirmed,,1.0.0,1.0-rc1
+events,order:O005:created|Order Created|2026-01-13T09:00:00Z,orders,O005,event_id=order:O005:created; timestamp=orders.created_at,,Order Created,order:O005:created,,1.0.0,1.0-rc1
+events,order:O006:confirmed|Order Confirmed|2026-01-15T11:00:00Z,orders,O006,event_id=order:O006:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O006:confirmed,,1.0.0,1.0-rc1
+events,order:O006:created|Order Created|2026-01-15T09:00:00Z,orders,O006,event_id=order:O006:created; timestamp=orders.created_at,,Order Created,order:O006:created,,1.0.0,1.0-rc1
+events,order:O007:confirmed|Order Confirmed|2026-01-17T11:00:00Z,orders,O007,event_id=order:O007:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O007:confirmed,,1.0.0,1.0-rc1
+events,order:O007:created|Order Created|2026-01-17T09:00:00Z,orders,O007,event_id=order:O007:created; timestamp=orders.created_at,,Order Created,order:O007:created,,1.0.0,1.0-rc1
+events,order:O008:confirmed|Order Confirmed|2026-01-19T11:00:00Z,orders,O008,event_id=order:O008:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O008:confirmed,,1.0.0,1.0-rc1
+events,order:O008:created|Order Created|2026-01-19T09:00:00Z,orders,O008,event_id=order:O008:created; timestamp=orders.created_at,,Order Created,order:O008:created,,1.0.0,1.0-rc1
+events,order:O009:confirmed|Order Confirmed|2026-01-21T11:00:00Z,orders,O009,event_id=order:O009:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O009:confirmed,,1.0.0,1.0-rc1
+events,order:O009:created|Order Created|2026-01-21T09:00:00Z,orders,O009,event_id=order:O009:created; timestamp=orders.created_at,,Order Created,order:O009:created,,1.0.0,1.0-rc1
+events,order:O010:confirmed|Order Confirmed|2026-01-23T11:00:00Z,orders,O010,event_id=order:O010:confirmed; timestamp=orders.confirmed_at,,Order Confirmed,order:O010:confirmed,,1.0.0,1.0-rc1
+events,order:O010:created|Order Created|2026-01-23T09:00:00Z,orders,O010,event_id=order:O010:created; timestamp=orders.created_at,,Order Created,order:O010:created,,1.0.0,1.0-rc1
+events,order_item:OI001:added|Item Added|2026-01-05T09:10:00Z,order_items,OI001,event_id=order_item:OI001:added; timestamp=order_items.added_at,,Item Added,order_item:OI001:added,,1.0.0,1.0-rc1
+events,order_item:OI002:added|Item Added|2026-01-05T09:20:00Z,order_items,OI002,event_id=order_item:OI002:added; timestamp=order_items.added_at,,Item Added,order_item:OI002:added,,1.0.0,1.0-rc1
+events,order_item:OI003:added|Item Added|2026-01-07T09:10:00Z,order_items,OI003,event_id=order_item:OI003:added; timestamp=order_items.added_at,,Item Added,order_item:OI003:added,,1.0.0,1.0-rc1
+events,order_item:OI004:added|Item Added|2026-01-07T09:20:00Z,order_items,OI004,event_id=order_item:OI004:added; timestamp=order_items.added_at,,Item Added,order_item:OI004:added,,1.0.0,1.0-rc1
+events,order_item:OI005:added|Item Added|2026-01-09T09:10:00Z,order_items,OI005,event_id=order_item:OI005:added; timestamp=order_items.added_at,,Item Added,order_item:OI005:added,,1.0.0,1.0-rc1
+events,order_item:OI006:added|Item Added|2026-01-09T09:20:00Z,order_items,OI006,event_id=order_item:OI006:added; timestamp=order_items.added_at,,Item Added,order_item:OI006:added,,1.0.0,1.0-rc1
+events,order_item:OI007:added|Item Added|2026-01-11T09:10:00Z,order_items,OI007,event_id=order_item:OI007:added; timestamp=order_items.added_at,,Item Added,order_item:OI007:added,,1.0.0,1.0-rc1
+events,order_item:OI008:added|Item Added|2026-01-11T09:20:00Z,order_items,OI008,event_id=order_item:OI008:added; timestamp=order_items.added_at,,Item Added,order_item:OI008:added,,1.0.0,1.0-rc1
+events,order_item:OI009:added|Item Added|2026-01-13T09:10:00Z,order_items,OI009,event_id=order_item:OI009:added; timestamp=order_items.added_at,,Item Added,order_item:OI009:added,,1.0.0,1.0-rc1
+events,order_item:OI010:added|Item Added|2026-01-13T09:20:00Z,order_items,OI010,event_id=order_item:OI010:added; timestamp=order_items.added_at,,Item Added,order_item:OI010:added,,1.0.0,1.0-rc1
+events,order_item:OI011:added|Item Added|2026-01-15T09:10:00Z,order_items,OI011,event_id=order_item:OI011:added; timestamp=order_items.added_at,,Item Added,order_item:OI011:added,,1.0.0,1.0-rc1
+events,order_item:OI012:added|Item Added|2026-01-15T09:20:00Z,order_items,OI012,event_id=order_item:OI012:added; timestamp=order_items.added_at,,Item Added,order_item:OI012:added,,1.0.0,1.0-rc1
+events,order_item:OI013:added|Item Added|2026-01-17T09:10:00Z,order_items,OI013,event_id=order_item:OI013:added; timestamp=order_items.added_at,,Item Added,order_item:OI013:added,,1.0.0,1.0-rc1
+events,order_item:OI014:added|Item Added|2026-01-17T09:20:00Z,order_items,OI014,event_id=order_item:OI014:added; timestamp=order_items.added_at,,Item Added,order_item:OI014:added,,1.0.0,1.0-rc1
+events,order_item:OI015:added|Item Added|2026-01-19T09:10:00Z,order_items,OI015,event_id=order_item:OI015:added; timestamp=order_items.added_at,,Item Added,order_item:OI015:added,,1.0.0,1.0-rc1
+events,order_item:OI016:added|Item Added|2026-01-19T09:20:00Z,order_items,OI016,event_id=order_item:OI016:added; timestamp=order_items.added_at,,Item Added,order_item:OI016:added,,1.0.0,1.0-rc1
+events,order_item:OI017:added|Item Added|2026-01-21T09:10:00Z,order_items,OI017,event_id=order_item:OI017:added; timestamp=order_items.added_at,,Item Added,order_item:OI017:added,,1.0.0,1.0-rc1
+events,order_item:OI018:added|Item Added|2026-01-21T09:20:00Z,order_items,OI018,event_id=order_item:OI018:added; timestamp=order_items.added_at,,Item Added,order_item:OI018:added,,1.0.0,1.0-rc1
+events,order_item:OI019:added|Item Added|2026-01-23T09:10:00Z,order_items,OI019,event_id=order_item:OI019:added; timestamp=order_items.added_at,,Item Added,order_item:OI019:added,,1.0.0,1.0-rc1
+events,order_item:OI020:added|Item Added|2026-01-23T09:20:00Z,order_items,OI020,event_id=order_item:OI020:added; timestamp=order_items.added_at,,Item Added,order_item:OI020:added,,1.0.0,1.0-rc1
+events,payment:P001:received|Payment Received|2026-01-09T13:00:00Z,payments,P001,event_id=payment:P001:received; timestamp=payments.received_at,,Payment Received,payment:P001:received,,1.0.0,1.0-rc1
+events,payment:P002:received|Payment Received|2026-01-11T13:00:00Z,payments,P002,event_id=payment:P002:received; timestamp=payments.received_at,,Payment Received,payment:P002:received,,1.0.0,1.0-rc1
+events,payment:P003:received|Payment Received|2026-01-13T13:00:00Z,payments,P003,event_id=payment:P003:received; timestamp=payments.received_at,,Payment Received,payment:P003:received,,1.0.0,1.0-rc1
+events,payment:P004:received|Payment Received|2026-01-15T13:00:00Z,payments,P004,event_id=payment:P004:received; timestamp=payments.received_at,,Payment Received,payment:P004:received,,1.0.0,1.0-rc1
+events,payment:P005:received|Payment Received|2026-01-17T13:00:00Z,payments,P005,event_id=payment:P005:received; timestamp=payments.received_at,,Payment Received,payment:P005:received,,1.0.0,1.0-rc1
+events,payment:P006:received|Payment Received|2026-01-19T13:00:00Z,payments,P006,event_id=payment:P006:received; timestamp=payments.received_at,,Payment Received,payment:P006:received,,1.0.0,1.0-rc1
+events,payment:P007:received|Payment Received|2026-01-22T13:00:00Z,payments,P007,event_id=payment:P007:received; timestamp=payments.received_at,,Payment Received,payment:P007:received,,1.0.0,1.0-rc1
+events,payment:P008:received|Payment Received|2026-01-24T13:00:00Z,payments,P008,event_id=payment:P008:received; timestamp=payments.received_at,,Payment Received,payment:P008:received,,1.0.0,1.0-rc1
+events,payment:P009:received|Payment Received|2026-01-25T10:00:00Z,payments,P009,event_id=payment:P009:received; timestamp=payments.received_at,,Payment Received,payment:P009:received,,1.0.0,1.0-rc1
+events,payment:P010:received|Payment Received|2026-01-26T10:00:00Z,payments,P010,event_id=payment:P010:received; timestamp=payments.received_at,,Payment Received,payment:P010:received,,1.0.0,1.0-rc1
+events,payment:P011:received|Payment Received|2026-01-28T10:00:00Z,payments,P011,event_id=payment:P011:received; timestamp=payments.received_at,,Payment Received,payment:P011:received,,1.0.0,1.0-rc1
+events,payment:P012:received|Payment Received|2026-01-29T10:00:00Z,payments,P012,event_id=payment:P012:received; timestamp=payments.received_at,,Payment Received,payment:P012:received,,1.0.0,1.0-rc1
+events,shipment:S001:created|Shipment Created|2026-01-06T10:00:00Z,shipments,S001,event_id=shipment:S001:created; timestamp=shipments.created_at,,Shipment Created,shipment:S001:created,,1.0.0,1.0-rc1
+events,shipment:S001:delivered|Shipment Delivered|2026-01-08T16:00:00Z,shipments,S001,event_id=shipment:S001:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S001:delivered,,1.0.0,1.0-rc1
+events,shipment:S001:dispatched|Shipment Dispatched|2026-01-06T12:00:00Z,shipments,S001,event_id=shipment:S001:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S001:dispatched,,1.0.0,1.0-rc1
+events,shipment:S002:created|Shipment Created|2026-01-08T10:00:00Z,shipments,S002,event_id=shipment:S002:created; timestamp=shipments.created_at,,Shipment Created,shipment:S002:created,,1.0.0,1.0-rc1
+events,shipment:S002:delivered|Shipment Delivered|2026-01-10T16:00:00Z,shipments,S002,event_id=shipment:S002:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S002:delivered,,1.0.0,1.0-rc1
+events,shipment:S002:dispatched|Shipment Dispatched|2026-01-08T12:00:00Z,shipments,S002,event_id=shipment:S002:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S002:dispatched,,1.0.0,1.0-rc1
+events,shipment:S003:created|Shipment Created|2026-01-10T10:00:00Z,shipments,S003,event_id=shipment:S003:created; timestamp=shipments.created_at,,Shipment Created,shipment:S003:created,,1.0.0,1.0-rc1
+events,shipment:S003:delivered|Shipment Delivered|2026-01-12T16:00:00Z,shipments,S003,event_id=shipment:S003:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S003:delivered,,1.0.0,1.0-rc1
+events,shipment:S003:dispatched|Shipment Dispatched|2026-01-10T12:00:00Z,shipments,S003,event_id=shipment:S003:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S003:dispatched,,1.0.0,1.0-rc1
+events,shipment:S004:created|Shipment Created|2026-01-12T10:00:00Z,shipments,S004,event_id=shipment:S004:created; timestamp=shipments.created_at,,Shipment Created,shipment:S004:created,,1.0.0,1.0-rc1
+events,shipment:S004:delivered|Shipment Delivered|2026-01-14T16:00:00Z,shipments,S004,event_id=shipment:S004:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S004:delivered,,1.0.0,1.0-rc1
+events,shipment:S004:dispatched|Shipment Dispatched|2026-01-12T12:00:00Z,shipments,S004,event_id=shipment:S004:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S004:dispatched,,1.0.0,1.0-rc1
+events,shipment:S005:created|Shipment Created|2026-01-14T10:00:00Z,shipments,S005,event_id=shipment:S005:created; timestamp=shipments.created_at,,Shipment Created,shipment:S005:created,,1.0.0,1.0-rc1
+events,shipment:S005:delivered|Shipment Delivered|2026-01-16T16:00:00Z,shipments,S005,event_id=shipment:S005:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S005:delivered,,1.0.0,1.0-rc1
+events,shipment:S005:dispatched|Shipment Dispatched|2026-01-14T12:00:00Z,shipments,S005,event_id=shipment:S005:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S005:dispatched,,1.0.0,1.0-rc1
+events,shipment:S006:created|Shipment Created|2026-01-16T08:00:00Z,shipments,S006,event_id=shipment:S006:created; timestamp=shipments.created_at,,Shipment Created,shipment:S006:created,,1.0.0,1.0-rc1
+events,shipment:S006:delivered|Shipment Delivered|2026-01-18T16:00:00Z,shipments,S006,event_id=shipment:S006:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S006:delivered,,1.0.0,1.0-rc1
+events,shipment:S006:dispatched|Shipment Dispatched|2026-01-16T10:00:00Z,shipments,S006,event_id=shipment:S006:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S006:dispatched,,1.0.0,1.0-rc1
+events,shipment:S007:created|Shipment Created|2026-01-18T08:00:00Z,shipments,S007,event_id=shipment:S007:created; timestamp=shipments.created_at,,Shipment Created,shipment:S007:created,,1.0.0,1.0-rc1
+events,shipment:S007:delivered|Shipment Delivered|2026-01-20T12:00:00Z,shipments,S007,event_id=shipment:S007:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S007:delivered,,1.0.0,1.0-rc1
+events,shipment:S007:dispatched|Shipment Dispatched|2026-01-18T10:00:00Z,shipments,S007,event_id=shipment:S007:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S007:dispatched,,1.0.0,1.0-rc1
+events,shipment:S008:created|Shipment Created|2026-01-18T09:00:00Z,shipments,S008,event_id=shipment:S008:created; timestamp=shipments.created_at,,Shipment Created,shipment:S008:created,,1.0.0,1.0-rc1
+events,shipment:S008:delivered|Shipment Delivered|2026-01-21T12:00:00Z,shipments,S008,event_id=shipment:S008:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S008:delivered,,1.0.0,1.0-rc1
+events,shipment:S008:dispatched|Shipment Dispatched|2026-01-18T11:00:00Z,shipments,S008,event_id=shipment:S008:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S008:dispatched,,1.0.0,1.0-rc1
+events,shipment:S009:created|Shipment Created|2026-01-20T08:00:00Z,shipments,S009,event_id=shipment:S009:created; timestamp=shipments.created_at,,Shipment Created,shipment:S009:created,,1.0.0,1.0-rc1
+events,shipment:S009:delivered|Shipment Delivered|2026-01-22T12:00:00Z,shipments,S009,event_id=shipment:S009:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S009:delivered,,1.0.0,1.0-rc1
+events,shipment:S009:dispatched|Shipment Dispatched|2026-01-20T10:00:00Z,shipments,S009,event_id=shipment:S009:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S009:dispatched,,1.0.0,1.0-rc1
+events,shipment:S010:created|Shipment Created|2026-01-20T09:00:00Z,shipments,S010,event_id=shipment:S010:created; timestamp=shipments.created_at,,Shipment Created,shipment:S010:created,,1.0.0,1.0-rc1
+events,shipment:S010:delivered|Shipment Delivered|2026-01-23T12:00:00Z,shipments,S010,event_id=shipment:S010:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S010:delivered,,1.0.0,1.0-rc1
+events,shipment:S010:dispatched|Shipment Dispatched|2026-01-20T11:00:00Z,shipments,S010,event_id=shipment:S010:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S010:dispatched,,1.0.0,1.0-rc1
+events,shipment:S011:created|Shipment Created|2026-01-22T08:00:00Z,shipments,S011,event_id=shipment:S011:created; timestamp=shipments.created_at,,Shipment Created,shipment:S011:created,,1.0.0,1.0-rc1
+events,shipment:S011:delivered|Shipment Delivered|2026-01-24T16:00:00Z,shipments,S011,event_id=shipment:S011:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S011:delivered,,1.0.0,1.0-rc1
+events,shipment:S011:dispatched|Shipment Dispatched|2026-01-22T10:00:00Z,shipments,S011,event_id=shipment:S011:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S011:dispatched,,1.0.0,1.0-rc1
+events,shipment:S012:created|Shipment Created|2026-01-24T08:00:00Z,shipments,S012,event_id=shipment:S012:created; timestamp=shipments.created_at,,Shipment Created,shipment:S012:created,,1.0.0,1.0-rc1
+events,shipment:S012:delivered|Shipment Delivered|2026-01-26T12:00:00Z,shipments,S012,event_id=shipment:S012:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S012:delivered,,1.0.0,1.0-rc1
+events,shipment:S012:dispatched|Shipment Dispatched|2026-01-24T10:00:00Z,shipments,S012,event_id=shipment:S012:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S012:dispatched,,1.0.0,1.0-rc1
+events,shipment:S013:created|Shipment Created|2026-01-24T09:00:00Z,shipments,S013,event_id=shipment:S013:created; timestamp=shipments.created_at,,Shipment Created,shipment:S013:created,,1.0.0,1.0-rc1
+events,shipment:S013:delivered|Shipment Delivered|2026-01-27T12:00:00Z,shipments,S013,event_id=shipment:S013:delivered; timestamp=shipments.delivered_at,,Shipment Delivered,shipment:S013:delivered,,1.0.0,1.0-rc1
+events,shipment:S013:dispatched|Shipment Dispatched|2026-01-24T11:00:00Z,shipments,S013,event_id=shipment:S013:dispatched; timestamp=shipments.dispatched_at,,Shipment Dispatched,shipment:S013:dispatched,,1.0.0,1.0-rc1
+o2o,C001|O001|places,orders,O001,orders.customer_id -> orders.order_id,customers_to_orders,Order,O001,places,1.0.0,1.0-rc1
+o2o,C001|O002|places,orders,O002,orders.customer_id -> orders.order_id,customers_to_orders,Order,O002,places,1.0.0,1.0-rc1
+o2o,C002|O003|places,orders,O003,orders.customer_id -> orders.order_id,customers_to_orders,Order,O003,places,1.0.0,1.0-rc1
+o2o,C002|O004|places,orders,O004,orders.customer_id -> orders.order_id,customers_to_orders,Order,O004,places,1.0.0,1.0-rc1
+o2o,C003|O005|places,orders,O005,orders.customer_id -> orders.order_id,customers_to_orders,Order,O005,places,1.0.0,1.0-rc1
+o2o,C003|O006|places,orders,O006,orders.customer_id -> orders.order_id,customers_to_orders,Order,O006,places,1.0.0,1.0-rc1
+o2o,C004|O007|places,orders,O007,orders.customer_id -> orders.order_id,customers_to_orders,Order,O007,places,1.0.0,1.0-rc1
+o2o,C004|O008|places,orders,O008,orders.customer_id -> orders.order_id,customers_to_orders,Order,O008,places,1.0.0,1.0-rc1
+o2o,C005|O009|places,orders,O009,orders.customer_id -> orders.order_id,customers_to_orders,Order,O009,places,1.0.0,1.0-rc1
+o2o,C006|O010|places,orders,O010,orders.customer_id -> orders.order_id,customers_to_orders,Order,O010,places,1.0.0,1.0-rc1
+o2o,I001|P001|settled by,payments,P001,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P001,settled by,1.0.0,1.0-rc1
+o2o,I002|P002|settled by,payments,P002,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P002,settled by,1.0.0,1.0-rc1
+o2o,I003|P003|settled by,payments,P003,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P003,settled by,1.0.0,1.0-rc1
+o2o,I004|P004|settled by,payments,P004,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P004,settled by,1.0.0,1.0-rc1
+o2o,I005|P005|settled by,payments,P005,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P005,settled by,1.0.0,1.0-rc1
+o2o,I006|P006|settled by,payments,P006,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P006,settled by,1.0.0,1.0-rc1
+o2o,I007|P007|settled by,payments,P007,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P007,settled by,1.0.0,1.0-rc1
+o2o,I008|P008|settled by,payments,P008,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P008,settled by,1.0.0,1.0-rc1
+o2o,I009|P009|settled by,payments,P009,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P009,settled by,1.0.0,1.0-rc1
+o2o,I009|P010|settled by,payments,P010,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P010,settled by,1.0.0,1.0-rc1
+o2o,I010|P011|settled by,payments,P011,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P011,settled by,1.0.0,1.0-rc1
+o2o,I010|P012|settled by,payments,P012,payments.invoice_id -> payments.payment_id,invoices_to_payments,Payment,P012,settled by,1.0.0,1.0-rc1
+o2o,O001|I001|billed by,invoices,I001,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I001,billed by,1.0.0,1.0-rc1
+o2o,O001|OI001|contains,order_items,OI001,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI001,contains,1.0.0,1.0-rc1
+o2o,O001|OI002|contains,order_items,OI002,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI002,contains,1.0.0,1.0-rc1
+o2o,O001|S001|fulfilled by,shipments,S001,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S001,fulfilled by,1.0.0,1.0-rc1
+o2o,O002|I002|billed by,invoices,I002,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I002,billed by,1.0.0,1.0-rc1
+o2o,O002|OI003|contains,order_items,OI003,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI003,contains,1.0.0,1.0-rc1
+o2o,O002|OI004|contains,order_items,OI004,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI004,contains,1.0.0,1.0-rc1
+o2o,O002|S002|fulfilled by,shipments,S002,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S002,fulfilled by,1.0.0,1.0-rc1
+o2o,O003|I003|billed by,invoices,I003,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I003,billed by,1.0.0,1.0-rc1
+o2o,O003|OI005|contains,order_items,OI005,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI005,contains,1.0.0,1.0-rc1
+o2o,O003|OI006|contains,order_items,OI006,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI006,contains,1.0.0,1.0-rc1
+o2o,O003|S003|fulfilled by,shipments,S003,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S003,fulfilled by,1.0.0,1.0-rc1
+o2o,O004|I004|billed by,invoices,I004,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I004,billed by,1.0.0,1.0-rc1
+o2o,O004|OI007|contains,order_items,OI007,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI007,contains,1.0.0,1.0-rc1
+o2o,O004|OI008|contains,order_items,OI008,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI008,contains,1.0.0,1.0-rc1
+o2o,O004|S004|fulfilled by,shipments,S004,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S004,fulfilled by,1.0.0,1.0-rc1
+o2o,O005|I005|billed by,invoices,I005,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I005,billed by,1.0.0,1.0-rc1
+o2o,O005|OI009|contains,order_items,OI009,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI009,contains,1.0.0,1.0-rc1
+o2o,O005|OI010|contains,order_items,OI010,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI010,contains,1.0.0,1.0-rc1
+o2o,O005|S005|fulfilled by,shipments,S005,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S005,fulfilled by,1.0.0,1.0-rc1
+o2o,O006|I006|billed by,invoices,I006,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I006,billed by,1.0.0,1.0-rc1
+o2o,O006|OI011|contains,order_items,OI011,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI011,contains,1.0.0,1.0-rc1
+o2o,O006|OI012|contains,order_items,OI012,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI012,contains,1.0.0,1.0-rc1
+o2o,O006|S006|fulfilled by,shipments,S006,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S006,fulfilled by,1.0.0,1.0-rc1
+o2o,O007|I007|billed by,invoices,I007,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I007,billed by,1.0.0,1.0-rc1
+o2o,O007|OI013|contains,order_items,OI013,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI013,contains,1.0.0,1.0-rc1
+o2o,O007|OI014|contains,order_items,OI014,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI014,contains,1.0.0,1.0-rc1
+o2o,O007|S007|fulfilled by,shipments,S007,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S007,fulfilled by,1.0.0,1.0-rc1
+o2o,O007|S008|fulfilled by,shipments,S008,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S008,fulfilled by,1.0.0,1.0-rc1
+o2o,O008|I008|billed by,invoices,I008,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I008,billed by,1.0.0,1.0-rc1
+o2o,O008|OI015|contains,order_items,OI015,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI015,contains,1.0.0,1.0-rc1
+o2o,O008|OI016|contains,order_items,OI016,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI016,contains,1.0.0,1.0-rc1
+o2o,O008|S009|fulfilled by,shipments,S009,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S009,fulfilled by,1.0.0,1.0-rc1
+o2o,O008|S010|fulfilled by,shipments,S010,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S010,fulfilled by,1.0.0,1.0-rc1
+o2o,O009|I009|billed by,invoices,I009,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I009,billed by,1.0.0,1.0-rc1
+o2o,O009|OI017|contains,order_items,OI017,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI017,contains,1.0.0,1.0-rc1
+o2o,O009|OI018|contains,order_items,OI018,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI018,contains,1.0.0,1.0-rc1
+o2o,O009|S011|fulfilled by,shipments,S011,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S011,fulfilled by,1.0.0,1.0-rc1
+o2o,O010|I010|billed by,invoices,I010,invoices.order_id -> invoices.invoice_id,orders_to_invoices,Invoice,I010,billed by,1.0.0,1.0-rc1
+o2o,O010|OI019|contains,order_items,OI019,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI019,contains,1.0.0,1.0-rc1
+o2o,O010|OI020|contains,order_items,OI020,order_items.order_id -> order_items.order_item_id,orders_to_order_items,OrderItem,OI020,contains,1.0.0,1.0-rc1
+o2o,O010|S012|fulfilled by,shipments,S012,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S012,fulfilled by,1.0.0,1.0-rc1
+o2o,O010|S013|fulfilled by,shipments,S013,shipments.order_id -> shipments.shipment_id,orders_to_shipments,Shipment,S013,fulfilled by,1.0.0,1.0-rc1
+object_attributes,C001|Customer|country|DE,customers,C001,customers.country,,Customer,C001,,1.0.0,1.0-rc1
+object_attributes,C001|Customer|name|Acme Manufacturing,customers,C001,customers.name,,Customer,C001,,1.0.0,1.0-rc1
+object_attributes,C001|Customer|segment|enterprise,customers,C001,customers.segment,,Customer,C001,,1.0.0,1.0-rc1
+object_attributes,C002|Customer|country|FR,customers,C002,customers.country,,Customer,C002,,1.0.0,1.0-rc1
+object_attributes,C002|Customer|name|Blue Retail,customers,C002,customers.name,,Customer,C002,,1.0.0,1.0-rc1
+object_attributes,C002|Customer|segment|mid-market,customers,C002,customers.segment,,Customer,C002,,1.0.0,1.0-rc1
+object_attributes,C003|Customer|country|NL,customers,C003,customers.country,,Customer,C003,,1.0.0,1.0-rc1
+object_attributes,C003|Customer|name|Cedar Health,customers,C003,customers.name,,Customer,C003,,1.0.0,1.0-rc1
+object_attributes,C003|Customer|segment|enterprise,customers,C003,customers.segment,,Customer,C003,,1.0.0,1.0-rc1
+object_attributes,C004|Customer|country|DE,customers,C004,customers.country,,Customer,C004,,1.0.0,1.0-rc1
+object_attributes,C004|Customer|name|Delta Foods,customers,C004,customers.name,,Customer,C004,,1.0.0,1.0-rc1
+object_attributes,C004|Customer|segment|smb,customers,C004,customers.segment,,Customer,C004,,1.0.0,1.0-rc1
+object_attributes,C005|Customer|country|BE,customers,C005,customers.country,,Customer,C005,,1.0.0,1.0-rc1
+object_attributes,C005|Customer|name|Elm Logistics,customers,C005,customers.name,,Customer,C005,,1.0.0,1.0-rc1
+object_attributes,C005|Customer|segment|mid-market,customers,C005,customers.segment,,Customer,C005,,1.0.0,1.0-rc1
+object_attributes,C006|Customer|country|AT,customers,C006,customers.country,,Customer,C006,,1.0.0,1.0-rc1
+object_attributes,C006|Customer|name|Fjord Sports,customers,C006,customers.name,,Customer,C006,,1.0.0,1.0-rc1
+object_attributes,C006|Customer|segment|smb,customers,C006,customers.segment,,Customer,C006,,1.0.0,1.0-rc1
+object_attributes,I001|Invoice|due_date|2026-02-05,invoices,I001,invoices.due_date,,Invoice,I001,,1.0.0,1.0-rc1
+object_attributes,I001|Invoice|total_amount|40.00,invoices,I001,invoices.total_amount,,Invoice,I001,,1.0.0,1.0-rc1
+object_attributes,I002|Invoice|due_date|2026-02-07,invoices,I002,invoices.due_date,,Invoice,I002,,1.0.0,1.0-rc1
+object_attributes,I002|Invoice|total_amount|49.00,invoices,I002,invoices.total_amount,,Invoice,I002,,1.0.0,1.0-rc1
+object_attributes,I003|Invoice|due_date|2026-02-09,invoices,I003,invoices.due_date,,Invoice,I003,,1.0.0,1.0-rc1
+object_attributes,I003|Invoice|total_amount|70.00,invoices,I003,invoices.total_amount,,Invoice,I003,,1.0.0,1.0-rc1
+object_attributes,I004|Invoice|due_date|2026-02-11,invoices,I004,invoices.due_date,,Invoice,I004,,1.0.0,1.0-rc1
+object_attributes,I004|Invoice|total_amount|120.00,invoices,I004,invoices.total_amount,,Invoice,I004,,1.0.0,1.0-rc1
+object_attributes,I005|Invoice|due_date|2026-02-13,invoices,I005,invoices.due_date,,Invoice,I005,,1.0.0,1.0-rc1
+object_attributes,I005|Invoice|total_amount|163.00,invoices,I005,invoices.total_amount,,Invoice,I005,,1.0.0,1.0-rc1
+object_attributes,I006|Invoice|due_date|2026-02-15,invoices,I006,invoices.due_date,,Invoice,I006,,1.0.0,1.0-rc1
+object_attributes,I006|Invoice|total_amount|120.00,invoices,I006,invoices.total_amount,,Invoice,I006,,1.0.0,1.0-rc1
+object_attributes,I007|Invoice|due_date|2026-02-17,invoices,I007,invoices.due_date,,Invoice,I007,,1.0.0,1.0-rc1
+object_attributes,I007|Invoice|total_amount|69.00,invoices,I007,invoices.total_amount,,Invoice,I007,,1.0.0,1.0-rc1
+object_attributes,I008|Invoice|due_date|2026-02-19,invoices,I008,invoices.due_date,,Invoice,I008,,1.0.0,1.0-rc1
+object_attributes,I008|Invoice|total_amount|300.00,invoices,I008,invoices.total_amount,,Invoice,I008,,1.0.0,1.0-rc1
+object_attributes,I009|Invoice|due_date|2026-02-21,invoices,I009,invoices.due_date,,Invoice,I009,,1.0.0,1.0-rc1
+object_attributes,I009|Invoice|total_amount|250.00,invoices,I009,invoices.total_amount,,Invoice,I009,,1.0.0,1.0-rc1
+object_attributes,I010|Invoice|due_date|2026-02-23,invoices,I010,invoices.due_date,,Invoice,I010,,1.0.0,1.0-rc1
+object_attributes,I010|Invoice|total_amount|240.00,invoices,I010,invoices.total_amount,,Invoice,I010,,1.0.0,1.0-rc1
+object_attributes,O001|Order|currency|EUR,orders,O001,orders.currency,,Order,O001,,1.0.0,1.0-rc1
+object_attributes,O001|Order|sales_channel|web,orders,O001,orders.sales_channel,,Order,O001,,1.0.0,1.0-rc1
+object_attributes,O001|Order|total_amount|40.00,orders,O001,orders.total_amount,,Order,O001,,1.0.0,1.0-rc1
+object_attributes,O002|Order|currency|EUR,orders,O002,orders.currency,,Order,O002,,1.0.0,1.0-rc1
+object_attributes,O002|Order|sales_channel|sales,orders,O002,orders.sales_channel,,Order,O002,,1.0.0,1.0-rc1
+object_attributes,O002|Order|total_amount|49.00,orders,O002,orders.total_amount,,Order,O002,,1.0.0,1.0-rc1
+object_attributes,O003|Order|currency|EUR,orders,O003,orders.currency,,Order,O003,,1.0.0,1.0-rc1
+object_attributes,O003|Order|sales_channel|web,orders,O003,orders.sales_channel,,Order,O003,,1.0.0,1.0-rc1
+object_attributes,O003|Order|total_amount|70.00,orders,O003,orders.total_amount,,Order,O003,,1.0.0,1.0-rc1
+object_attributes,O004|Order|currency|EUR,orders,O004,orders.currency,,Order,O004,,1.0.0,1.0-rc1
+object_attributes,O004|Order|sales_channel|marketplace,orders,O004,orders.sales_channel,,Order,O004,,1.0.0,1.0-rc1
+object_attributes,O004|Order|total_amount|120.00,orders,O004,orders.total_amount,,Order,O004,,1.0.0,1.0-rc1
+object_attributes,O005|Order|currency|EUR,orders,O005,orders.currency,,Order,O005,,1.0.0,1.0-rc1
+object_attributes,O005|Order|sales_channel|sales,orders,O005,orders.sales_channel,,Order,O005,,1.0.0,1.0-rc1
+object_attributes,O005|Order|total_amount|163.00,orders,O005,orders.total_amount,,Order,O005,,1.0.0,1.0-rc1
+object_attributes,O006|Order|currency|EUR,orders,O006,orders.currency,,Order,O006,,1.0.0,1.0-rc1
+object_attributes,O006|Order|sales_channel|web,orders,O006,orders.sales_channel,,Order,O006,,1.0.0,1.0-rc1
+object_attributes,O006|Order|total_amount|120.00,orders,O006,orders.total_amount,,Order,O006,,1.0.0,1.0-rc1
+object_attributes,O007|Order|currency|EUR,orders,O007,orders.currency,,Order,O007,,1.0.0,1.0-rc1
+object_attributes,O007|Order|sales_channel|marketplace,orders,O007,orders.sales_channel,,Order,O007,,1.0.0,1.0-rc1
+object_attributes,O007|Order|total_amount|69.00,orders,O007,orders.total_amount,,Order,O007,,1.0.0,1.0-rc1
+object_attributes,O008|Order|currency|EUR,orders,O008,orders.currency,,Order,O008,,1.0.0,1.0-rc1
+object_attributes,O008|Order|sales_channel|sales,orders,O008,orders.sales_channel,,Order,O008,,1.0.0,1.0-rc1
+object_attributes,O008|Order|total_amount|300.00,orders,O008,orders.total_amount,,Order,O008,,1.0.0,1.0-rc1
+object_attributes,O009|Order|currency|EUR,orders,O009,orders.currency,,Order,O009,,1.0.0,1.0-rc1
+object_attributes,O009|Order|sales_channel|web,orders,O009,orders.sales_channel,,Order,O009,,1.0.0,1.0-rc1
+object_attributes,O009|Order|total_amount|250.00,orders,O009,orders.total_amount,,Order,O009,,1.0.0,1.0-rc1
+object_attributes,O010|Order|currency|EUR,orders,O010,orders.currency,,Order,O010,,1.0.0,1.0-rc1
+object_attributes,O010|Order|sales_channel|marketplace,orders,O010,orders.sales_channel,,Order,O010,,1.0.0,1.0-rc1
+object_attributes,O010|Order|total_amount|240.00,orders,O010,orders.total_amount,,Order,O010,,1.0.0,1.0-rc1
+object_attributes,OI001|OrderItem|product_name|Widget A,order_items,OI001,order_items.product_name,,OrderItem,OI001,,1.0.0,1.0-rc1
+object_attributes,OI001|OrderItem|quantity|1,order_items,OI001,order_items.quantity,,OrderItem,OI001,,1.0.0,1.0-rc1
+object_attributes,OI001|OrderItem|unit_price|25.00,order_items,OI001,order_items.unit_price,,OrderItem,OI001,,1.0.0,1.0-rc1
+object_attributes,OI002|OrderItem|product_name|Cable Pack,order_items,OI002,order_items.product_name,,OrderItem,OI002,,1.0.0,1.0-rc1
+object_attributes,OI002|OrderItem|quantity|2,order_items,OI002,order_items.quantity,,OrderItem,OI002,,1.0.0,1.0-rc1
+object_attributes,OI002|OrderItem|unit_price|7.50,order_items,OI002,order_items.unit_price,,OrderItem,OI002,,1.0.0,1.0-rc1
+object_attributes,OI003|OrderItem|product_name|Sensor,order_items,OI003,order_items.product_name,,OrderItem,OI003,,1.0.0,1.0-rc1
+object_attributes,OI003|OrderItem|quantity|2,order_items,OI003,order_items.quantity,,OrderItem,OI003,,1.0.0,1.0-rc1
+object_attributes,OI003|OrderItem|unit_price|18.50,order_items,OI003,order_items.unit_price,,OrderItem,OI003,,1.0.0,1.0-rc1
+object_attributes,OI004|OrderItem|product_name|Bracket,order_items,OI004,order_items.product_name,,OrderItem,OI004,,1.0.0,1.0-rc1
+object_attributes,OI004|OrderItem|quantity|1,order_items,OI004,order_items.quantity,,OrderItem,OI004,,1.0.0,1.0-rc1
+object_attributes,OI004|OrderItem|unit_price|12.00,order_items,OI004,order_items.unit_price,,OrderItem,OI004,,1.0.0,1.0-rc1
+object_attributes,OI005|OrderItem|product_name|Filter,order_items,OI005,order_items.product_name,,OrderItem,OI005,,1.0.0,1.0-rc1
+object_attributes,OI005|OrderItem|quantity|3,order_items,OI005,order_items.quantity,,OrderItem,OI005,,1.0.0,1.0-rc1
+object_attributes,OI005|OrderItem|unit_price|9.25,order_items,OI005,order_items.unit_price,,OrderItem,OI005,,1.0.0,1.0-rc1
+object_attributes,OI006|OrderItem|product_name|Pump,order_items,OI006,order_items.product_name,,OrderItem,OI006,,1.0.0,1.0-rc1
+object_attributes,OI006|OrderItem|quantity|1,order_items,OI006,order_items.quantity,,OrderItem,OI006,,1.0.0,1.0-rc1
+object_attributes,OI006|OrderItem|unit_price|42.25,order_items,OI006,order_items.unit_price,,OrderItem,OI006,,1.0.0,1.0-rc1
+object_attributes,OI007|OrderItem|product_name|Starter Kit,order_items,OI007,order_items.product_name,,OrderItem,OI007,,1.0.0,1.0-rc1
+object_attributes,OI007|OrderItem|quantity|1,order_items,OI007,order_items.quantity,,OrderItem,OI007,,1.0.0,1.0-rc1
+object_attributes,OI007|OrderItem|unit_price|99.90,order_items,OI007,order_items.unit_price,,OrderItem,OI007,,1.0.0,1.0-rc1
+object_attributes,OI008|OrderItem|product_name|Refill,order_items,OI008,order_items.product_name,,OrderItem,OI008,,1.0.0,1.0-rc1
+object_attributes,OI008|OrderItem|quantity|2,order_items,OI008,order_items.quantity,,OrderItem,OI008,,1.0.0,1.0-rc1
+object_attributes,OI008|OrderItem|unit_price|10.05,order_items,OI008,order_items.unit_price,,OrderItem,OI008,,1.0.0,1.0-rc1
+object_attributes,OI009|OrderItem|product_name|Label Roll,order_items,OI009,order_items.product_name,,OrderItem,OI009,,1.0.0,1.0-rc1
+object_attributes,OI009|OrderItem|quantity|4,order_items,OI009,order_items.quantity,,OrderItem,OI009,,1.0.0,1.0-rc1
+object_attributes,OI009|OrderItem|unit_price|3.25,order_items,OI009,order_items.unit_price,,OrderItem,OI009,,1.0.0,1.0-rc1
+object_attributes,OI010|OrderItem|product_name|Label Printer,order_items,OI010,order_items.product_name,,OrderItem,OI010,,1.0.0,1.0-rc1
+object_attributes,OI010|OrderItem|quantity|1,order_items,OI010,order_items.quantity,,OrderItem,OI010,,1.0.0,1.0-rc1
+object_attributes,OI010|OrderItem|unit_price|150.00,order_items,OI010,order_items.unit_price,,OrderItem,OI010,,1.0.0,1.0-rc1
+object_attributes,OI011|OrderItem|product_name|Running Shoes,order_items,OI011,order_items.product_name,,OrderItem,OI011,,1.0.0,1.0-rc1
+object_attributes,OI011|OrderItem|quantity|2,order_items,OI011,order_items.quantity,,OrderItem,OI011,,1.0.0,1.0-rc1
+object_attributes,OI011|OrderItem|unit_price|55.00,order_items,OI011,order_items.unit_price,,OrderItem,OI011,,1.0.0,1.0-rc1
+object_attributes,OI012|OrderItem|product_name|Laces,order_items,OI012,order_items.product_name,,OrderItem,OI012,,1.0.0,1.0-rc1
+object_attributes,OI012|OrderItem|quantity|2,order_items,OI012,order_items.quantity,,OrderItem,OI012,,1.0.0,1.0-rc1
+object_attributes,OI012|OrderItem|unit_price|5.00,order_items,OI012,order_items.unit_price,,OrderItem,OI012,,1.0.0,1.0-rc1
+object_attributes,OI013|OrderItem|product_name|Storage Crate,order_items,OI013,order_items.product_name,,OrderItem,OI013,,1.0.0,1.0-rc1
+object_attributes,OI013|OrderItem|quantity|3,order_items,OI013,order_items.quantity,,OrderItem,OI013,,1.0.0,1.0-rc1
+object_attributes,OI013|OrderItem|unit_price|20.00,order_items,OI013,order_items.unit_price,,OrderItem,OI013,,1.0.0,1.0-rc1
+object_attributes,OI014|OrderItem|product_name|Protective Wrap,order_items,OI014,order_items.product_name,,OrderItem,OI014,,1.0.0,1.0-rc1
+object_attributes,OI014|OrderItem|quantity|2,order_items,OI014,order_items.quantity,,OrderItem,OI014,,1.0.0,1.0-rc1
+object_attributes,OI014|OrderItem|unit_price|4.50,order_items,OI014,order_items.unit_price,,OrderItem,OI014,,1.0.0,1.0-rc1
+object_attributes,OI015|OrderItem|product_name|Monitor,order_items,OI015,order_items.product_name,,OrderItem,OI015,,1.0.0,1.0-rc1
+object_attributes,OI015|OrderItem|quantity|2,order_items,OI015,order_items.quantity,,OrderItem,OI015,,1.0.0,1.0-rc1
+object_attributes,OI015|OrderItem|unit_price|120.00,order_items,OI015,order_items.unit_price,,OrderItem,OI015,,1.0.0,1.0-rc1
+object_attributes,OI016|OrderItem|product_name|Monitor Stand,order_items,OI016,order_items.product_name,,OrderItem,OI016,,1.0.0,1.0-rc1
+object_attributes,OI016|OrderItem|quantity|1,order_items,OI016,order_items.quantity,,OrderItem,OI016,,1.0.0,1.0-rc1
+object_attributes,OI016|OrderItem|unit_price|60.00,order_items,OI016,order_items.unit_price,,OrderItem,OI016,,1.0.0,1.0-rc1
+object_attributes,OI017|OrderItem|product_name|Annual Subscription,order_items,OI017,order_items.product_name,,OrderItem,OI017,,1.0.0,1.0-rc1
+object_attributes,OI017|OrderItem|quantity|1,order_items,OI017,order_items.quantity,,OrderItem,OI017,,1.0.0,1.0-rc1
+object_attributes,OI017|OrderItem|unit_price|199.00,order_items,OI017,order_items.unit_price,,OrderItem,OI017,,1.0.0,1.0-rc1
+object_attributes,OI018|OrderItem|product_name|Setup Service,order_items,OI018,order_items.product_name,,OrderItem,OI018,,1.0.0,1.0-rc1
+object_attributes,OI018|OrderItem|quantity|1,order_items,OI018,order_items.quantity,,OrderItem,OI018,,1.0.0,1.0-rc1
+object_attributes,OI018|OrderItem|unit_price|51.00,order_items,OI018,order_items.unit_price,,OrderItem,OI018,,1.0.0,1.0-rc1
+object_attributes,OI019|OrderItem|product_name|Helmet,order_items,OI019,order_items.product_name,,OrderItem,OI019,,1.0.0,1.0-rc1
+object_attributes,OI019|OrderItem|quantity|2,order_items,OI019,order_items.quantity,,OrderItem,OI019,,1.0.0,1.0-rc1
+object_attributes,OI019|OrderItem|unit_price|75.00,order_items,OI019,order_items.unit_price,,OrderItem,OI019,,1.0.0,1.0-rc1
+object_attributes,OI020|OrderItem|product_name|Team Jersey,order_items,OI020,order_items.product_name,,OrderItem,OI020,,1.0.0,1.0-rc1
+object_attributes,OI020|OrderItem|quantity|3,order_items,OI020,order_items.quantity,,OrderItem,OI020,,1.0.0,1.0-rc1
+object_attributes,OI020|OrderItem|unit_price|30.00,order_items,OI020,order_items.unit_price,,OrderItem,OI020,,1.0.0,1.0-rc1
+object_attributes,P001|Payment|amount|40.00,payments,P001,payments.amount,,Payment,P001,,1.0.0,1.0-rc1
+object_attributes,P001|Payment|payment_method|bank_transfer,payments,P001,payments.payment_method,,Payment,P001,,1.0.0,1.0-rc1
+object_attributes,P002|Payment|amount|49.00,payments,P002,payments.amount,,Payment,P002,,1.0.0,1.0-rc1
+object_attributes,P002|Payment|payment_method|card,payments,P002,payments.payment_method,,Payment,P002,,1.0.0,1.0-rc1
+object_attributes,P003|Payment|amount|70.00,payments,P003,payments.amount,,Payment,P003,,1.0.0,1.0-rc1
+object_attributes,P003|Payment|payment_method|bank_transfer,payments,P003,payments.payment_method,,Payment,P003,,1.0.0,1.0-rc1
+object_attributes,P004|Payment|amount|120.00,payments,P004,payments.amount,,Payment,P004,,1.0.0,1.0-rc1
+object_attributes,P004|Payment|payment_method|card,payments,P004,payments.payment_method,,Payment,P004,,1.0.0,1.0-rc1
+object_attributes,P005|Payment|amount|163.00,payments,P005,payments.amount,,Payment,P005,,1.0.0,1.0-rc1
+object_attributes,P005|Payment|payment_method|direct_debit,payments,P005,payments.payment_method,,Payment,P005,,1.0.0,1.0-rc1
+object_attributes,P006|Payment|amount|120.00,payments,P006,payments.amount,,Payment,P006,,1.0.0,1.0-rc1
+object_attributes,P006|Payment|payment_method|bank_transfer,payments,P006,payments.payment_method,,Payment,P006,,1.0.0,1.0-rc1
+object_attributes,P007|Payment|amount|69.00,payments,P007,payments.amount,,Payment,P007,,1.0.0,1.0-rc1
+object_attributes,P007|Payment|payment_method|card,payments,P007,payments.payment_method,,Payment,P007,,1.0.0,1.0-rc1
+object_attributes,P008|Payment|amount|300.00,payments,P008,payments.amount,,Payment,P008,,1.0.0,1.0-rc1
+object_attributes,P008|Payment|payment_method|direct_debit,payments,P008,payments.payment_method,,Payment,P008,,1.0.0,1.0-rc1
+object_attributes,P009|Payment|amount|125.00,payments,P009,payments.amount,,Payment,P009,,1.0.0,1.0-rc1
+object_attributes,P009|Payment|payment_method|bank_transfer,payments,P009,payments.payment_method,,Payment,P009,,1.0.0,1.0-rc1
+object_attributes,P010|Payment|amount|125.00,payments,P010,payments.amount,,Payment,P010,,1.0.0,1.0-rc1
+object_attributes,P010|Payment|payment_method|card,payments,P010,payments.payment_method,,Payment,P010,,1.0.0,1.0-rc1
+object_attributes,P011|Payment|amount|100.00,payments,P011,payments.amount,,Payment,P011,,1.0.0,1.0-rc1
+object_attributes,P011|Payment|payment_method|bank_transfer,payments,P011,payments.payment_method,,Payment,P011,,1.0.0,1.0-rc1
+object_attributes,P012|Payment|amount|140.00,payments,P012,payments.amount,,Payment,P012,,1.0.0,1.0-rc1
+object_attributes,P012|Payment|payment_method|direct_debit,payments,P012,payments.payment_method,,Payment,P012,,1.0.0,1.0-rc1
+object_attributes,S001|Shipment|carrier|DHL,shipments,S001,shipments.carrier,,Shipment,S001,,1.0.0,1.0-rc1
+object_attributes,S001|Shipment|shipped_quantity|3,shipments,S001,shipments.shipped_quantity,,Shipment,S001,,1.0.0,1.0-rc1
+object_attributes,S002|Shipment|carrier|UPS,shipments,S002,shipments.carrier,,Shipment,S002,,1.0.0,1.0-rc1
+object_attributes,S002|Shipment|shipped_quantity|3,shipments,S002,shipments.shipped_quantity,,Shipment,S002,,1.0.0,1.0-rc1
+object_attributes,S003|Shipment|carrier|DHL,shipments,S003,shipments.carrier,,Shipment,S003,,1.0.0,1.0-rc1
+object_attributes,S003|Shipment|shipped_quantity|4,shipments,S003,shipments.shipped_quantity,,Shipment,S003,,1.0.0,1.0-rc1
+object_attributes,S004|Shipment|carrier|DPD,shipments,S004,shipments.carrier,,Shipment,S004,,1.0.0,1.0-rc1
+object_attributes,S004|Shipment|shipped_quantity|3,shipments,S004,shipments.shipped_quantity,,Shipment,S004,,1.0.0,1.0-rc1
+object_attributes,S005|Shipment|carrier|UPS,shipments,S005,shipments.carrier,,Shipment,S005,,1.0.0,1.0-rc1
+object_attributes,S005|Shipment|shipped_quantity|5,shipments,S005,shipments.shipped_quantity,,Shipment,S005,,1.0.0,1.0-rc1
+object_attributes,S006|Shipment|carrier|DHL,shipments,S006,shipments.carrier,,Shipment,S006,,1.0.0,1.0-rc1
+object_attributes,S006|Shipment|shipped_quantity|4,shipments,S006,shipments.shipped_quantity,,Shipment,S006,,1.0.0,1.0-rc1
+object_attributes,S007|Shipment|carrier|DPD,shipments,S007,shipments.carrier,,Shipment,S007,,1.0.0,1.0-rc1
+object_attributes,S007|Shipment|shipped_quantity|2,shipments,S007,shipments.shipped_quantity,,Shipment,S007,,1.0.0,1.0-rc1
+object_attributes,S008|Shipment|carrier|UPS,shipments,S008,shipments.carrier,,Shipment,S008,,1.0.0,1.0-rc1
+object_attributes,S008|Shipment|shipped_quantity|3,shipments,S008,shipments.shipped_quantity,,Shipment,S008,,1.0.0,1.0-rc1
+object_attributes,S009|Shipment|carrier|DHL,shipments,S009,shipments.carrier,,Shipment,S009,,1.0.0,1.0-rc1
+object_attributes,S009|Shipment|shipped_quantity|1,shipments,S009,shipments.shipped_quantity,,Shipment,S009,,1.0.0,1.0-rc1
+object_attributes,S010|Shipment|carrier|DPD,shipments,S010,shipments.carrier,,Shipment,S010,,1.0.0,1.0-rc1
+object_attributes,S010|Shipment|shipped_quantity|2,shipments,S010,shipments.shipped_quantity,,Shipment,S010,,1.0.0,1.0-rc1
+object_attributes,S011|Shipment|carrier|UPS,shipments,S011,shipments.carrier,,Shipment,S011,,1.0.0,1.0-rc1
+object_attributes,S011|Shipment|shipped_quantity|2,shipments,S011,shipments.shipped_quantity,,Shipment,S011,,1.0.0,1.0-rc1
+object_attributes,S012|Shipment|carrier|DPD,shipments,S012,shipments.carrier,,Shipment,S012,,1.0.0,1.0-rc1
+object_attributes,S012|Shipment|shipped_quantity|2,shipments,S012,shipments.shipped_quantity,,Shipment,S012,,1.0.0,1.0-rc1
+object_attributes,S013|Shipment|carrier|DHL,shipments,S013,shipments.carrier,,Shipment,S013,,1.0.0,1.0-rc1
+object_attributes,S013|Shipment|shipped_quantity|3,shipments,S013,shipments.shipped_quantity,,Shipment,S013,,1.0.0,1.0-rc1
+objects,C001|Customer,customers,C001,customers.customer_id,,Customer,C001,,1.0.0,1.0-rc1
+objects,C002|Customer,customers,C002,customers.customer_id,,Customer,C002,,1.0.0,1.0-rc1
+objects,C003|Customer,customers,C003,customers.customer_id,,Customer,C003,,1.0.0,1.0-rc1
+objects,C004|Customer,customers,C004,customers.customer_id,,Customer,C004,,1.0.0,1.0-rc1
+objects,C005|Customer,customers,C005,customers.customer_id,,Customer,C005,,1.0.0,1.0-rc1
+objects,C006|Customer,customers,C006,customers.customer_id,,Customer,C006,,1.0.0,1.0-rc1
+objects,I001|Invoice,invoices,I001,invoices.invoice_id,,Invoice,I001,,1.0.0,1.0-rc1
+objects,I002|Invoice,invoices,I002,invoices.invoice_id,,Invoice,I002,,1.0.0,1.0-rc1
+objects,I003|Invoice,invoices,I003,invoices.invoice_id,,Invoice,I003,,1.0.0,1.0-rc1
+objects,I004|Invoice,invoices,I004,invoices.invoice_id,,Invoice,I004,,1.0.0,1.0-rc1
+objects,I005|Invoice,invoices,I005,invoices.invoice_id,,Invoice,I005,,1.0.0,1.0-rc1
+objects,I006|Invoice,invoices,I006,invoices.invoice_id,,Invoice,I006,,1.0.0,1.0-rc1
+objects,I007|Invoice,invoices,I007,invoices.invoice_id,,Invoice,I007,,1.0.0,1.0-rc1
+objects,I008|Invoice,invoices,I008,invoices.invoice_id,,Invoice,I008,,1.0.0,1.0-rc1
+objects,I009|Invoice,invoices,I009,invoices.invoice_id,,Invoice,I009,,1.0.0,1.0-rc1
+objects,I010|Invoice,invoices,I010,invoices.invoice_id,,Invoice,I010,,1.0.0,1.0-rc1
+objects,O001|Order,orders,O001,orders.order_id,,Order,O001,,1.0.0,1.0-rc1
+objects,O002|Order,orders,O002,orders.order_id,,Order,O002,,1.0.0,1.0-rc1
+objects,O003|Order,orders,O003,orders.order_id,,Order,O003,,1.0.0,1.0-rc1
+objects,O004|Order,orders,O004,orders.order_id,,Order,O004,,1.0.0,1.0-rc1
+objects,O005|Order,orders,O005,orders.order_id,,Order,O005,,1.0.0,1.0-rc1
+objects,O006|Order,orders,O006,orders.order_id,,Order,O006,,1.0.0,1.0-rc1
+objects,O007|Order,orders,O007,orders.order_id,,Order,O007,,1.0.0,1.0-rc1
+objects,O008|Order,orders,O008,orders.order_id,,Order,O008,,1.0.0,1.0-rc1
+objects,O009|Order,orders,O009,orders.order_id,,Order,O009,,1.0.0,1.0-rc1
+objects,O010|Order,orders,O010,orders.order_id,,Order,O010,,1.0.0,1.0-rc1
+objects,OI001|OrderItem,order_items,OI001,order_items.order_item_id,,OrderItem,OI001,,1.0.0,1.0-rc1
+objects,OI002|OrderItem,order_items,OI002,order_items.order_item_id,,OrderItem,OI002,,1.0.0,1.0-rc1
+objects,OI003|OrderItem,order_items,OI003,order_items.order_item_id,,OrderItem,OI003,,1.0.0,1.0-rc1
+objects,OI004|OrderItem,order_items,OI004,order_items.order_item_id,,OrderItem,OI004,,1.0.0,1.0-rc1
+objects,OI005|OrderItem,order_items,OI005,order_items.order_item_id,,OrderItem,OI005,,1.0.0,1.0-rc1
+objects,OI006|OrderItem,order_items,OI006,order_items.order_item_id,,OrderItem,OI006,,1.0.0,1.0-rc1
+objects,OI007|OrderItem,order_items,OI007,order_items.order_item_id,,OrderItem,OI007,,1.0.0,1.0-rc1
+objects,OI008|OrderItem,order_items,OI008,order_items.order_item_id,,OrderItem,OI008,,1.0.0,1.0-rc1
+objects,OI009|OrderItem,order_items,OI009,order_items.order_item_id,,OrderItem,OI009,,1.0.0,1.0-rc1
+objects,OI010|OrderItem,order_items,OI010,order_items.order_item_id,,OrderItem,OI010,,1.0.0,1.0-rc1
+objects,OI011|OrderItem,order_items,OI011,order_items.order_item_id,,OrderItem,OI011,,1.0.0,1.0-rc1
+objects,OI012|OrderItem,order_items,OI012,order_items.order_item_id,,OrderItem,OI012,,1.0.0,1.0-rc1
+objects,OI013|OrderItem,order_items,OI013,order_items.order_item_id,,OrderItem,OI013,,1.0.0,1.0-rc1
+objects,OI014|OrderItem,order_items,OI014,order_items.order_item_id,,OrderItem,OI014,,1.0.0,1.0-rc1
+objects,OI015|OrderItem,order_items,OI015,order_items.order_item_id,,OrderItem,OI015,,1.0.0,1.0-rc1
+objects,OI016|OrderItem,order_items,OI016,order_items.order_item_id,,OrderItem,OI016,,1.0.0,1.0-rc1
+objects,OI017|OrderItem,order_items,OI017,order_items.order_item_id,,OrderItem,OI017,,1.0.0,1.0-rc1
+objects,OI018|OrderItem,order_items,OI018,order_items.order_item_id,,OrderItem,OI018,,1.0.0,1.0-rc1
+objects,OI019|OrderItem,order_items,OI019,order_items.order_item_id,,OrderItem,OI019,,1.0.0,1.0-rc1
+objects,OI020|OrderItem,order_items,OI020,order_items.order_item_id,,OrderItem,OI020,,1.0.0,1.0-rc1
+objects,P001|Payment,payments,P001,payments.payment_id,,Payment,P001,,1.0.0,1.0-rc1
+objects,P002|Payment,payments,P002,payments.payment_id,,Payment,P002,,1.0.0,1.0-rc1
+objects,P003|Payment,payments,P003,payments.payment_id,,Payment,P003,,1.0.0,1.0-rc1
+objects,P004|Payment,payments,P004,payments.payment_id,,Payment,P004,,1.0.0,1.0-rc1
+objects,P005|Payment,payments,P005,payments.payment_id,,Payment,P005,,1.0.0,1.0-rc1
+objects,P006|Payment,payments,P006,payments.payment_id,,Payment,P006,,1.0.0,1.0-rc1
+objects,P007|Payment,payments,P007,payments.payment_id,,Payment,P007,,1.0.0,1.0-rc1
+objects,P008|Payment,payments,P008,payments.payment_id,,Payment,P008,,1.0.0,1.0-rc1
+objects,P009|Payment,payments,P009,payments.payment_id,,Payment,P009,,1.0.0,1.0-rc1
+objects,P010|Payment,payments,P010,payments.payment_id,,Payment,P010,,1.0.0,1.0-rc1
+objects,P011|Payment,payments,P011,payments.payment_id,,Payment,P011,,1.0.0,1.0-rc1
+objects,P012|Payment,payments,P012,payments.payment_id,,Payment,P012,,1.0.0,1.0-rc1
+objects,S001|Shipment,shipments,S001,shipments.shipment_id,,Shipment,S001,,1.0.0,1.0-rc1
+objects,S002|Shipment,shipments,S002,shipments.shipment_id,,Shipment,S002,,1.0.0,1.0-rc1
+objects,S003|Shipment,shipments,S003,shipments.shipment_id,,Shipment,S003,,1.0.0,1.0-rc1
+objects,S004|Shipment,shipments,S004,shipments.shipment_id,,Shipment,S004,,1.0.0,1.0-rc1
+objects,S005|Shipment,shipments,S005,shipments.shipment_id,,Shipment,S005,,1.0.0,1.0-rc1
+objects,S006|Shipment,shipments,S006,shipments.shipment_id,,Shipment,S006,,1.0.0,1.0-rc1
+objects,S007|Shipment,shipments,S007,shipments.shipment_id,,Shipment,S007,,1.0.0,1.0-rc1
+objects,S008|Shipment,shipments,S008,shipments.shipment_id,,Shipment,S008,,1.0.0,1.0-rc1
+objects,S009|Shipment,shipments,S009,shipments.shipment_id,,Shipment,S009,,1.0.0,1.0-rc1
+objects,S010|Shipment,shipments,S010,shipments.shipment_id,,Shipment,S010,,1.0.0,1.0-rc1
+objects,S011|Shipment,shipments,S011,shipments.shipment_id,,Shipment,S011,,1.0.0,1.0-rc1
+objects,S012|Shipment,shipments,S012,shipments.shipment_id,,Shipment,S012,,1.0.0,1.0-rc1
+objects,S013|Shipment,shipments,S013,shipments.shipment_id,,Shipment,S013,,1.0.0,1.0-rc1
+blueprint_object_mappings,object_mappings:01,customers,,"{""expected_lifecycle_coverage"":[""Order Created"",""Payment Received""],""object_id_expression"":""customers.customer_id"",""object_role"":""participating"",""object_type"":""Customer"",""source_table"":""customers""}",,Customer,,,1.0.0,1.0-rc1
+blueprint_object_mappings,object_mappings:02,orders,,"{""expected_lifecycle_coverage"":[""Order Created"",""Order Confirmed"",""Item Added"",""Invoice Issued"",""Shipment Created"",""Shipment Dispatched"",""Shipment Delivered"",""Payment Received""],""object_id_expression"":""orders.order_id"",""object_role"":""primary"",""object_type"":""Order"",""source_table"":""orders""}",,Order,,,1.0.0,1.0-rc1
+blueprint_object_mappings,object_mappings:03,order_items,,"{""expected_lifecycle_coverage"":[""Item Added""],""object_id_expression"":""order_items.order_item_id"",""object_role"":""participating"",""object_type"":""OrderItem"",""source_table"":""order_items""}",,OrderItem,,,1.0.0,1.0-rc1
+blueprint_object_mappings,object_mappings:04,shipments,,"{""expected_lifecycle_coverage"":[""Shipment Created"",""Shipment Dispatched"",""Shipment Delivered""],""object_id_expression"":""shipments.shipment_id"",""object_role"":""participating"",""object_type"":""Shipment"",""source_table"":""shipments""}",,Shipment,,,1.0.0,1.0-rc1
+blueprint_object_mappings,object_mappings:05,invoices,,"{""expected_lifecycle_coverage"":[""Invoice Issued"",""Payment Received""],""object_id_expression"":""invoices.invoice_id"",""object_role"":""participating"",""object_type"":""Invoice"",""source_table"":""invoices""}",,Invoice,,,1.0.0,1.0-rc1
+blueprint_object_mappings,object_mappings:06,payments,,"{""expected_lifecycle_coverage"":[""Payment Received""],""object_id_expression"":""payments.payment_id"",""object_role"":""participating"",""object_type"":""Payment"",""source_table"":""payments""}",,Payment,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:01,orders,,"{""activity_label"":""Order Created"",""event_id_expression"":""'order:' || orders.order_id || ':created'"",""event_type"":""Order Created"",""source_table"":""orders"",""timestamp_expression"":""orders.created_at""}",,Order Created,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:02,orders,,"{""activity_label"":""Order Confirmed"",""event_id_expression"":""'order:' || orders.order_id || ':confirmed'"",""event_type"":""Order Confirmed"",""source_table"":""orders"",""timestamp_expression"":""orders.confirmed_at""}",,Order Confirmed,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:03,order_items,,"{""activity_label"":""Item Added"",""event_id_expression"":""'order_item:' || order_items.order_item_id || ':added'"",""event_type"":""Item Added"",""source_table"":""order_items"",""timestamp_expression"":""order_items.added_at""}",,Item Added,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:04,invoices,,"{""activity_label"":""Invoice Issued"",""event_id_expression"":""'invoice:' || invoices.invoice_id || ':issued'"",""event_type"":""Invoice Issued"",""source_table"":""invoices"",""timestamp_expression"":""invoices.issued_at""}",,Invoice Issued,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:05,shipments,,"{""activity_label"":""Shipment Created"",""event_id_expression"":""'shipment:' || shipments.shipment_id || ':created'"",""event_type"":""Shipment Created"",""source_table"":""shipments"",""timestamp_expression"":""shipments.created_at""}",,Shipment Created,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:06,shipments,,"{""activity_label"":""Shipment Dispatched"",""event_id_expression"":""'shipment:' || shipments.shipment_id || ':dispatched'"",""event_type"":""Shipment Dispatched"",""source_table"":""shipments"",""timestamp_expression"":""shipments.dispatched_at""}",,Shipment Dispatched,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:07,shipments,,"{""activity_label"":""Shipment Delivered"",""event_id_expression"":""'shipment:' || shipments.shipment_id || ':delivered'"",""event_type"":""Shipment Delivered"",""source_table"":""shipments"",""timestamp_expression"":""shipments.delivered_at""}",,Shipment Delivered,,,1.0.0,1.0-rc1
+blueprint_event_mappings,event_mappings:08,payments,,"{""activity_label"":""Payment Received"",""event_id_expression"":""'payment:' || payments.payment_id || ':received'"",""event_type"":""Payment Received"",""source_table"":""payments"",""timestamp_expression"":""payments.received_at""}",,Payment Received,,,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:01,,,"{""event_type"":""Order Created"",""join_path"":""orders_to_customers"",""object_id_expression"":""customers.customer_id"",""object_type"":""Customer"",""qualifier"":""customer""}",orders_to_customers,Customer,,customer,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:02,,,"{""event_type"":""Order Created"",""object_id_expression"":""orders.order_id"",""object_type"":""Order"",""qualifier"":""order""}",,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:03,,,"{""event_type"":""Order Confirmed"",""object_id_expression"":""orders.order_id"",""object_type"":""Order"",""qualifier"":""order""}",,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:04,,,"{""event_type"":""Item Added"",""object_id_expression"":""order_items.order_id"",""object_type"":""Order"",""qualifier"":""order""}",,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:05,,,"{""event_type"":""Item Added"",""object_id_expression"":""order_items.order_item_id"",""object_type"":""OrderItem"",""qualifier"":""order item""}",,OrderItem,,order item,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:06,,,"{""event_type"":""Invoice Issued"",""object_id_expression"":""invoices.order_id"",""object_type"":""Order"",""qualifier"":""order""}",,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:07,,,"{""event_type"":""Invoice Issued"",""object_id_expression"":""invoices.invoice_id"",""object_type"":""Invoice"",""qualifier"":""invoice""}",,Invoice,,invoice,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:08,,,"{""event_type"":""Shipment Created"",""object_id_expression"":""shipments.order_id"",""object_type"":""Order"",""qualifier"":""order""}",,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:09,,,"{""event_type"":""Shipment Created"",""object_id_expression"":""shipments.shipment_id"",""object_type"":""Shipment"",""qualifier"":""shipment""}",,Shipment,,shipment,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:10,,,"{""event_type"":""Shipment Dispatched"",""object_id_expression"":""shipments.order_id"",""object_type"":""Order"",""qualifier"":""order""}",,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:11,,,"{""event_type"":""Shipment Dispatched"",""object_id_expression"":""shipments.shipment_id"",""object_type"":""Shipment"",""qualifier"":""shipment""}",,Shipment,,shipment,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:12,,,"{""event_type"":""Shipment Delivered"",""object_id_expression"":""shipments.order_id"",""object_type"":""Order"",""qualifier"":""order""}",,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:13,,,"{""event_type"":""Shipment Delivered"",""object_id_expression"":""shipments.shipment_id"",""object_type"":""Shipment"",""qualifier"":""shipment""}",,Shipment,,shipment,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:14,,,"{""event_type"":""Payment Received"",""join_path"":""payments_to_invoices_orders_customers"",""object_id_expression"":""customers.customer_id"",""object_type"":""Customer"",""qualifier"":""customer""}",payments_to_invoices_orders_customers,Customer,,customer,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:15,,,"{""event_type"":""Payment Received"",""join_path"":""payments_to_invoices_orders"",""object_id_expression"":""orders.order_id"",""object_type"":""Order"",""qualifier"":""order""}",payments_to_invoices_orders,Order,,order,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:16,,,"{""event_type"":""Payment Received"",""object_id_expression"":""payments.invoice_id"",""object_type"":""Invoice"",""qualifier"":""invoice""}",,Invoice,,invoice,1.0.0,1.0-rc1
+blueprint_event_to_object_mappings,event_to_object_mappings:17,,,"{""event_type"":""Payment Received"",""object_id_expression"":""payments.payment_id"",""object_type"":""Payment"",""qualifier"":""payment""}",,Payment,,payment,1.0.0,1.0-rc1
+blueprint_object_to_object_mappings,object_to_object_mappings:01,,,"{""join_path"":""customers_to_orders"",""qualifier"":""places"",""source_object_id_expression"":""customers.customer_id"",""source_object_type"":""Customer"",""target_object_id_expression"":""orders.order_id"",""target_object_type"":""Order""}",customers_to_orders,Order,,places,1.0.0,1.0-rc1
+blueprint_object_to_object_mappings,object_to_object_mappings:02,,,"{""join_path"":""orders_to_order_items"",""qualifier"":""contains"",""source_object_id_expression"":""orders.order_id"",""source_object_type"":""Order"",""target_object_id_expression"":""order_items.order_item_id"",""target_object_type"":""OrderItem""}",orders_to_order_items,OrderItem,,contains,1.0.0,1.0-rc1
+blueprint_object_to_object_mappings,object_to_object_mappings:03,,,"{""join_path"":""orders_to_shipments"",""qualifier"":""fulfilled by"",""source_object_id_expression"":""orders.order_id"",""source_object_type"":""Order"",""target_object_id_expression"":""shipments.shipment_id"",""target_object_type"":""Shipment""}",orders_to_shipments,Shipment,,fulfilled by,1.0.0,1.0-rc1
+blueprint_object_to_object_mappings,object_to_object_mappings:04,,,"{""join_path"":""orders_to_invoices"",""qualifier"":""billed by"",""source_object_id_expression"":""orders.order_id"",""source_object_type"":""Order"",""target_object_id_expression"":""invoices.invoice_id"",""target_object_type"":""Invoice""}",orders_to_invoices,Invoice,,billed by,1.0.0,1.0-rc1
+blueprint_object_to_object_mappings,object_to_object_mappings:05,,,"{""join_path"":""invoices_to_payments"",""qualifier"":""settled by"",""source_object_id_expression"":""invoices.invoice_id"",""source_object_type"":""Invoice"",""target_object_id_expression"":""payments.payment_id"",""target_object_type"":""Payment""}",invoices_to_payments,Payment,,settled by,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:01,,,"{""attribute_name"":""name"",""source_expression"":""customers.name"",""target_scope"":""object"",""target_type"":""Customer""}",,Customer,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:02,,,"{""attribute_name"":""country"",""source_expression"":""customers.country"",""target_scope"":""object"",""target_type"":""Customer""}",,Customer,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:03,,,"{""attribute_name"":""segment"",""source_expression"":""customers.segment"",""target_scope"":""object"",""target_type"":""Customer""}",,Customer,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:04,,,"{""attribute_name"":""sales_channel"",""source_expression"":""orders.sales_channel"",""target_scope"":""object"",""target_type"":""Order""}",,Order,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:05,,,"{""attribute_name"":""currency"",""source_expression"":""orders.currency"",""target_scope"":""object"",""target_type"":""Order""}",,Order,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:06,,,"{""attribute_name"":""total_amount"",""source_expression"":""orders.total_amount"",""target_scope"":""object"",""target_type"":""Order""}",,Order,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:07,,,"{""attribute_name"":""product_name"",""source_expression"":""order_items.product_name"",""target_scope"":""object"",""target_type"":""OrderItem""}",,OrderItem,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:08,,,"{""attribute_name"":""quantity"",""source_expression"":""order_items.quantity"",""target_scope"":""object"",""target_type"":""OrderItem""}",,OrderItem,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:09,,,"{""attribute_name"":""unit_price"",""source_expression"":""order_items.unit_price"",""target_scope"":""object"",""target_type"":""OrderItem""}",,OrderItem,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:10,,,"{""attribute_name"":""carrier"",""source_expression"":""shipments.carrier"",""target_scope"":""object"",""target_type"":""Shipment""}",,Shipment,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:11,,,"{""attribute_name"":""shipped_quantity"",""source_expression"":""shipments.shipped_quantity"",""target_scope"":""object"",""target_type"":""Shipment""}",,Shipment,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:12,,,"{""attribute_name"":""total_amount"",""source_expression"":""invoices.total_amount"",""target_scope"":""object"",""target_type"":""Invoice""}",,Invoice,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:13,,,"{""attribute_name"":""due_date"",""source_expression"":""invoices.due_date"",""target_scope"":""object"",""target_type"":""Invoice""}",,Invoice,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:14,,,"{""attribute_name"":""amount"",""source_expression"":""payments.amount"",""target_scope"":""object"",""target_type"":""Payment""}",,Payment,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:15,,,"{""attribute_name"":""payment_method"",""source_expression"":""payments.payment_method"",""target_scope"":""object"",""target_type"":""Payment""}",,Payment,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:16,,,"{""attribute_name"":""confirmed_by"",""source_expression"":""orders.confirmed_by"",""target_scope"":""event"",""target_type"":""Order Confirmed""}",,Order Confirmed,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:17,,,"{""attribute_name"":""issued_by"",""source_expression"":""invoices.issued_by"",""target_scope"":""event"",""target_type"":""Invoice Issued""}",,Invoice Issued,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:18,,,"{""attribute_name"":""dispatch_warehouse"",""source_expression"":""shipments.dispatch_warehouse"",""target_scope"":""event"",""target_type"":""Shipment Dispatched""}",,Shipment Dispatched,,,1.0.0,1.0-rc1
+blueprint_attribute_mappings,attribute_mappings:19,,,"{""attribute_name"":""received_via"",""source_expression"":""payments.received_via"",""target_scope"":""event"",""target_type"":""Payment Received""}",,Payment Received,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:01,orders,,"{""base_table"":""orders"",""joins"":[{""condition"":""orders.customer_id = customers.customer_id"",""join_type"":""inner"",""table"":""customers""}],""name"":""orders_to_customers""}",,,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:02,payments,,"{""base_table"":""payments"",""joins"":[{""condition"":""payments.invoice_id = invoices.invoice_id"",""join_type"":""inner"",""table"":""invoices""},{""condition"":""invoices.order_id = orders.order_id"",""join_type"":""inner"",""table"":""orders""}],""name"":""payments_to_invoices_orders""}",,,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:03,payments,,"{""base_table"":""payments"",""joins"":[{""condition"":""payments.invoice_id = invoices.invoice_id"",""join_type"":""inner"",""table"":""invoices""},{""condition"":""invoices.order_id = orders.order_id"",""join_type"":""inner"",""table"":""orders""},{""condition"":""orders.customer_id = customers.customer_id"",""join_type"":""inner"",""table"":""customers""}],""name"":""payments_to_invoices_orders_customers""}",,,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:04,customers,,"{""base_table"":""customers"",""joins"":[{""condition"":""customers.customer_id = orders.customer_id"",""join_type"":""inner"",""table"":""orders""}],""name"":""customers_to_orders""}",,,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:05,orders,,"{""base_table"":""orders"",""joins"":[{""condition"":""orders.order_id = order_items.order_id"",""join_type"":""inner"",""table"":""order_items""}],""name"":""orders_to_order_items""}",,,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:06,orders,,"{""base_table"":""orders"",""joins"":[{""condition"":""orders.order_id = shipments.order_id"",""join_type"":""inner"",""table"":""shipments""}],""name"":""orders_to_shipments""}",,,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:07,orders,,"{""base_table"":""orders"",""joins"":[{""condition"":""orders.order_id = invoices.order_id"",""join_type"":""inner"",""table"":""invoices""}],""name"":""orders_to_invoices""}",,,,,1.0.0,1.0-rc1
+blueprint_join_paths,join_paths:08,invoices,,"{""base_table"":""invoices"",""joins"":[{""condition"":""invoices.invoice_id = payments.invoice_id"",""join_type"":""inner"",""table"":""payments""}],""name"":""invoices_to_payments""}",,,,,1.0.0,1.0-rc1

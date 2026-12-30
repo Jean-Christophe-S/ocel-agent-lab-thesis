@@ -1,0 +1,23 @@
+id: forgeflow
+name: ForgeFlow
+description: Synthetic engineer-to-order benchmark with a normalized operational schema and distributed event evidence.
+database: source.sqlite
+source_type: sqlite
+relative_source_path: forgeflow/source.sqlite
+development_only: false
+tags:
+  - external
+  - benchmark
+  - relational
+  - sqlite
+  - synthetic
+tables:
+  supply_posting:
+    calendar_compositions:
+      - date_column: posting_day
+        time_column: posting_seconds
+        date_format: '%Y%m%d'
+        time_unit: integer_seconds_since_midnight
+        source_reference: source_documentation.md
+        source_sha256: sha256:30d64f279d37a33b2e521d6a332fb2fb7b8bc79285505852d82af9c2598c1d31
+        source_section: Table families and meanings - supply_posting

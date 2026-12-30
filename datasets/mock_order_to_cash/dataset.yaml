@@ -1,0 +1,74 @@
+id: mock_order_to_cash
+name: Mock Order-to-Cash
+version: 0.1.0
+description: Development-only mock SQLite dataset for backend and workflow prototyping.
+database: database.sqlite
+development_only: true
+tags:
+  - mock
+  - order-to-cash
+  - sqlite
+ground_truth:
+  path: ground_truth/
+  status: not_available
+  notes: Ground truth is intentionally not defined for this development-only dataset.
+tables:
+  customers:
+    description: Customer master data.
+    columns:
+      customer_id: Primary customer identifier.
+      customer_name: Customer display name.
+      segment: Commercial customer segment.
+      created_at: Timestamp when the customer record was created.
+  products:
+    description: Product master data.
+    columns:
+      product_id: Primary product identifier.
+      sku: Stock keeping unit.
+      product_name: Product display name.
+      category: Product category.
+      unit_price: Default list price.
+  orders:
+    description: Sales order headers.
+    columns:
+      order_id: Primary order identifier.
+      customer_id: Customer placing the order.
+      order_number: Human-readable order number.
+      order_created_at: Timestamp when the order was created.
+      order_status: Current order status.
+  order_items:
+    description: Sales order line items.
+    columns:
+      order_item_id: Primary order item identifier.
+      order_id: Parent order identifier.
+      product_id: Ordered product identifier.
+      quantity: Ordered quantity.
+      unit_price: Sales price used for the item.
+      item_created_at: Timestamp when the item was added to the order.
+  shipments:
+    description: Shipment records for orders.
+    columns:
+      shipment_id: Primary shipment identifier.
+      order_id: Shipped order identifier.
+      shipped_at: Timestamp when the shipment left the warehouse.
+      delivered_at: Timestamp when the shipment was delivered.
+      carrier: Shipment carrier.
+      tracking_number: Carrier tracking number.
+  invoices:
+    description: Invoice records for orders.
+    columns:
+      invoice_id: Primary invoice identifier.
+      order_id: Invoiced order identifier.
+      invoice_number: Human-readable invoice number.
+      issued_at: Timestamp when the invoice was issued.
+      due_at: Timestamp when payment is due.
+      amount: Invoice amount.
+      invoice_status: Current invoice status.
+  payments:
+    description: Payment records for invoices.
+    columns:
+      payment_id: Primary payment identifier.
+      invoice_id: Paid invoice identifier.
+      paid_at: Timestamp when payment was received.
+      amount: Paid amount.
+      payment_method: Payment channel.

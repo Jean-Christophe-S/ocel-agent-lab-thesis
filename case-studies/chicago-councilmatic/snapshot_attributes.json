@@ -1,0 +1,145 @@
+[
+  {
+    "object_id": "4:Bill:ocd-bill/0033cbfd-285e-4713-97f7-f8aa8e2ae028",
+    "object_type": "Bill",
+    "attribute_name": "identifier",
+    "attribute_value": "O2025-0018787",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:bill.identifier"
+    ]
+  },
+  {
+    "object_id": "19:Legislative session:6dca4202-7d0f-43f3-8e6a-37fba1268a79",
+    "object_type": "Legislative session",
+    "attribute_name": "identifier",
+    "attribute_value": "2023",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:legislativesession.identifier"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/7fc96cd8-661a-4b46-ab37-9a6dcd971d69",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on License and Consumer Protection",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/d51912a6-26ef-4b35-9a12-1a1a720060d2",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Budget and Government Operations",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/d437a413-9392-4992-93ef-0c4bbe0d96e7",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Chicago City Council",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/c818a066-d412-4730-812f-e9a293738201",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Economic, Capital and Technology Development",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/5c8a2988-7a08-4a1f-9f3f-0287e623565a",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Zoning, Landmarks and Building Standards",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/fd34f3a7-634e-4a73-8f20-e0611262022d",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Committees and Rules",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/1873afe3-1a68-4391-bafa-03aed2a5c164",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Pedestrian and Traffic Safety",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/ec6f78ce-4094-4cb3-a065-ef28a0fab8ab",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Transportation and Public Way",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/554a3b6a-ec3a-4565-bae0-70c4c35f07dd",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Health and Human Relations",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/312f5f96-6bd9-4eeb-b72a-e200efea46b4",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Finance",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  },
+  {
+    "object_id": "12:Organization:ocd-organization/4510be3d-3d89-4d39-aae7-bb809f9279d8",
+    "object_type": "Organization",
+    "attribute_name": "name",
+    "attribute_value": "Committee on Housing and Real Estate",
+    "temporal_kind": "snapshot",
+    "attribute_time": null,
+    "source_evidence": [
+      "column:organization.name"
+    ]
+  }
+]

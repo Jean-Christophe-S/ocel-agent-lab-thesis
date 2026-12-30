@@ -1,0 +1,86 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+!datasets/venue_operations_relational/database.sqlite
+!case-studies/openf1/ocel2.sqlite
+!case-studies/chicago-councilmatic/ocel2.sqlite
+!datasets/pilot_order_to_cash/source.sqlite
+!experiments/benchmarks/pilot_order_to_cash/reference/ocel/reference_ocel.sqlite
+!datasets/mock_order_to_cash/database.sqlite
+!datasets/order_management_ocel_style/database.sqlite
+*.sqlite3
+*.duckdb
+*.mdb
+*.accdb
+data/local/
+databases/
+
+# Generated outputs and experiment results
+.test-tmp/
+.codex_tmp/
+.codex/
+.worktrees/
+deliverables/
+*.sqlite-wal
+*.sqlite-shm
+outputs/
+.tmp/
+tmp/
+*.log
+experiments/results/
+experiments/runs/
+experiments/**/*.jsonl
+experiments/**/*.log
+experiments/**/*.csv
+!experiments/benchmarks/pilot_order_to_cash/reference/provenance.csv
+!experiments/benchmarks/pilot_order_to_cash/reference/facts/*.csv
+experiments/**/*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Node and frontend build artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+.next/
+.vite/
+coverage/
+
+# Packaging and caches
+*.egg-info/
+.tox/
+.cache/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts

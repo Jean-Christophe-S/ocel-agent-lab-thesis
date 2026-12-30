@@ -1,0 +1,40 @@
+id: venue_operations_relational
+name: Venue Operations
+version: 0.1.0
+description: Relational venue operations dataset reconstructed from an OCEL example.
+database: database.sqlite
+development_only: true
+tags:
+  - venue-operations
+  - relational-database
+  - sqlite
+  - athlete-transport
+  - competition-participation
+ground_truth:
+  status: not_available
+  notes: This dataset is a regular relational source database, not an OCEL file.
+tables:
+  athletes:
+    description: Athlete master and logistics readiness data.
+    columns:
+      athlete_id: Primary athlete identifier.
+      experience_level: Athlete experience category.
+      registered_at: Timestamp when the athlete registered.
+      session_id: Competition session assigned to the athlete.
+      fast_logistics_approved_at: Timestamp when fast logistics was approved.
+      logistics_briefing_at: Timestamp when the logistics briefing occurred.
+  competition_sessions:
+    description: Competition session lifecycle timestamps.
+    columns:
+      session_id: Primary competition session identifier.
+      session_assigned_at: Timestamp when the session was assigned.
+      transport_scheduled_at: Timestamp when transport was scheduled.
+      shuttle_departure_at: Timestamp when the shuttle departed.
+      competition_participated_at: Timestamp when competition participation occurred.
+  transport_assignments:
+    description: Transport assignments linking athletes to competition sessions.
+    columns:
+      assignment_id: Primary transport assignment identifier.
+      athlete_id: Athlete assigned to transport.
+      session_id: Competition session for the transport assignment.
+      transport_assigned_at: Timestamp when transport was assigned.

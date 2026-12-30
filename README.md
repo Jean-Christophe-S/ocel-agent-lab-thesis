@@ -122,3 +122,9 @@ The datasets have separate terms.
 | Mock Order-to-Cash and Order-to-Cash pilot, including reference data | [CC BY 4.0](datasets/LICENSE.md#synthetic-test-data) for the author's contributions. |
 | Venue Operations | [CC BY-NC 4.0](datasets/LICENSE.md#venue-operations) for the author's contributions. |
 | Order Management | [CC BY 4.0 with attribution to the original authors](datasets/order_management_ocel_style/README.md). |
+
+## Contact
+
+For questions about my thesis, you can reach me on [LinkedIn](https://www.linkedin.com/in/jean-christophe-schmitt/).
+
+To report a bug or ask a question about OCEL Agent Lab, [open an issue](https://github.com/Jean-Christophe-S/ocel-agent-lab-thesis/issues/new).
